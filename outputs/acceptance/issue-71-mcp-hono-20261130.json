@@ -1,0 +1,122 @@
+{
+  "task": "ISSUE-71",
+  "evidence_date": "2026-11-30",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/71",
+  "baseline_commit": "6d5d2c0862fa57eb8a0f6c98a0ed73999d5d1ae4",
+  "worktree_branch": "codex/issue-71-mcp-hono",
+  "environment": {
+    "os": "Windows",
+    "baseline_update_and_audit": "Node 24.22.1 / npm 12.0.2",
+    "patched_install_and_tests": "Node 24.20.0 / npm 11.19.0",
+    "rust": "1.97.1"
+  },
+  "baseline": {
+    "sdk": "1.32.2",
+    "resolutions_in_both_locks": {
+      "hono": "4.13.13",
+      "@hono/node-server": "2.1.4"
+    },
+    "npm_ci": {
+      "hosts/koishi": 233,
+      "clients/reference": 98
+    },
+    "npm_test": {
+      "hosts/koishi": "16 passed, 0 failed",
+      "clients/reference": "25 passed, 0 failed"
+    }
+  },
+  "lock_update": {
+    "command_in_each_package": "npm update hono @hono/node-server --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "exit_code": 0,
+    "resolutions_in_both_locks": {
+      "hono": "4.13.23",
+      "@hono/node-server": "2.1.11"
+    },
+    "sdk_dependency_ranges": {
+      "hono": "^4.11.4",
+      "@hono/node-server": "^1.19.9 || ^2.0.5"
+    },
+    "node_server_hono_peer_range": "^4 || ^5.0.0-0",
+    "diff": "Each lock changed only the version, tarball URL and integrity fields of the two target entries. Both new integrity values match the npm registry metadata.",
+    "lock_sha256": {
+      "hosts/koishi/package-lock.json": "57e941b04fc63e4722ad928a7c41e6165301ba60a42432e261df45200dfca4c7",
+      "clients/reference/package-lock.json": "7cac8b1806a91d95cf52bf9c8498247cf3886b1c3a40426c2612bc4cff7fd188"
+    }
+  },
+  "checks": [
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm ci",
+      "exit_code": 0,
+      "output": "Added 233 packages."
+    },
+    {
+      "cwd": "clients/reference",
+      "command": "npm ci",
+      "exit_code": 0,
+      "output": "Added 98 packages."
+    },
+    {
+      "cwd": "both Node packages",
+      "command": "npm ls hono @hono/node-server --all --omit=dev",
+      "exit_code": 0,
+      "output": "@modelcontextprotocol/sdk@1.32.2 -> hono@4.13.23 and @hono/node-server@2.1.11 -> hono@4.13.23 deduped."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "16 passed, 0 failed."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm run test:mcp",
+      "exit_code": 0,
+      "output": "2 passed, 0 failed. Stdio MCP negotiation and Streamable HTTP command exposure."
+    },
+    {
+      "cwd": "clients/reference",
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "25 passed, 0 failed, including the MCP stdio lifecycle."
+    },
+    {
+      "cwd": ".",
+      "command": "pwsh -NoProfile -File init.ps1 -Mode docs",
+      "exit_code": 0,
+      "output": "30 documents, 906 local links, 17 indexed historical Markdown files, 71 features, 0 failures."
+    },
+    {
+      "cwd": ".",
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output": "4 passed, 0 failed."
+    }
+  ],
+  "audit": {
+    "command_in_each_package": "npm audit --omit=dev --package-lock-only --json",
+    "exit_code_before_and_after": 1,
+    "target_advisories_before_in_each_lock": [
+      "GHSA-46wx-v44x-9hh2",
+      "GHSA-4h7h-rv7c-7m2v",
+      "GHSA-4m76-xfj5-7975",
+      "GHSA-h7mg-cq63-vhpq",
+      "GHSA-3gg2-335m-rxc6",
+      "GHSA-qv5m-9pm6-hqp3",
+      "GHSA-jpvv-r467-5p4w"
+    ],
+    "target_advisories_after_in_each_lock": [],
+    "remaining_packages_in_each_production_audit": ["fast-uri", "ip-address"]
+  },
+  "dependabot": {
+    "api": "repos/Enoa-devteam/Ligamina/dependabot/alerts",
+    "observed_state_before_merge": "open",
+    "hosts/koishi/package-lock.json": [29, 30, 31, 32, 33, 34, 35],
+    "clients/reference/package-lock.json": [9, 10, 11, 12, 13, 14, 15],
+    "minimum_patched_versions": {
+      "hono": "4.13.16",
+      "@hono/node-server": "2.1.6"
+    },
+    "post_merge_verification": "pending"
+  }
+}

@@ -2,6 +2,9 @@
 
 ## Current Objective
 
+- **2026-11-30 Issue #71 / feat-071。** 修复位于 `E:/stella/Ligamina-issue-71` 的 `codex/issue-71-mcp-hono`。在 Node 24.20.0 下于 `hosts/koishi` 和 `clients/reference` 分别运行 `npm ci`、`npm ls hono @hono/node-server --all --omit=dev` 和 `npm test`，在 Koishi 目录追加 `npm run test:mcp`。[本地验证结果](outputs/acceptance/issue-71-mcp-hono-20261130.json)
+- **合入后复核。** 对 9–15、29–35 分别执行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`。14 条均为 `fixed` 后将 `feat-071` 标为完成。
+
 - **2026-11-30 Issue #70 / feat-070。** 工作树为 `E:/stella/Ligamina-issue-70`，分支为 `codex/issue-70-koishi-undici`。在 Node 24.20.0 下进入 `hosts/koishi` 执行 `npm ci`、`npm ls undici --all` 和 `npm test`，在仓库根运行 `pwsh -NoProfile -File init.ps1 -Mode docs`。[验证命令与结果](outputs/acceptance/issue-70-koishi-undici-20261130.json)
 - **合入后复核。** 对 24、26、27、28 分别运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`，四条均为 `fixed` 后关闭 `feat-070`。`harness-creator` 由本地可选安装，`skills-lock.json` 记录安装元数据。
 
