@@ -2,6 +2,9 @@
 
 ## Current Objective
 
+- **2026-11-30 CI-SPEED / feat-069。** 改动位于 `E:/stella/Ligamina-ci-speed` 的 `codex/ci-speed`，基于组织仓库 `main` 的 `31a831a`。Windows 测试入口为 `pwsh -NoProfile -File scripts/check.ps1 -SkipWindowsBundle`。独立打包作业执行 `cargo build --release --locked`、`deploy/windows/build-bundle.ps1` 和 `scripts/windows-install-acceptance.ps1`。Linux 执行 `bash scripts/check.sh` 与独立的 Compose build。[验证命令与证据](outputs/acceptance/ci-speed-verification-20261130.json)
+- **托管验证待执行。** 对 `Enoa-devteam/Ligamina` 的新分支或 PR 用 `gh run view <run-id> --repo Enoa-devteam/Ligamina --json createdAt,updatedAt,jobs,conclusion` 记录四个作业的冷缓存结果。默认分支成功运行并写入缓存后，比较后续 PR 的缓存恢复、四项结论和总等待时间，再关闭 `feat-069`。
+
 - **2026-11-30 Issue #69 / feat-068** 实现在 `codex/issue-69-node-security`。使用 Node 24.20.0，在 `hosts/koishi` 和 `clients/reference` 中分别执行 `npm ci`、`npm test` 和 `npm ls --omit=dev --all body-parser zod qs express @modelcontextprotocol/sdk`。Koishi 再执行 `npm run test:mcp`。[本地验证记录](outputs/acceptance/issue-69-node-security-20261130.json)
 - **合入后复核。** 等待 GitHub 扫描默认分支后，分别运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`，其中 `<number>` 为 2、3、17、18。四条均为 `fixed` 后关闭 feat-068。
 

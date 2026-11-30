@@ -5690,6 +5690,19 @@
       "evidence_paths": [
         "outputs/acceptance/issue-69-node-security-20261130.json"
       ]
+    },
+    {
+      "id": "feat-069",
+      "task_id": "CI-SPEED",
+      "name": "缩短双平台 CI 等待时间",
+      "description": "将 Windows 打包验收和 Linux 容器构建与双平台测试并行，并缓存锁定依赖，减少连续依赖升级的重复构建开销。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "PR、主分支 push 与手动运行保留现有双平台测试、G1 smoke、Windows release 和安装验收、Linux release 和容器构建。验证 workflow 和本地入口，并用 GitHub Actions 对照旧基线记录冷、热缓存实际耗时和各项结果。",
+      "evidence": "旧 CI 的 4 次成功样本中 Windows checks 为 755–940 秒，Linux checks 为 539–717 秒。工作流静态检查和 Windows 完整重跑通过，独立安装验收 8/8 通过。Linux 测试分段完成，两平台 G1 smoke 与 Linux 容器构建通过。改动位于本地工作树，等待托管 CI 冷、热缓存实测。",
+      "evidence_paths": [
+        "outputs/acceptance/ci-speed-verification-20261130.json"
+      ]
     }
   ]
 }

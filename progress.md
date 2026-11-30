@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-11-30 CI-SPEED / feat-069。** 在 `codex/ci-speed` 并行运行双平台测试、Windows 打包安装验收和 Linux 容器构建。新增按作业和平台隔离的 Cargo 依赖缓存、npm 下载缓存，并把 AstrBot 锁文件纳入 uv 缓存键。改动前四次成功的托管运行均由 Windows 决定完成时间，Windows 作业耗时 12 分 35 秒至 15 分 40 秒。本地 Windows 全量重跑通过，安装验收 8/8 通过。Linux 测试分段通过，双平台各 63 项 Rust 测试及 G1 smoke 通过，Linux 容器构建通过。托管 CI 冷、热缓存对照待执行。[基线与本地验证](outputs/acceptance/ci-speed-verification-20261130.json)
+
 - **2026-11-30 Issue #69 / feat-068 本地验收通过。** Koishi 和参考客户端均定向锁定 `body-parser 2.4.0`、`zod 4.6.7`，以及新版 `body-parser` 要求的 `qs 6.17.1`。Windows Node 24.20.0 下两个 `npm ci` 成功，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份锁树的生产依赖审计均移除了两个目标公告。四条 Dependabot 告警等待默认分支合入后复核。[验收记录](outputs/acceptance/issue-69-node-security-20261130.json)
 
 - **2026-11-30 PR #79 CI 修复。** 三个托管任务在 Native/Federated 样本上报 `environment_mismatch`，样本的 `lockfile_sha256` 仍指向升级前的 NoneBot 锁文件。已同步样本指纹。修复前用同一用例复现失败，修复后 `uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_native_runner lab.tests.test_compare -v` 通过 17 项，G1 differential 仍能识别错误收件方。[失败的常规 CI](https://github.com/Enoa-devteam/Ligamina/actions/runs/46339539968) · [失败的 Phase 3 自测](https://github.com/Enoa-devteam/Ligamina/actions/runs/46339540049)

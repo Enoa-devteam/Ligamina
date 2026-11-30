@@ -1,0 +1,88 @@
+{
+  "task": "CI-SPEED",
+  "evidence_date": "2026-11-30",
+  "baseline_commit": "31a831a99380fec446f09221e7fe1137b4d0035a",
+  "worktree_branch": "codex/ci-speed",
+  "baseline": {
+    "repository": "Enoa-devteam/Ligamina",
+    "command": "gh api repos/Enoa-devteam/Ligamina/actions/runs/<run-id>/jobs",
+    "successful_runs": [
+      { "id": 46344180959, "windows_job_seconds": 940, "linux_job_seconds": 539, "linux_container_step_seconds": 141 },
+      { "id": 46341907050, "windows_job_seconds": 835, "linux_job_seconds": 544, "linux_container_step_seconds": 141 },
+      { "id": 46340187705, "windows_job_seconds": 930, "linux_job_seconds": 689, "linux_container_step_seconds": 184 },
+      { "id": 45832238405, "windows_job_seconds": 755, "linux_job_seconds": 717, "linux_container_step_seconds": 194 }
+    ],
+    "example_log": "gh run view 46344180959 --repo Enoa-devteam/Ligamina --log",
+    "example_windows_lab_seconds": 195.574,
+    "example_windows_release_build_seconds": 278,
+    "example_windows_install_acceptance_seconds": 25,
+    "estimate": "Moving the release build and installation off the Windows test job's serial path removes about five minutes of work from that path in this sample. This excludes queueing and any effect of cache restores or uploads."
+  },
+  "local_checks": [
+    { "command": "pwsh -NoProfile -File init.ps1 -Mode docs", "exit_code": 0, "output": "Documents, local links, acceptance evidence and feature tracker passed." },
+    { "command": "actionlint .github/workflows/ci.yml", "version": "1.7.12", "exit_code": 0, "output": "No diagnostics." },
+    { "command": "node --test scripts/evidence-hash.test.mjs scripts/phase3-workflows.test.mjs", "exit_code": 0, "output": "10 passed, 0 failed." },
+    {
+      "command": "pwsh -NoProfile -File scripts/check.ps1 -SkipWindowsBundle",
+      "environment": "Windows with Rust 1.97.1, Node 24.20.0, Python 3.12.14, uv 0.12.5 and CARGO_INCREMENTAL=0.",
+      "exit_code": 0,
+      "output": "Lab ran 454 tests with three skips and no failures. Host suites passed, all 63 Rust tests passed, and G1 smoke passed with four events, four gateway operations and zero remaining processes.",
+      "log": ".work/ci-windows-check-retry.log",
+      "report": ".work/ci-smoke-windows.json",
+      "report_sha256": "94173de3d8c5f6e2dcb35195e80adf0f2abf6d72a0e6ba1996af8378b00532ed"
+    },
+    {
+      "command": "uv run --locked --project hosts/astrbot --python 3.12.14 python hosts/astrbot/tests/<script>.py",
+      "environment": "WSL Ubuntu 24.04 with UV_PROJECT_ENVIRONMENT on the native Linux filesystem.",
+      "scripts": ["bridge_smoke", "event_parity", "frame_encoding"],
+      "exit_code": 0,
+      "output": "All three AstrBot checks passed after creating the same locked project environment on the native WSL filesystem.",
+      "log": ".work/ci-linux-astrbot-native.log"
+    },
+    {
+      "command": "source <(sed -n '38,$p' scripts/check.sh)",
+      "environment": "WSL Ubuntu 24.04 with the locked toolchains, platform=linux, CARGO_INCREMENTAL=0 and loopback excluded from the local proxy.",
+      "exit_code": 0,
+      "output": "The remaining NoneBot worker, Koishi, reference client and 63 Rust tests passed. The Linux release built, and G1 smoke passed with four events, four gateway operations and zero remaining processes.",
+      "log": ".work/ci-linux-check-tail.log",
+      "report": ".work/ci-smoke-linux.json",
+      "report_sha256": "61702cd2f423553050717a7d077e0f17c51181028917b48a71cb2bba3aa452c0"
+    },
+    {
+      "command": "cargo build --release --locked, then pwsh -NoProfile -File deploy/windows/build-bundle.ps1, then pwsh -NoProfile -File scripts/windows-install-acceptance.ps1 -ReportPath outputs/acceptance/ci-windows-install-acceptance.json",
+      "environment": "Separate Windows checkout at the baseline commit, with Rust 1.97.1, Node 24.20.0 and CARGO_INCREMENTAL=0.",
+      "exit_code": 0,
+      "output": "Release build succeeded, bundle staged, and install acceptance passed all eight checks.",
+      "log": ".work/ci-windows-package.log",
+      "report": ".work/ci-windows-install-acceptance.json",
+      "report_sha256": "3b6292ffcfedf9d395614e0b6921925d9c07be7e2fc1a03e69950120f7075d94"
+    },
+    {
+      "command": "docker compose -f deploy/linux/compose.yaml -f <local-proxy-and-tag-override> --profile nonebot --profile koishi build --builder ligamina-ci-speed-local",
+      "environment": "WSL Ubuntu 24.04, Docker Engine 29.1.3, Compose 2.40.3, isolated BuildKit with the local proxy.",
+      "exit_code": 0,
+      "output": "Built linux/amd64 image ligamina:ci-speed-local from the checked-in Dockerfile. The initial default-builder attempt failed on a Docker Hub TLS handshake timeout.",
+      "image_id": "sha256:2adc2274f2e52a585c2f714381ad80c51a31a9dad532aa2900f8be4507f0bb5e",
+      "log": ".work/ci-linux-container-retry.log"
+    }
+  ],
+  "retries": [
+    {
+      "command": "pwsh -NoProfile -File scripts/check.ps1 -SkipWindowsBundle",
+      "exit_code": 1,
+      "output": "Lab ran 454 tests with three skips and one failure. test_timeout_preserves_bounded_stderr_for_worker_diagnostics observed empty stderr before its 100 ms timeout. The exact test passed on its own and in the next full Lab suite without a source change.",
+      "log": ".work/ci-windows-check.log"
+    },
+    {
+      "command": "bash scripts/check.sh",
+      "environment": "WSL Ubuntu 24.04 with a separate checkout on the Windows-mounted E: drive.",
+      "exit_code": 143,
+      "output": "Docs, source-audit preparation, all 454 Lab tests and the preceding NoneBot checks passed. The run was stopped at AstrBot's cross-filesystem virtual environment installation. AstrBot and the subsequent commands were resumed separately.",
+      "log": ".work/ci-linux-check.log"
+    }
+  ],
+  "hosted_comparison": {
+    "status": "pending",
+    "reason": "The modified workflow is local. A hosted run is required to measure four-job completion time and verify caches after a successful default-branch run populates them."
+  }
+}
