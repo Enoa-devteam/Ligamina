@@ -16,7 +16,7 @@
 - [outputs/acceptance/t13-wsl-network-limitation-20261010.md](../../outputs/acceptance/t13-wsl-network-limitation-20261010.md)
 - [outputs/acceptance/phase2-s211-failures-20261014.md](../../outputs/acceptance/phase2-s211-failures-20261014.md)
 - [outputs/acceptance/phase4-p404-signed-runtime-20261028/README.md](../../outputs/acceptance/phase4-p404-signed-runtime-20261028/README.md)
-- [outputs/acceptance/windows-sandbox/README.md](../../outputs/acceptance/windows-sandbox/README.md)
+- [outputs/acceptance/windows-sandbox/README.md](../../outputs/acceptance/windows-sandbox/README.md)（[按证据标签复现](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130/outputs/acceptance/windows-sandbox)）
 - [outputs/compat/compatibility-matrix-v1.md](../../outputs/compat/compatibility-matrix-v1.md)（自动生成的当前兼容性矩阵摘要，P6-04）
 - [outputs/compat/compatibility-matrix-v2.md](../../outputs/compat/compatibility-matrix-v2.md)（自动生成的兼容性矩阵 v2 摘要：discovery、differential、contract、stateful 与覆盖度，P7-10）
 
@@ -52,7 +52,7 @@ git archive --format=zip --output=t13-wsl-full-retry-from-git.zip refs/tags/evid
 
 在独立恢复目录获取受保护证据标签后，可用 git archive 与清单列出的路径恢复 Git 字节。按原报告 SHA-256 复核 Windows 文件时，使用 ZIP 中的 CRLF 版本。
 
-[发布 ZIP 与逐文件清单](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130) · [受保护证据标签](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130) · [Windows 全量恢复验证](../../outputs/acceptance/dependabot-archive-windows-full-20261130.json)
+[发布 ZIP 与逐文件清单](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130) · [受保护证据标签](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130) · [Windows 全量恢复验证](../../outputs/acceptance/dependabot-archive-windows-full-20261130.json) · [合入后逐告警复核](../../outputs/acceptance/dependabot-historical-post-merge-20261130.json)
 
 ## 第二阶段目录实验
 
