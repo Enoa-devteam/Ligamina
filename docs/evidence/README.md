@@ -46,6 +46,14 @@ git fetch origin refs/tags/evidence/t13-wsl-full-retry-20261010:refs/tags/eviden
 git archive --format=zip --output=t13-wsl-full-retry-from-git.zip refs/tags/evidence/t13-wsl-full-retry-20261010 -- outputs/acceptance/t13-representative-wsl-full-retry-20261010-locks
 ```
 
+### 剩余历史依赖快照
+
+四组发布 ZIP 保存 124 个 Git 文件的原路径及原字节。核验 ZIP 的 SHA-256 后按清单核对文件。Windows 原报告使用的 36 个 CRLF 版本也保存在 ZIP 的 report-original/ 下。报告额外记录的四份未跟踪 .env.prod 及历史本机缓存属于归档缺口。
+
+在独立恢复目录获取受保护证据标签后，可用 git archive 与清单列出的路径恢复 Git 字节。按原报告 SHA-256 复核 Windows 文件时，使用 ZIP 中的 CRLF 版本。
+
+[发布 ZIP 与逐文件清单](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130) · [受保护证据标签](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130) · [Windows 全量恢复验证](../../outputs/acceptance/dependabot-archive-windows-full-20261130.json)
+
 ## 第二阶段目录实验
 
 - [S2-10 全快照 census](../../outputs/acceptance/phase2-s210-census-interim-20261012.json)

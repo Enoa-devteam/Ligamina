@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-30",
-  "active_feature": "feat-076",
+  "active_feature": "feat-077",
   "next_feature": null,
   "features": [
     {
@@ -5789,11 +5789,27 @@
       "dependencies": [
         "feat-075"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "干净 Windows 安装读取新锁，保留相同插件 wheel 及行为验收，读取修复后的依赖版本，托管 CI 通过。",
-      "evidence": "Windows CPython 3.12.14 干净锁定安装通过，37 个包安装成功，确认 nonebot-plugin-autohelp 0.1.7 与 opentelemetry-api 1.45.2。Windows 打包及插件运行验收待托管 CI 复核。",
+      "evidence": "本地 Windows CPython 3.12.14 安装 37 个锁定依赖。PR #104 合入，托管 Windows 8/8，确认插件 0.1.7、原 wheel SHA-256、opentelemetry-api 1.45.2 与插件虚拟网关帮助响应。",
       "evidence_paths": [
-        "samples/fixtures/windows-install/nonebot-autohelp/uv.lock"
+        "samples/fixtures/windows-install/nonebot-autohelp/uv.lock",
+        "outputs/acceptance/issue-76-windows-install-20261130.json"
+      ]
+    },
+    {
+      "id": "feat-077",
+      "task_id": "ISSUE-101-HISTORICAL",
+      "name": "迁出剩余历史验收依赖快照",
+      "description": "保护历史原件后分批迁出八组旧锁，并逐项复核 1,035 条告警。",
+      "dependencies": [
+        "feat-076"
+      ],
+      "status": "in-progress",
+      "done_when": "124 个文件两路恢复和 36 个 CRLF 原件核验通过，四批托管 CI 通过，1,035 条基线告警按编号对账。",
+      "evidence": "两路恢复逐字节和 SHA-256 均匹配。Windows full 批涉及 40 个文件及 377 条告警。",
+      "evidence_paths": [
+        "outputs/acceptance/dependabot-archive-windows-full-20261130.json"
       ]
     }
   ]
