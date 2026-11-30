@@ -30,7 +30,7 @@
 - [Windows 代表样本](../../outputs/acceptance/t13-representative-windows-full-20261010.json)
 - [WSL Linux 代表样本](../../outputs/acceptance/t13-representative-wsl-final-20261010.json)
 - [WSL 24 小时稳定性](../../outputs/acceptance/t14-stability-linux-wsl-100x24h-20261011.json)
-- [Windows Sandbox C14](../../outputs/acceptance/t15-windows-sandbox-c14-20261011.json)
+- [Windows Sandbox C14](../../outputs/acceptance/t15-windows-sandbox-c14-20261011.json)。历史复现请在独立的证据标签检出中执行原缓存准备脚本，并用单独的 .wsb 副本将 HostFolder 指向该检出。 [C14 脚本和 README](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130/outputs/acceptance/windows-sandbox) · [WSL final 恢复验证](../../outputs/acceptance/dependabot-archive-wsl-final-20261130.json)
 - [Linux 容器 smoke](../../outputs/acceptance/t16-linux-wsl-container-20261010.json)
 
 ### T13 WSL full retry 锁文件归档
