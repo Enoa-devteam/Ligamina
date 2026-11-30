@@ -2,7 +2,7 @@
 
 ## Current Objective
 
-- **2026-11-30 #101 / feat-077。** 两路恢复均核验 124 个原始文件，另核验 36 个 Windows 报告使用的 CRLF 版本。四批独立经托管验证、合入和告警读回。 [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130) · [Windows 安装报告](outputs/acceptance/issue-76-windows-install-20261130.json)
+- **2026-11-30 #101 / feat-077 完成。** 四批历史依赖经 #108、#106、#105、#109 移出默认分支，1,035 条历史告警逐号确认关闭。原始 1,389 条告警均已 fixed，默认分支开放告警为 0。 [合入后逐编号记录](outputs/acceptance/dependabot-historical-post-merge-20261130.json) · [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130)
 
 - **2026-11-30 #76 / feat-076。** Windows 安装验收切换到受维护的 autohelp 锁。Windows CPython 3.12.14 上干净锁定安装成功，读到插件 0.1.7 和 opentelemetry-api 1.45.2。PR #104 已合入，托管 Windows 8/8，确认原 wheel、修复依赖版本和虚拟网关帮助响应。历史 C14 缓存脚本仍按原快照复现。 [维护锁](samples/fixtures/windows-install/nonebot-autohelp/uv.lock)
 
