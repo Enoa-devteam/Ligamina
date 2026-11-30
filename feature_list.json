@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-30",
-  "active_feature": "feat-075",
+  "active_feature": "feat-076",
   "next_feature": null,
   "features": [
     {
@@ -5773,11 +5773,27 @@
       "dependencies": [
         "feat-074"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "两路恢复逐字节一致，迁出通过托管验证并合入，342 个基线告警按编号复核。",
-      "evidence": "受保护标签、发布 ZIP 与远程下载复验完成。原始 36 个文件和报告哈希已核对，等待迁出 PR 与 Dependabot 复核。",
+      "evidence": "PR #103 合入 ca63313。原报告保持字节一致，36 个文件已在受保护标签与归档中逐项验证。342 个基线告警随快照迁出由 GitHub 关闭，30 个关联 PR 已关闭。剩余 1,035 条告警由 #101 跟踪。",
       "evidence_paths": [
-        "outputs/acceptance/t13-wsl-retry-archive-20261130.json"
+        "outputs/acceptance/t13-wsl-retry-archive-20261130.json",
+        "outputs/acceptance/t13-wsl-retry-post-merge-20261130.json"
+      ]
+    },
+    {
+      "id": "feat-076",
+      "task_id": "ISSUE-76",
+      "name": "迁移 Windows 安装验收的 autohelp 依赖",
+      "description": "维护独立于历史快照的安装验收锁，保留固定插件和实际加载验收。",
+      "dependencies": [
+        "feat-075"
+      ],
+      "status": "in-progress",
+      "done_when": "干净 Windows 安装读取新锁，保留相同插件 wheel 及行为验收，读取修复后的依赖版本，托管 CI 通过。",
+      "evidence": "Windows CPython 3.12.14 干净锁定安装通过，37 个包安装成功，确认 nonebot-plugin-autohelp 0.1.7 与 opentelemetry-api 1.45.2。Windows 打包及插件运行验收待托管 CI 复核。",
+      "evidence_paths": [
+        "samples/fixtures/windows-install/nonebot-autohelp/uv.lock"
       ]
     }
   ]

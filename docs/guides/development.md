@@ -44,6 +44,8 @@ bash init.sh full
 
 CI 并行运行 `windows checks`、`linux checks`、Windows 打包安装验收和 Linux 容器构建。Windows 测试作业用 `scripts/check.ps1 -SkipWindowsBundle` 运行测试与 G1 smoke。打包作业检出同一提交，构建 release 和 bundle，再执行安装验收。Windows 安装报告在 `ci-evidence-windows-install`，双平台 smoke 报告在各自的 `ci-evidence-windows` 和 `ci-evidence-linux`。本地 `init.ps1 -Mode full` 仍包含 Windows release 和 bundle 构建。Cargo 缓存按作业、平台及工具链隔离，Cargo 和 uv 缓存由默认分支成功作业写入，供后续 PR 恢复。npm 和 uv 依赖仍从各自的锁文件安装。
 
+Windows 打包验收从 [受维护的 autohelp profile](../../samples/fixtures/windows-install/nonebot-autohelp/uv.lock) 锁定安装依赖。验收检查 [样本清单](../../samples/third-party.lock.json) 中的插件版本和 wheel SHA-256，并通过虚拟网关验证真实插件的帮助响应。更新此锁后需复跑 Windows 打包安装验收。
+
 ## 运行与诊断
 
 ```powershell
