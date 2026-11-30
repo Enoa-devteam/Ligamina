@@ -1,0 +1,170 @@
+{
+  "task": "ISSUE-72",
+  "evidence_date": "2026-11-30",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/72",
+  "baseline_commit": "af3a3e1e8719218c593619a89fdf84e42307443e",
+  "worktree_branch": "codex/issue-72-qs-ip-address",
+  "environment": {
+    "os": "Windows",
+    "baseline_and_audit": "Node 24.22.1 / npm 12.0.2",
+    "lock_update_and_patched_tests": "Node 24.20.0 / npm 11.19.0",
+    "rust": "1.97.1"
+  },
+  "baseline": {
+    "commands_in_each_package": [
+      "npm ci --no-audit --no-fund",
+      "npm ls qs ip-address --all",
+      "npm test"
+    ],
+    "exit_code": 0,
+    "resolutions_in_both_locks": {
+      "qs": "6.17.1",
+      "ip-address": "10.7.3"
+    },
+    "npm_ci_package_counts": {
+      "hosts/koishi": 233,
+      "clients/reference": 98
+    },
+    "npm_test_pass_counts": {
+      "hosts/koishi": 16,
+      "clients/reference": 25
+    },
+    "koishi_mcp": {
+      "command": "npm run test:mcp",
+      "exit_code": 0,
+      "output": "2 passed, 0 failed, 0 skipped."
+    },
+    "qs_provenance": "PR #82 (issue #69) updated body-parser to 2.4.0 and qs to 6.17.1 in both locks."
+  },
+  "lock_update": {
+    "command_in_each_package": "npm update ip-address --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "exit_code": 0,
+    "resolutions_in_both_locks": {
+      "qs": "6.17.1",
+      "ip-address": "10.7.7"
+    },
+    "ip_address_parent_ranges": {
+      "express-rate-limit@8.7.1": "^10.2.0",
+      "socks@2.8.10 (Koishi test dependency tree)": "^10.1.1"
+    },
+    "qs_parents": {
+      "both": [
+        "express@5.3.0",
+        "body-parser@2.4.0"
+      ],
+      "additional_koishi_paths": [
+        "co-body@6.2.0",
+        "formidable@2.1.5"
+      ]
+    },
+    "diff": "Each lock updates only the ip-address version, tarball URL and integrity. Clean installation resolves one copy per package and matches the registry integrity.",
+    "lock_sha256": {
+      "hosts/koishi/package-lock.json": "ee6c8fbd61086f490a938e1426586e55b8e403ab98d9583896150680033d4158",
+      "clients/reference/package-lock.json": "72f0d79b2040f1cbe695c95c3f20fcbdf0629fbb018103229ffa73ff34e946eb"
+    }
+  },
+  "checks": [
+    {
+      "cwd": ".",
+      "command": "cargo build -p ligamina-cli --locked",
+      "exit_code": 0,
+      "output": "Finished dev profile. The daemon executable is used by the MCP tests."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm ci",
+      "exit_code": 0,
+      "output": "Added 233 packages."
+    },
+    {
+      "cwd": "clients/reference",
+      "command": "npm ci",
+      "exit_code": 0,
+      "output": "Added 98 packages."
+    },
+    {
+      "cwd": "both Node packages",
+      "command": "npm ls qs ip-address --all",
+      "exit_code": 0,
+      "output": "Every listed path resolves qs@6.17.1 or ip-address@10.7.7. Koishi dedupes the additional socks, co-body and formidable paths."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "16 passed, 0 failed, 0 skipped."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm run test:mcp",
+      "exit_code": 0,
+      "output": "2 passed, 0 failed, 0 skipped. Stdio negotiation and Streamable HTTP command exposure."
+    },
+    {
+      "cwd": "clients/reference",
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "25 passed, 0 failed, 0 skipped."
+    },
+    {
+      "cwd": ".",
+      "command": "pwsh -NoProfile -File init.ps1 -Mode docs",
+      "exit_code": 0,
+      "output": "30 documents, 908 local links, 17 indexed historical Markdown files, 72 features, 0 failures."
+    },
+    {
+      "cwd": ".",
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output": "4 passed, 0 failed."
+    },
+    {
+      "cwd": ".",
+      "command": "node scripts/render-readme.mjs --check",
+      "exit_code": 0,
+      "output": "Acceptance evidence blocks match validated phase-one, phase-two, and phase-three reports."
+    }
+  ],
+  "audit": {
+    "command_in_each_package": "npm audit --omit=dev --package-lock-only --json",
+    "exit_code_before_and_after": 1,
+    "packages_before_in_each_lock": [
+      "fast-uri",
+      "ip-address"
+    ],
+    "packages_after_in_each_lock": [
+      "fast-uri"
+    ],
+    "removed_advisory": "GHSA-rxp7-6hxx-x8q5"
+  },
+  "dependabot": {
+    "api": "repos/Enoa-devteam/Ligamina/dependabot/alerts/<number>",
+    "observed_before_merge": [
+      {
+        "number": 25,
+        "package": "qs",
+        "manifest": "hosts/koishi/package-lock.json",
+        "state": "fixed"
+      },
+      {
+        "number": 8,
+        "package": "qs",
+        "manifest": "clients/reference/package-lock.json",
+        "state": "fixed"
+      },
+      {
+        "number": 16,
+        "package": "ip-address",
+        "manifest": "hosts/koishi/package-lock.json",
+        "state": "open"
+      },
+      {
+        "number": 1,
+        "package": "ip-address",
+        "manifest": "clients/reference/package-lock.json",
+        "state": "open"
+      }
+    ],
+    "post_merge_verification": "pending"
+  }
+}
