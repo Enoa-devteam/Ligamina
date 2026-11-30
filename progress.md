@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-11-30 Dependabot 维护依赖。** 固定 [告警和原始文件基线](outputs/acceptance/dependabot-alert-baseline-20261130.json)，包括 1,389 个告警编号、167 个 Git 文件和 #77 的 36 个哈希绑定文件。#94 合并后两项 ip-address 告警已固定，fast-uri、opentelemetry-api 和 pytest 已完成本地验证。 [本地验证](outputs/acceptance/dependabot-maintained-20261130.json)
+
 - **2026-11-30 Issue #72 / feat-072 本地验收通过。** 组织仓库基线 `af3a3e1` 已通过 #69 将两处 `qs` 更新至 6.17.1，告警 #25/#8 已 fixed。本次将两处 `ip-address` 从 10.7.3 更新至 10.7.7，核验了 `express-rate-limit` 与 Koishi 额外的 `socks` 路径。Windows Node 24.20.0 下，两处 `npm ci` 与 `npm ls qs ip-address --all` 通过，Koishi 16 项、MCP 2 项、参考客户端 25 项通过。两份生产依赖审计均移除了本次目标公告。[本地验证结果](outputs/acceptance/issue-72-qs-ip-address-20261130.json) 合入后待复核 #16/#1。
 
 - **2026-11-30 Issue #71 / feat-071 本地验收通过。** 基于组织仓库 `main@6d5d2c0`，Koishi 与参考客户端锁定 `hono 4.13.23` 和 `@hono/node-server 2.1.11`。Windows Node 24.20.0 下双方 `npm ci` 通过，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份生产依赖审计均移除了目标公告，各仍报告 `fast-uri` 和 `ip-address`。14 条目标 Dependabot 告警待合入后复核。[命令与验收记录](outputs/acceptance/issue-71-mcp-hono-20261130.json)

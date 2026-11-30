@@ -1,0 +1,72 @@
+{
+  "baseline": "outputs/acceptance/dependabot-alert-baseline-20261130.json",
+  "baseline_sha256": "ee3eae7bd0f232d3fe399c10afada04ee42c5c58e90a5755c42dc0108899a01f",
+  "fix_ip_address_merge": "daa483dba1e08b4d1d58c893bc312cb635a65111",
+  "alerts_fixed_for_issue_72": [
+    1,
+    8,
+    16,
+    25
+  ],
+  "pending_github_confirmation": [
+    4,
+    5,
+    6,
+    7,
+    19,
+    20,
+    21,
+    22,
+    36,
+    38
+  ],
+  "resolutions": {
+    "ip-address": "10.7.7",
+    "qs": "6.17.1",
+    "fast-uri": "3.1.9",
+    "opentelemetry-api": "1.45.2",
+    "pytest": "9.0.3",
+    "nonebug": "0.4.4",
+    "pytest-asyncio": "1.4.0"
+  },
+  "toolchain": {
+    "node": "24.22.1",
+    "npm": "12.0.2",
+    "python": "3.12.14",
+    "uv": "0.12.5"
+  },
+  "checks": [
+    {
+      "command": "pwsh -NoProfile -File init.ps1 -Mode docs",
+      "result": "Baseline passed, 30 documents, 906 links, 71 features."
+    },
+    {
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "result": "Baseline 4 passed."
+    },
+    {
+      "command": "npm ci && npm ls qs ip-address fast-uri --all && npm test",
+      "result": "Koishi 16 and reference client 25 passed."
+    },
+    {
+      "command": "npm run test:mcp",
+      "result": "Koishi 2 passed with the worktree-local Cargo target directory. The initial shared target directory was incompatible with the tests’ executable path."
+    },
+    {
+      "command": "uv run --locked --project hosts/nonebot --python 3.12.14 pytest --collect-only -q hosts/nonebot/tests",
+      "result": "7 collected."
+    },
+    {
+      "command": "uv run --locked --project hosts/nonebot --python 3.12.14 pytest -q hosts/nonebot/tests",
+      "result": "7 passed."
+    },
+    {
+      "command": "uv run --locked --project hosts/nonebot --python 3.12.14 python hosts/nonebot/tests/<probe>.py",
+      "result": "native_smoke, native_bridge, command_tools and worker_smoke passed."
+    },
+    {
+      "command": "uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_native_runner lab.tests.test_compare",
+      "result": "17 passed."
+    }
+  ]
+}
