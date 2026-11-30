@@ -42,6 +42,8 @@ bash init.sh full
 
 双平台完整检查会在 Lab 全量测试前运行 `python -m lab.automation.p7_source_audit_cache`，从冻结 catalog lock 下载并校验 P7 来源审计测试需要的精确归档，再将版本库内 hash-bound 的依赖锁副本写入外置 artifact cache。归档和依赖锁都按 SHA-256 与锁定记录核验；归档不安装或执行，下载 host 受 allowlist 限制。
 
+CI 并行运行 `windows checks`、`linux checks`、Windows 打包安装验收和 Linux 容器构建。Windows 测试作业用 `scripts/check.ps1 -SkipWindowsBundle` 运行测试与 G1 smoke。打包作业检出同一提交，构建 release 和 bundle，再执行安装验收。Windows 安装报告在 `ci-evidence-windows-install`，双平台 smoke 报告在各自的 `ci-evidence-windows` 和 `ci-evidence-linux`。本地 `init.ps1 -Mode full` 仍包含 Windows release 和 bundle 构建。Cargo 缓存按作业、平台及工具链隔离，Cargo 和 uv 缓存由默认分支成功作业写入，供后续 PR 恢复。npm 和 uv 依赖仍从各自的锁文件安装。
+
 ## 运行与诊断
 
 ```powershell

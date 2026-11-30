@@ -1,4 +1,4 @@
-param()
+param([switch]$SkipWindowsBundle)
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -55,11 +55,15 @@ try {
 
     Invoke-Checked cargo @('fmt', '--all', '--', '--check')
     Invoke-Checked cargo @('test', '--workspace', '--locked')
-    Invoke-Checked cargo @('build', '--release', '--locked')
+    if (-not $SkipWindowsBundle) {
+        Invoke-Checked cargo @('build', '--release', '--locked')
+    }
 
     New-Item -ItemType Directory -Force outputs/acceptance | Out-Null
     Invoke-Checked uv @('run', '--locked', '--project', 'lab', '--python', '3.12.14', 'python', 'lab/run.py', '--suite', 'smoke', '--platform', 'windows', '--report', 'outputs/acceptance/ci-smoke-windows.json')
-    Invoke-Checked pwsh @('-NoProfile', '-File', 'deploy/windows/build-bundle.ps1')
+    if (-not $SkipWindowsBundle) {
+        Invoke-Checked pwsh @('-NoProfile', '-File', 'deploy/windows/build-bundle.ps1')
+    }
 }
 finally {
     Pop-Location
