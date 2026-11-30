@@ -26,6 +26,8 @@ bash init.sh full
 
 工具链以 [Rust 配置](../../rust-toolchain.toml)、[NoneBot profile](../../hosts/nonebot/pyproject.toml)、[Koishi profile](../../hosts/koishi/package.json)、[检查入口](../../scripts/check.ps1) 为准。基线 Rust 1.97.1、CPython 3.12.14、Node 24.20.0、uv 0.12.5。保持系统默认环境，通过锁文件和项目环境安装。
 
+NoneBot 和 AstrBot 的锁允许从 CPython 3.12.14 起的 3.12 补丁版本，供 Dependabot 解析。两个 Host 的本地默认解释器、CI 和交付仍固定 3.12.14，验收结果以实际运行的解释器为准。合成差分 fixture 单独绑定[固定测试输入](../../samples/fixtures/event-routing/single-group-reply.lock.txt)的 SHA-256，实际插件验收仍绑定执行时的 Host 或插件 profile 依赖锁。
+
 ## 按改动选择检查
 
 | 改动 | 必要验证 |
@@ -45,6 +47,8 @@ bash init.sh full
 CI 并行运行 `windows checks`、`linux checks`、Windows 打包安装验收和 Linux 容器构建。Windows 测试作业用 `scripts/check.ps1 -SkipWindowsBundle` 运行测试与 G1 smoke。打包作业检出同一提交，构建 release 和 bundle，再执行安装验收。Windows 安装报告在 `ci-evidence-windows-install`，双平台 smoke 报告在各自的 `ci-evidence-windows` 和 `ci-evidence-linux`。本地 `init.ps1 -Mode full` 仍包含 Windows release 和 bundle 构建。Cargo 缓存按作业、平台及工具链隔离，Cargo 和 uv 缓存由默认分支成功作业写入，供后续 PR 恢复。npm 和 uv 依赖仍从各自的锁文件安装。
 
 Windows 打包验收从 [受维护的 autohelp profile](../../samples/fixtures/windows-install/nonebot-autohelp/uv.lock) 锁定安装依赖。验收检查 [样本清单](../../samples/third-party.lock.json) 中的插件版本和 wheel SHA-256，并通过虚拟网关验证真实插件的帮助响应。更新此锁后需复跑 Windows 打包安装验收。
+
+面向 `main` 的 PR 运行 [Dependency Review](../../.github/workflows/dependency-review.yml)。检查通过 GitHub 依赖图审查新增的 High/Critical 公告，覆盖运行、开发和未知作用域。作业仅使用只读权限，无需检出 PR 文件或安装依赖。
 
 ## 运行与诊断
 

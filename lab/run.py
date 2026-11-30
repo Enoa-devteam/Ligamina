@@ -485,10 +485,11 @@ def wait_for_host_status(api: Api, base_url: str, admin_token: str, host_id: str
 
 
 def run_negative_differential() -> dict[str, Any]:
-    case = load_case(ROOT / "samples/fixtures/event-routing/single-group-reply.json")
+    case_path = ROOT / "samples/fixtures/event-routing/single-group-reply.json"
+    case = load_case(case_path)
     profile = ROOT / "samples/profiles/nonebot-group-v0.1.json"
     harness = ROOT / "lab/test_workers/fixture_harness.py"
-    lockfile = ROOT / "hosts/nonebot/uv.lock"
+    lockfile = case_path.with_suffix(".lock.txt")
     base = [
         sys.executable,
         str(harness),

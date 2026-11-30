@@ -2,6 +2,8 @@
 
 ## Current Objective
 
+- **2026-11-30 #101 / feat-078。** 两个 Host 的 Python 锁允许解析 3.12 补丁版本，运行验收仍用 3.12.14。NoneBot 7 项及原生 Bridge、AstrBot Bridge smoke 和发布依赖清单比较已通过。待托管验收、真实更新作业和 #40 读回。 [更新配置](.github/dependabot.yml)
+
 - **2026-11-30 #101 / feat-077 完成。** 四批历史依赖经 #108、#106、#105、#109 移出默认分支，1,035 条历史告警逐号确认关闭。原始 1,389 条告警均已 fixed，默认分支开放告警为 0。 [合入后逐编号记录](outputs/acceptance/dependabot-historical-post-merge-20261130.json) · [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130)
 
 - **2026-11-30 #76 / feat-076。** Windows 安装验收切换到受维护的 autohelp 锁。Windows CPython 3.12.14 上干净锁定安装成功，读到插件 0.1.7 和 opentelemetry-api 1.45.2。PR #104 已合入，托管 Windows 8/8，确认原 wheel、修复依赖版本和虚拟网关帮助响应。历史 C14 缓存脚本仍按原快照复现。 [维护锁](samples/fixtures/windows-install/nonebot-autohelp/uv.lock)

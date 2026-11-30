@@ -32,6 +32,10 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
+    # Koishi Core 4.18 requires Minato 3 and Cordis 3. See PR #40.
+    ignore:
+      - dependency-name: "@minatojs/driver-sqlite"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build(deps)"
       prefix-development: "build(deps-dev)"
