@@ -5825,7 +5825,7 @@
       ],
       "status": "in-progress",
       "done_when": "两项 uv 版本更新作业恢复，受维护依赖运行通过，#40 处置完成且告警复查通过。",
-      "evidence": "Windows 3.12.14 基线和变更后检查通过。NoneBot pytest 7/7 与 native Bridge 通过，AstrBot Bridge smoke 通过，两份 uv.lock 只有 Python 范围变化，AstrBot 发布依赖清单内容一致。",
+      "evidence": "Windows 3.12.14 基线和变更后检查通过。NoneBot pytest 7/7 与 native Bridge 通过，AstrBot Bridge smoke 通过，两份 uv.lock 只有 Python 范围变化，AstrBot 发布依赖清单内容一致。CPython 3.12.16 锁检查通过。合成差分测试的旧失败已复现，改用固定测试输入后 17 项通过，错误收件人复现仍被拒绝。",
       "evidence_paths": [
         ".github/dependabot.yml",
         "hosts/nonebot/uv.lock",

@@ -26,7 +26,7 @@ bash init.sh full
 
 工具链以 [Rust 配置](../../rust-toolchain.toml)、[NoneBot profile](../../hosts/nonebot/pyproject.toml)、[Koishi profile](../../hosts/koishi/package.json)、[检查入口](../../scripts/check.ps1) 为准。基线 Rust 1.97.1、CPython 3.12.14、Node 24.20.0、uv 0.12.5。保持系统默认环境，通过锁文件和项目环境安装。
 
-NoneBot 和 AstrBot 的锁允许从 CPython 3.12.14 起的 3.12 补丁版本，供 Dependabot 解析。两个 Host 的本地默认解释器、CI 和交付仍固定 3.12.14，验收结果以实际运行的解释器为准。
+NoneBot 和 AstrBot 的锁允许从 CPython 3.12.14 起的 3.12 补丁版本，供 Dependabot 解析。两个 Host 的本地默认解释器、CI 和交付仍固定 3.12.14，验收结果以实际运行的解释器为准。合成差分 fixture 单独绑定[固定测试输入](../../samples/fixtures/event-routing/single-group-reply.lock.txt)的 SHA-256，实际插件验收仍绑定执行时的 Host 或插件 profile 依赖锁。
 
 ## 按改动选择检查
 

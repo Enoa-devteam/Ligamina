@@ -15,7 +15,7 @@ from lab.native_runner import execute_harness, load_case, run_pair
 ROOT = Path(__file__).resolve().parents[2]
 HARNESS = ROOT / "lab/test_workers/fixture_harness.py"
 PROFILE = ROOT / "samples/profiles/nonebot-group-v0.1.json"
-LOCKFILE = ROOT / "hosts/nonebot/uv.lock"
+LOCKFILE = ROOT / "samples/fixtures/event-routing/single-group-reply.lock.txt"
 
 
 def fixture_command(*inject: str) -> list[str]:
