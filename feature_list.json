@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-30",
-  "active_feature": "feat-078",
+  "active_feature": null,
   "next_feature": null,
   "features": [
     {
@@ -5823,14 +5823,15 @@
       "dependencies": [
         "feat-077"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "两项 uv 版本更新作业恢复，受维护依赖运行通过，#40 处置完成。依赖审查通过正常 PR 和公开 fork 反例验收，随后启用 main 的必需检查并验证合并。",
-      "evidence": "Windows 3.12.14 基线和变更后检查通过。NoneBot pytest 7/7 与 native Bridge 通过，AstrBot Bridge smoke 通过，两份 uv.lock 只有 Python 范围变化，AstrBot 发布依赖清单内容一致。CPython 3.12.16 锁检查通过。合成差分测试的旧失败已复现，改用固定测试输入后 17 项通过，错误收件人复现仍被拒绝。",
+      "evidence": "PR #119 合入，3.12.14 验收与 3.12.16 锁解析通过，两项真实 Dependabot 更新成功。#40 关闭。main 必需检查阻止了公开 fork 反例，npm、uv、Cargo 的公告由独立作业确认。兼容 PR #121–#124 已通过门禁并合入，AstrBot 4.29.4 另见 #126。告警和 Dependabot 开放 PR 数均为 0。",
       "evidence_paths": [
         ".github/dependabot.yml",
         ".github/workflows/dependency-review.yml",
         "hosts/nonebot/uv.lock",
-        "hosts/astrbot/uv.lock"
+        "hosts/astrbot/uv.lock",
+        "outputs/acceptance/dependabot-closeout-20261130.json"
       ]
     }
   ]
