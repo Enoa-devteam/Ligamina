@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-11-30",
   "active_feature": null,
   "next_feature": null,
   "features": [
@@ -5663,6 +5663,19 @@
         "hosts/koishi/tests/frames.test.mjs",
         "crates/ligamina-core/tests/host_session.rs",
         "lab/tests/test_astrbot_tool_campaign.py"
+      ]
+    },
+    {
+      "id": "feat-067",
+      "task_id": "ISSUE-68",
+      "name": "升级 NoneBot 运行时 certifi",
+      "description": "修复 Dependabot #37（GHSA-6q48-6c7w-9gw2），定向更新 hosts/nonebot/uv.lock。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "锁定安全版本并复核依赖差异；Python 3.12.14 的 NoneBot 测试通过；重建 Linux 镜像、核验镜像内版本并通过 Compose smoke；合入默认分支后确认 Dependabot #37 为 fixed。",
+      "evidence": "本地验收通过。仅锁定 certifi 2026.10.19，requests 仍为 2.34.2。NoneBot 7 项测试及 4 个探针通过，Linux 镜像重建和 Compose smoke 通过。NoneBot 运行虚拟环境未安装该 dev 依赖链，基础 Python 镜像的 pip 内置证书包另有观测记录。尚待默认分支合入后复核告警 #37。",
+      "evidence_paths": [
+        "outputs/acceptance/issue-68-nonebot-certifi-20261130.json"
       ]
     }
   ]
