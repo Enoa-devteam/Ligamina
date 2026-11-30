@@ -70,6 +70,8 @@ git archive --format=zip --output=t13-wsl-full-retry-from-git.zip refs/tags/evid
 
 ## 第四阶段行为与运行就绪
 
+- P4-05 Koishi canary 的历史复现使用证据标签检出，并按原报告准备离线缓存。该检出保留 canary 脚本和 Docker 构建上下文中的原 Git 文件。 [历史 canary 目录](https://github.com/Enoa-devteam/Ligamina/tree/evidence/dependabot-historical-locks-20261130/outputs/acceptance/phase4-p405-live-20261029) · [补充批恢复验证](../../outputs/acceptance/dependabot-archive-supplemental-20261130.json)
+
 - [P4-04 恢复原 Enforcement scope 的计划与状态](../plans/2026-10-26-phase-4-behavior-readiness.md)：runner-only 子任务保留为历史完成项；当前恢复 guest policy 准入与目录行为验收。
 - [P4-05 field candidate preflight（历史快照）与后续 live canary](../plans/2026-10-26-phase-4-behavior-readiness.md)：Koishi Echo synthetic ingress 的三次独立 outbound attempt 均收到 SnowLuma/QQNT `result=120` 拒绝，API 未接受、接收端 marker 未观察，Core operation 保持 `unknown`，`P4-FIELD=blocked`。SnowLuma v2.2.1 仍没有 `120` 映射；第三方另有空 `errMsg` 的偶发拒绝观察，但缺样本量/版本/TRACE，只能作为低置信度瞬时拒绝线索，不能解释本次三连失败。详见[result=120 原始诊断](../../outputs/acceptance/phase4-p405-live-20261029/phase4-p405-result120-diagnosis-20261029.json)、[上游复查](../../outputs/acceptance/phase4-p405-live-20261029/phase4-p405-result120-upstream-review-20261029.json)和[preflight accounting](../../outputs/acceptance/phase4-p405-live-20261029/phase4-p405-preflight-accounting-20261029.json)。三个旧 operation 不重放，也不再由 Ligamina 直连 SnowLuma；用户指定的新现场回复须经过现有 Stella 正常 ingress 路径，详见下一条。
 - [P4-05 Stella-path preflight](../../outputs/acceptance/phase4-p405-live-20261029/phase4-p405-stella-path-preflight-20261029.json)：当前 Stella 6.3.0 process 与 OneBot link 只读可达，但 deploy manager 状态不一致；WebChat 是虚拟会话且没有 QQ send API。本次未发消息。未来新的 field reply 必须由真实群 ingress 触发并由现有 Stella process 发送；三个 direct-SnowLuma canary 仍是 unknown，不能计作 Stella 端到端验收。`P4-FIELD=blocked`，等待一条新鲜入站触发与接收端观察。
