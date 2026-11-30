@@ -2,6 +2,9 @@
 
 ## Current Objective
 
+- **2026-11-30 Issue #70 / feat-070。** 工作树为 `E:/stella/Ligamina-issue-70`，分支为 `codex/issue-70-koishi-undici`。在 Node 24.20.0 下进入 `hosts/koishi` 执行 `npm ci`、`npm ls undici --all` 和 `npm test`，在仓库根运行 `pwsh -NoProfile -File init.ps1 -Mode docs`。[验证命令与结果](outputs/acceptance/issue-70-koishi-undici-20261130.json)
+- **合入后复核。** 对 24、26、27、28 分别运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`，四条均为 `fixed` 后关闭 `feat-070`。`harness-creator` 由本地可选安装，`skills-lock.json` 记录安装元数据。
+
 - **2026-11-30 CI-SPEED / feat-069。** 改动位于 `E:/stella/Ligamina-ci-speed` 的 `codex/ci-speed`，基于组织仓库 `main` 的 `31a831a`。Windows 测试入口为 `pwsh -NoProfile -File scripts/check.ps1 -SkipWindowsBundle`。独立打包作业执行 `cargo build --release --locked`、`deploy/windows/build-bundle.ps1` 和 `scripts/windows-install-acceptance.ps1`。Linux 执行 `bash scripts/check.sh` 与独立的 Compose build。[验证命令与证据](outputs/acceptance/ci-speed-verification-20261130.json)
 - **托管验证待执行。** 对 `Enoa-devteam/Ligamina` 的新分支或 PR 用 `gh run view <run-id> --repo Enoa-devteam/Ligamina --json createdAt,updatedAt,jobs,conclusion` 记录四个作业的冷缓存结果。默认分支成功运行并写入缓存后，比较后续 PR 的缓存恢复、四项结论和总等待时间，再关闭 `feat-069`。
 
