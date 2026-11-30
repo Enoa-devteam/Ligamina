@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "repository": "Enoa-devteam/Ligamina",
+  "reviewed_main": "c0f75a9659678e74b37c5fe5ce549de921154815",
+  "captured_at_utc": "2026-11-30T10:44:47.678485+00:00",
+  "updater_fix": {
+    "number": 119,
+    "base": "622e36e4cb4b80458a39563715b79bb230124b37",
+    "head": "90835db5abe451d9db9038bc22aa3fd1a9367007",
+    "sha": "d0bc281f3c13d68a6f1e2dd4a9cf88f2bf99e42c",
+    "tree": "a44e1f70b10aa7b8b0b65991d3e84f8b98eb9c4a",
+    "checks": [
+      "Windows packaging and install acceptance",
+      "linux checks",
+      "windows checks",
+      "Linux container build",
+      "Linux contracts and automation regressions",
+      "Dependency Review"
+    ]
+  },
+  "live_updater_jobs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-30T10:28:55Z",
+      "databaseId": 46400398352,
+      "headSha": "d0bc281f3c13d68a6f1e2dd4a9cf88f2bf99e42c",
+      "name": "uv in /hosts/nonebot - Update #1739591357",
+      "status": "completed",
+      "url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46400398352"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-30T10:28:56Z",
+      "databaseId": 46400400843,
+      "headSha": "d0bc281f3c13d68a6f1e2dd4a9cf88f2bf99e42c",
+      "name": "uv in /hosts/astrbot - Update #1739591366",
+      "status": "completed",
+      "url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46400400843"
+    }
+  ],
+  "python": {
+    "runtime": "3.12.14",
+    "dependabot": "3.12.16",
+    "tested_locked_resolution": [
+      "3.12.14",
+      "3.12.16"
+    ]
+  },
+  "koishi": {
+    "pull_request": 40,
+    "state": "CLOSED",
+    "url": "https://github.com/Enoa-devteam/Ligamina/pull/40",
+    "policy_merge": "d0bc281f3c13d68a6f1e2dd4a9cf88f2bf99e42c",
+    "latest_koishi_core": "4.18.11",
+    "koishi_minato": "^3.7.0",
+    "koishi_cordis": "^3.18.1",
+    "proposed_sqlite_driver": "5.0.3",
+    "driver_minato": "^4.0.1",
+    "driver_cordis": "^4.0.0-rc.3",
+    "failed_runtime_test": "app.database.createUser",
+    "ignore_type": "version-update:semver-major",
+    "security_update_ignore": false
+  },
+  "dependency_review": {
+    "severity_threshold": "high",
+    "scopes": [
+      "runtime",
+      "development",
+      "unknown"
+    ],
+    "required_rule": "https://github.com/Enoa-devteam/Ligamina/rules/28383618",
+    "required_rule_id": 28383618,
+    "successful_observation": {
+      "app": 15368,
+      "app_slug": "github-actions",
+      "details_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46399018240/job/141780318395",
+      "id": 141780318395
+    },
+    "negative_public_fork": [
+      {
+        "kind": "cargo",
+        "head": "4c4a82a6b2106fc59be1f5ec00ca7adcf6727ac3",
+        "check": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46399199391/job/141780934382",
+        "conclusion": "FAILURE",
+        "advisory": "GHSA-m665-v7pm-7grj",
+        "public_fork": true,
+        "contents_permission": "read",
+        "secrets_accessible": false
+      },
+      {
+        "kind": "npm",
+        "head": "216aceadee14f1eee0800ad9e87b942b46cd75cc",
+        "check": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46399491084/job/141781938974",
+        "conclusion": "FAILURE",
+        "advisory": "GHSA-2m5v-pch6-74hx",
+        "public_fork": true,
+        "contents_permission": "read",
+        "secrets_accessible": false
+      },
+      {
+        "kind": "uv",
+        "head": "9bcbd3bdc6d7d13f9d45616fc796f30b432f606d",
+        "check": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46399576376/job/141782230513",
+        "conclusion": "FAILURE",
+        "advisory": "GHSA-vqfr-h8mv-ghfj",
+        "public_fork": true,
+        "contents_permission": "read",
+        "secrets_accessible": false
+      }
+    ],
+    "required_block": {
+      "ruleset_id": 28383618,
+      "pr": 120,
+      "head": "9bcbd3bdc6d7d13f9d45616fc796f30b432f606d",
+      "merge_state": "BLOCKED",
+      "required_check": {
+        "link": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46399576376/job/141782230513",
+        "name": "Dependency Review",
+        "state": "FAILURE"
+      }
+    },
+    "closed_probe": {
+      "closedAt": "2026-11-30T10:29:53Z",
+      "state": "CLOSED",
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/120"
+    },
+    "tested_manifests": {
+      "npm": "package-lock.json",
+      "uv": "uv.lock",
+      "cargo": "Cargo.lock"
+    },
+    "out_of_scope": [
+      "external plugin caches and archives",
+      "dependencies only discovered at runtime"
+    ],
+    "valid_merges_after_enforcement": [
+      {
+        "number": 121,
+        "base": "d0bc281f3c13d68a6f1e2dd4a9cf88f2bf99e42c",
+        "head": "caabe09f2daff5b092b652b113707aa86e7a2614",
+        "sha": "605743cfa9ce29b272d5a5f1826aef77a9f8f555",
+        "tree": "5ea80a18f019886cae8906fed7dffba113557315",
+        "checks": [
+          "Linux contracts and automation regressions",
+          "windows checks",
+          "linux checks",
+          "Windows packaging and install acceptance",
+          "Linux container build",
+          "Dependency Review"
+        ]
+      },
+      {
+        "number": 122,
+        "base": "605743cfa9ce29b272d5a5f1826aef77a9f8f555",
+        "head": "2ea06b11c26903c5ba949e2397cc6c719dfa7fad",
+        "sha": "94696b61709a026957b1983e872b094b9eab4212",
+        "tree": "d6f3c6388b166a8e205a6817a665db3a655b4d0b",
+        "checks": [
+          "Dependency Review",
+          "linux checks",
+          "Linux container build",
+          "Windows packaging and install acceptance",
+          "windows checks",
+          "Linux contracts and automation regressions"
+        ]
+      },
+      {
+        "number": 124,
+        "base": "94696b61709a026957b1983e872b094b9eab4212",
+        "head": "2fdadc25a0def7cf15ac107365cc2ed202807fc2",
+        "sha": "b8004b925e9e400ddb5e245f9ad44157cb41a148",
+        "tree": "8f2934317c7dea4ad100d230426f4522e626a0e5",
+        "checks": [
+          "Windows packaging and install acceptance",
+          "windows checks",
+          "linux checks",
+          "Linux container build",
+          "Dependency Review",
+          "Linux contracts and automation regressions"
+        ]
+      },
+      {
+        "number": 123,
+        "base": "b8004b925e9e400ddb5e245f9ad44157cb41a148",
+        "head": "ab5771886c70d77de963651399a0811507a6ce77",
+        "sha": "c0f75a9659678e74b37c5fe5ce549de921154815",
+        "tree": "1aede7a40484b4cc110d6538cf44dfff71d3ce4e",
+        "checks": [
+          "linux checks",
+          "Windows packaging and install acceptance",
+          "windows checks",
+          "Linux container build",
+          "Linux contracts and automation regressions",
+          "Dependency Review"
+        ]
+      }
+    ]
+  },
+  "maintained_dependency_versions": {
+    "nonebot": {
+      "jsonschema": "4.26.0",
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0"
+    },
+    "astrbot": {
+      "astrbot": "4.29.1",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "astrbot_requirements_export_sha256": "b417a4b3613780ea45ea6ce0f138135e7cb37c9370d54fbaf9eaada245028f06",
+  "separate_astrbot_framework_admission": {
+    "pr": 125,
+    "state": "CLOSED",
+    "head": "7c2b0771c220542b6299624eb91a3779b81fd3ae",
+    "url": "https://github.com/Enoa-devteam/Ligamina/pull/125",
+    "tracking_issue": "https://github.com/Enoa-devteam/Ligamina/issues/126",
+    "existing_framework": "4.29.1",
+    "proposed_framework": "4.29.4",
+    "bound_entrypoints": [
+      "deploy/lab/linux/astrbot/astrbot-runtime.Dockerfile",
+      "lab/astrbot_native_runtime.py",
+      "lab/astrbot_tool_campaign.py"
+    ]
+  },
+  "open_dependabot_alerts": 0,
+  "open_dependabot_pull_requests": []
+}

@@ -2,7 +2,7 @@
 
 ## Current Objective
 
-- **2026-11-30 #101 / feat-078。** 两个 Host 的 Python 锁允许解析 3.12 补丁版本，运行验收仍用 3.12.14。NoneBot 7 项及原生 Bridge、AstrBot Bridge smoke 和发布依赖清单比较已通过。待托管验收、真实更新作业和 #40 读回。 [更新配置](.github/dependabot.yml)
+- **2026-11-30 #101、#78 / feat-078 完成。** 两个 Python Host 更新器在默认分支成功，四项兼容更新已合入，#40 已关闭。Dependency Review 在 main 已必需，公开 fork 三类公告反例均失败。开放告警和 Dependabot PR 均为 0。AstrBot 4.29.4 验收由 [#126](https://github.com/Enoa-devteam/Ligamina/issues/126) 跟踪。 [更新与门禁证据](outputs/acceptance/dependabot-closeout-20261130.json)
 
 - **2026-11-30 #101 / feat-077 完成。** 四批历史依赖经 #108、#106、#105、#109 移出默认分支，1,035 条历史告警逐号确认关闭。原始 1,389 条告警均已 fixed，默认分支开放告警为 0。 [合入后逐编号记录](outputs/acceptance/dependabot-historical-post-merge-20261130.json) · [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130)
 
