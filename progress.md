@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-11-30 Issue #71 / feat-071 本地验收通过。** 基于组织仓库 `main@6d5d2c0`，Koishi 与参考客户端锁定 `hono 4.13.23` 和 `@hono/node-server 2.1.11`。Windows Node 24.20.0 下双方 `npm ci` 通过，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份生产依赖审计均移除了目标公告，各仍报告 `fast-uri` 和 `ip-address`。14 条目标 Dependabot 告警待合入后复核。[命令与验收记录](outputs/acceptance/issue-71-mcp-hono-20261130.json)
+
 - **2026-11-30 Issue #70 / feat-070 本地验收通过。** Koishi 锁定 `undici 6.29.1`，保留现有父依赖范围。Windows Node 24.20.0 下干净安装成功，`npm ls` 确认只由开发依赖引入，16 项 Koishi 测试通过。本地 npm 审计已移除 `undici` 的公告。`harness-creator` 从 Git 索引移除并加入忽略规则，文档检查支持未安装技能的检出。四条 Dependabot 告警待合入后复核。[本地验证](outputs/acceptance/issue-70-koishi-undici-20261130.json)
 
 - **2026-11-30 CI-SPEED / feat-069。** 在 `codex/ci-speed` 并行运行双平台测试、Windows 打包安装验收和 Linux 容器构建。新增按作业和平台隔离的 Cargo 依赖缓存、npm 下载缓存，并把 AstrBot 锁文件纳入 uv 缓存键。改动前四次成功的托管运行均由 Windows 决定完成时间，Windows 作业耗时 12 分 35 秒至 15 分 40 秒。本地 Windows 全量重跑通过，安装验收 8/8 通过。Linux 测试分段通过，双平台各 63 项 Rust 测试及 G1 smoke 通过，Linux 容器构建通过。托管 CI 冷、热缓存对照待执行。[基线与本地验证](outputs/acceptance/ci-speed-verification-20261130.json)

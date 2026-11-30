@@ -5717,6 +5717,21 @@
         "hosts/koishi/package-lock.json",
         "outputs/acceptance/issue-70-koishi-undici-20261130.json"
       ]
+    },
+    {
+      "id": "feat-071",
+      "task_id": "ISSUE-71",
+      "name": "修复 MCP 依赖链的 Hono 安全告警",
+      "description": "定向更新 Koishi Host 和参考客户端锁文件中的 hono 与 @hono/node-server，处置 Dependabot #9–#15 和 #29–#35。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "两份锁文件均解析到兼容的补丁版本，双方 npm ci 与 npm test、Koishi npm run test:mcp 通过。合入默认分支后确认 14 条目标 Dependabot 告警为 fixed。",
+      "evidence": "本地验收通过。两处锁定 hono 4.13.23、@hono/node-server 2.1.11，符合 MCP SDK 和 peer 约束。Windows Node 24.20.0 下双方 npm ci 成功，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份生产依赖审计均移除了 7 个目标公告。等待合入组织仓库默认分支后复核 14 条 Dependabot 告警。",
+      "evidence_paths": [
+        "hosts/koishi/package-lock.json",
+        "clients/reference/package-lock.json",
+        "outputs/acceptance/issue-71-mcp-hono-20261130.json"
+      ]
     }
   ]
 }
