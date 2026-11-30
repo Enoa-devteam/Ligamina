@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-11-30 Issue #69 / feat-068 本地验收通过。** Koishi 和参考客户端均定向锁定 `body-parser 2.4.0`、`zod 4.6.7`，以及新版 `body-parser` 要求的 `qs 6.17.1`。Windows Node 24.20.0 下两个 `npm ci` 成功，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份锁树的生产依赖审计均移除了两个目标公告。四条 Dependabot 告警等待默认分支合入后复核。[验收记录](outputs/acceptance/issue-69-node-security-20261130.json)
+
 - **2026-11-30 PR #79 CI 修复。** 三个托管任务在 Native/Federated 样本上报 `environment_mismatch`，样本的 `lockfile_sha256` 仍指向升级前的 NoneBot 锁文件。已同步样本指纹。修复前用同一用例复现失败，修复后 `uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_native_runner lab.tests.test_compare -v` 通过 17 项，G1 differential 仍能识别错误收件方。[失败的常规 CI](https://github.com/Enoa-devteam/Ligamina/actions/runs/46339539968) · [失败的 Phase 3 自测](https://github.com/Enoa-devteam/Ligamina/actions/runs/46339540049)
 
 - **2026-11-30 issue #68 / feat-067 本地验收通过，待合入后核验告警。** 更新 NoneBot 锁文件中的 `certifi` 为公告推荐的 `2026.10.19`，依赖链经 dev 组的 `nonebug` 和 `async-asgi-testclient` 引入，`requests` 仍锁在 `2.34.2`。Python 3.12.14 下 7 项测试、4 个 Host 探针及 Linux 镜像重建、双 Host Compose smoke 均通过。镜像内 NoneBot 虚拟环境未安装 `certifi`。基础镜像中 pip 25.0.1 自带的证书包仍为 `2024.08.30`，实测包含受影响根证书，属于基础镜像依赖。此次仅运行本地验收，告警 #37 仍为 `open`。[验证记录](outputs/acceptance/issue-68-nonebot-certifi-20261130.json)

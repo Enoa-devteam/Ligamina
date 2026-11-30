@@ -2,6 +2,9 @@
 
 ## Current Objective
 
+- **2026-11-30 Issue #69 / feat-068** 实现在 `codex/issue-69-node-security`。使用 Node 24.20.0，在 `hosts/koishi` 和 `clients/reference` 中分别执行 `npm ci`、`npm test` 和 `npm ls --omit=dev --all body-parser zod qs express @modelcontextprotocol/sdk`。Koishi 再执行 `npm run test:mcp`。[本地验证记录](outputs/acceptance/issue-69-node-security-20261130.json)
+- **合入后复核。** 等待 GitHub 扫描默认分支后，分别运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`，其中 `<number>` 为 2、3、17、18。四条均为 `fixed` 后关闭 feat-068。
+
 - **2026-11-30 PR #79 CI 修复。** `samples/fixtures/event-routing/single-group-reply.json` 已绑定升级后的 NoneBot 锁文件 SHA-256。可用 `uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_native_runner lab.tests.test_compare -v` 复跑，Windows 本地 17 项通过。托管结果见 [PR #79 检查](https://github.com/Enoa-devteam/Ligamina/pull/79/checks)，告警 #37 仍须在合入后确认。
 
 - **2026-11-30 issue #68 / feat-067。** 修复保存在工作树 `E:/stella/Ligamina-issue-68` 的 `codex/issue-68-nonebot-certifi` 分支。命令、结果、镜像摘要和基础镜像 pip 证书包观测见[验证记录](outputs/acceptance/issue-68-nonebot-certifi-20261130.json)。合入组织仓库默认分支后运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/37 --jq .state`，确认 `fixed` 后更新 `feat-067`。当前未执行部署。

@@ -1,0 +1,65 @@
+{
+  "task": "ISSUE-69",
+  "evidence_date": "2026-11-30",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/69",
+  "baseline_commit": "21865b7efc348dcbdda407686549d42559929053",
+  "worktree_branch": "codex/issue-69-node-security",
+  "local_acceptance": "passed",
+  "environment": {
+    "os": "Windows",
+    "lock_update": "Node 24.22.1 / npm 12.0.2",
+    "verification": "Node 24.20.0 / npm 11.19.0 / Rust 1.97.1"
+  },
+  "lock_update": {
+    "command": "npm update body-parser zod --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "exit_code": 0,
+    "output": "Only the body-parser, zod and qs package entries changed in each lockfile.",
+    "versions": {
+      "body-parser": { "before": "2.3.0", "after": "2.4.0", "first_patched": "2.4.0" },
+      "zod": { "before": "4.6.5", "after": "4.6.7", "first_patched": "4.6.6" },
+      "qs": { "before": "6.16.0", "after": "6.17.1", "required_by_body_parser": "^6.16.1" }
+    },
+    "sha256": {
+      "hosts/koishi/package-lock.json": "16ba680a48d871585e4af8026a7298e7166b1e370939d1d84712faccb3c0ba05",
+      "clients/reference/package-lock.json": "e02a607f6af0c08c8eb7bc94b98438bdd769aae4adfceafd2dabfbc98f23dffb"
+    }
+  },
+  "runtime_tree": {
+    "baseline_command": "npm ls --package-lock-only --all body-parser zod express @modelcontextprotocol/sdk",
+    "command_after_install": "npm ls --omit=dev --all body-parser zod qs express @modelcontextprotocol/sdk",
+    "exit_code": 0,
+    "output_in_both_directories": [
+      "@modelcontextprotocol/sdk@1.32.2 -> express@5.3.0 -> body-parser@2.4.0 -> qs@6.17.1",
+      "@modelcontextprotocol/sdk@1.32.2 -> zod@4.6.7",
+      "@modelcontextprotocol/sdk@1.32.2 -> zod-to-json-schema@3.25.2 -> zod@4.6.7 (deduped)"
+    ],
+    "koishi_dev_tree": "koa-body retains its dev-only zod@3.25.76. The installed production tree excludes that copy."
+  },
+  "checks": [
+    { "cwd": ".", "command": "cargo build --locked --package ligamina-cli", "exit_code": 0, "output": "Finished dev build for the MCP integration tests." },
+    { "cwd": "hosts/koishi", "command": "npm ci", "exit_code": 0, "output": "233 packages added." },
+    { "cwd": "hosts/koishi", "command": "npm test", "exit_code": 0, "output": "16 passed, 0 failed." },
+    { "cwd": "hosts/koishi", "command": "npm run test:mcp", "exit_code": 0, "output": "2 passed, 0 failed. Streamable HTTP and stdio." },
+    { "cwd": "clients/reference", "command": "npm ci", "exit_code": 0, "output": "98 packages added." },
+    { "cwd": "clients/reference", "command": "npm test", "exit_code": 0, "output": "25 passed, 0 failed." }
+  ],
+  "runtime_audit": {
+    "command": "npm audit --package-lock-only --omit=dev --json",
+    "directories": ["hosts/koishi", "clients/reference"],
+    "target_advisories_before_in_each": ["GHSA-27r3-jxmh-p828", "GHSA-mrhx-c7xc-m3w5"],
+    "target_advisories_after_in_each": [],
+    "counts_before_in_each": { "high": 2, "moderate": 5 },
+    "counts_after_in_each": { "high": 0, "moderate": 4 },
+    "exit_code_before_and_after": 1
+  },
+  "dependabot": {
+    "command": "gh api repos/Enoa-devteam/Ligamina/dependabot/alerts --paginate",
+    "observed_on_default_branch_before_merge": {
+      "2": "open",
+      "3": "open",
+      "17": "open",
+      "18": "open"
+    },
+    "post_merge_verification": "pending"
+  }
+}
