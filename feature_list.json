@@ -5677,6 +5677,19 @@
       "evidence_paths": [
         "outputs/acceptance/issue-68-nonebot-certifi-20261130.json"
       ]
+    },
+    {
+      "id": "feat-068",
+      "task_id": "ISSUE-69",
+      "name": "升级 Koishi 和参考客户端的 MCP 传递依赖",
+      "description": "定向更新两份 npm 锁文件中的运行时 body-parser 和 zod，处置 Dependabot #2、#3、#17、#18。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "两份锁文件的 MCP 运行时依赖树解析到修复版本；两个目录的 npm ci 和 npm test 通过，Koishi 的 npm run test:mcp 通过；合入默认分支后，四条 Dependabot 告警均为 fixed。",
+      "evidence": "两份锁文件的 MCP 运行时依赖均解析到 body-parser 2.4.0 和 zod 4.6.7，伴随升级 qs 6.17.1。Windows Node 24.20.0 下两个 npm ci 成功，Koishi 16 项及 MCP 2 项、参考客户端 25 项测试通过。生产依赖审计已移除两个目标公告。等待合入默认分支后复核四条告警。",
+      "evidence_paths": [
+        "outputs/acceptance/issue-69-node-security-20261130.json"
+      ]
     }
   ]
 }
