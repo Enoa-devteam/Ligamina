@@ -1,0 +1,79 @@
+{
+  "task": "ISSUE-68",
+  "evidence_date": "2026-11-30",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/68",
+  "advisory": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+  "baseline_commit": "708b888f933c5b1769de4251fd2456b0c4f31aed",
+  "worktree_branch": "codex/issue-68-nonebot-certifi",
+  "local_acceptance": "passed",
+  "environment": {
+    "host_tests": "Windows, CPython 3.12.14, uv 0.12.5",
+    "docker_build_and_smoke": "WSL Ubuntu 24.04, Docker Engine 29.1.3, Compose 2.40.3, BuildKit 0.35.1, linux/amd64"
+  },
+  "checks": [
+    {
+      "id": "locked-upgrade",
+      "commands": [
+        "uv lock --project hosts/nonebot --python 3.12.14 --upgrade-package certifi==2026.10.19",
+        "uv lock --check --project hosts/nonebot --python 3.12.14",
+        "uv tree --locked --project hosts/nonebot --python 3.12.14 --invert --package certifi",
+        "uv tree --locked --project hosts/nonebot --python 3.12.14 --invert --package certifi --no-dev",
+        "git diff --check"
+      ],
+      "exit_code": 0,
+      "output": "Resolved 50 packages. Updated certifi v2026.7.22 -> v2026.10.19. Parsed lockfile equality after removing the single certifi entry from each revision. requests remains 2.34.2. The dependency tree reaches certifi through nonebug (dev) -> async-asgi-testclient -> requests. The inverted tree has no entries under --no-dev.",
+      "version_selection": "The advisory lists 2026.10.18 as the first patched release and recommends 2026.10.19 or later. 2026.10.19 restores unaffected emSign roots."
+    },
+    {
+      "id": "nonebot-tests",
+      "command": "uv run --locked --project hosts/nonebot --python 3.12.14 pytest -q hosts/nonebot/tests",
+      "baseline": "7 passed in 3.03s",
+      "exit_code": 0,
+      "output": "7 passed in 0.50s",
+      "probes": {
+        "command_prefix": "uv run --locked --project hosts/nonebot --python 3.12.14 python hosts/nonebot/tests/",
+        "exit_codes": {
+          "native_smoke.py": 0,
+          "native_bridge.py": 0,
+          "command_tools.py": 0,
+          "worker_smoke.py": 0
+        }
+      }
+    },
+    {
+      "id": "compose-build",
+      "command": "docker compose --project-name ligamina-issue-68 --profile nonebot --profile koishi -f deploy/linux/compose.yaml -f <temporary-override> --progress plain build ligamina",
+      "exit_code": 0,
+      "output": "ligamina-issue-68:certifi-2026.10.19 Built",
+      "image": "ligamina-issue-68:certifi-2026.10.19",
+      "image_manifest": "sha256:c5d4dc6c9492865def455afe9f1a0ede9858eb9b70b710a93a60aec9edc42b17",
+      "retry": "The default builder hit a TLS handshake timeout for Docker Hub. Rebuilt with a dedicated Docker-container BuildKit using the local proxy. The temporary override selected a unique image tag and passed the proxy through the build network. The checked-in Dockerfile and Compose configuration were used."
+    },
+    {
+      "id": "compose-smoke",
+      "commands": [
+        "docker compose --project-name ligamina-issue-68 --profile nonebot --profile koishi -f deploy/linux/compose.yaml -f <temporary-override> up --no-build --pull never --wait --wait-timeout 115",
+        "docker compose exec -T ligamina ligamina-cli doctor --url http://127.0.0.1:26701",
+        "docker compose down --volumes"
+      ],
+      "exit_code": 0,
+      "output": "Healthy, read-only root filesystem, 127.0.0.1:36768 published and /v1/status returned HTTP 200. Doctor passed with NoneBot and Koishi active, zero restarts. Both math.add invocations (19 + 23) returned 42 and both synthetic group events reached completed. The temporary project, volume and credentials were removed.",
+      "fixture": "Repository example daemon configuration with generated temporary credentials and an unconnected Gateway."
+    },
+    {
+      "id": "container-certifi",
+      "command": "docker compose exec -T ligamina /opt/ligamina/hosts/nonebot/.venv/bin/python -",
+      "exit_code": 0,
+      "output": "NoneBot runtime Python 3.12.14, nonebot2 2.5.0. importlib metadata and module checks found no certifi, requests or nonebug in the runtime venv. System Python has no standalone certifi or requests.",
+      "base_image_finding": "System pip 25.0.1 separately vendors certifi 2024.08.30. Loading pip._vendor.certifi.where() into an isolated SSL context confirmed the emSign ECC Root CA - G3 subject is present. That bundle is inherited from the pinned upstream Python image and outside the NoneBot lockfile dependency chain."
+    },
+    {
+      "id": "dependabot",
+      "command": "gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/37 --jq '{state, dependency, security_vulnerability}'",
+      "exit_code": 0,
+      "output": "open; manifest hosts/nonebot/uv.lock; transitive; runtime label; locked version 2026.7.22; first patched version 2026.10.18.",
+      "post_merge_verification": "pending"
+    }
+  ],
+  "deployment": "not_run"
+}
