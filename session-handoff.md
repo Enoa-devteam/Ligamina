@@ -2,6 +2,10 @@
 
 ## Current Objective
 
+- **2026-11-30 #76 / feat-076。** Windows 安装验收切换到受维护的 autohelp 锁。Windows CPython 3.12.14 上干净锁定安装成功，读到插件 0.1.7 和 opentelemetry-api 1.45.2。合入前复核托管干净安装、wheel SHA-256 和虚拟网关帮助响应。历史 C14 缓存脚本仍按原快照复现。 [维护锁](samples/fixtures/windows-install/nonebot-autohelp/uv.lock)
+
+- **2026-11-30 #77 迁出试点完成。** #103 合并至 ca63313，Git 与 ZIP 分别恢复 36 个文件并核验 SHA-256。GitHub 已关闭试点的 342 个告警和 30 个旧 PR。12 条维护依赖告警均为 fixed，剩余 1,035 条由 #101 追踪。 [迁出后复核](outputs/acceptance/t13-wsl-retry-post-merge-20261130.json) · [GitHub 更新](https://github.com/Enoa-devteam/Ligamina/issues/101#issuecomment-7272162365)
+
 - **2026-11-30 Dependabot 历史快照试点。** 维护依赖的 12 条告警已逐项 fixed。#77 的 36 个 Git 文件从受保护标签与远程 ZIP 恢复后逐字节一致。迁出仅覆盖该试点目录。 [维护告警记录](outputs/acceptance/dependabot-maintained-readback-20261130.json) · [试点恢复记录](outputs/acceptance/t13-wsl-retry-archive-20261130.json)
 
 - **2026-11-30 Dependabot 维护依赖。** 固定 [告警和原始文件基线](outputs/acceptance/dependabot-alert-baseline-20261130.json)，包括 1,389 个告警编号、167 个 Git 文件和 #77 的 36 个哈希绑定文件。#94 合并后两项 ip-address 告警已固定，fast-uri、opentelemetry-api 和 pytest 已完成本地验证。 [本地验证](outputs/acceptance/dependabot-maintained-20261130.json)

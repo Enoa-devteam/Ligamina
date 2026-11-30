@@ -125,9 +125,10 @@ try {
     if (-not (Test-Path -LiteralPath $uvExe) -or -not (Test-Path -LiteralPath $nonebotPython)) {
         throw "The bundled uv or NoneBot Python executable is missing from the fresh install."
     }
-    $sampleProfileRoot = Join-Path $repoRoot "outputs\acceptance\t13-representative-wsl-final-20261010-locks\nonebot-autohelp"
-    if (-not (Test-Path -LiteralPath (Join-Path $sampleProfileRoot "uv.lock"))) {
-        throw "The hash-verified T13 NoneBot autohelp lock profile is missing."
+    $sampleProfilePath = "samples/fixtures/windows-install/nonebot-autohelp"
+    $sampleProfileRoot = Join-Path $repoRoot $sampleProfilePath
+    if (-not (Test-Path -LiteralPath (Join-Path $sampleProfileRoot "uv.lock") -PathType Leaf)) {
+        throw "The maintained NoneBot autohelp lock profile is missing: $sampleProfilePath/uv.lock"
     }
     $previousUvProjectEnvironment = $env:UV_PROJECT_ENVIRONMENT
     $env:UV_PROJECT_ENVIRONMENT = Join-Path $versionRoot "hosts\nonebot\.venv"
@@ -163,6 +164,10 @@ try {
     if ($LASTEXITCODE -ne 0 -or $installedPluginVersion -ne $sample.version) {
         throw "The installed third-party plugin version was '$installedPluginVersion', expected '$($sample.version)'."
     }
+    $installedOpenTelemetryVersion = (& $nonebotPython -c "from importlib.metadata import version; print(version('opentelemetry-api'))" | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($installedOpenTelemetryVersion)) {
+        throw "The locked NoneBot profile did not install opentelemetry-api."
+    }
 
     $nonebotHostConfig = $config.hosts | Where-Object id -eq "nonebot-default" | Select-Object -First 1
     if ($null -eq $nonebotHostConfig) { throw "The fresh configuration is missing the NoneBot Host." }
@@ -186,7 +191,7 @@ try {
     $config.clients[0].operation_grants = @($clientGrant)
     $encodedConfig = $config | ConvertTo-Json -Depth 16
     [System.IO.File]::WriteAllText($configPath, $encodedConfig + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
-    Add-Check "third_party_plugin_install" "Installed $($sample.package)==$($sample.version) from the pinned wheel ($wheelHash) into the bundled NoneBot profile; dependencies came from the T13 hash-verified lock profile, and its module was enabled."
+    Add-Check "third_party_plugin_install" "Installed $($sample.package)==$installedPluginVersion from the pinned wheel ($wheelHash) into the bundled NoneBot profile. The locked sync used $sampleProfilePath/uv.lock with opentelemetry-api==$installedOpenTelemetryVersion. The plugin module was enabled."
 
     $powerShellPath = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
     if (-not (Test-Path -LiteralPath $powerShellPath -PathType Leaf)) {
