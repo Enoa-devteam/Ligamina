@@ -20,7 +20,7 @@ const slug = (text) => text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{
 
 try {
   const mandatory = ['AGENTS.md', 'README.md', 'README.zh-CN.md', 'feature_list.json', 'progress.md', 'session-handoff.md',
-    'init.ps1', 'init.sh', 'skills-lock.json', '.agents/skills/harness-creator/SKILL.md', 'docs/README.md',
+    'init.ps1', 'init.sh', 'skills-lock.json', 'docs/README.md',
     'docs/evidence/README.md', 'docs/plans/2026-10-12-phase-2-full-catalog.md'];
   for (const file of mandatory) assert(await exists(path.join(root, file)), `Missing ${file}`);
   const docs = ['AGENTS.md', 'README.md', 'README.zh-CN.md', 'progress.md', 'session-handoff.md',

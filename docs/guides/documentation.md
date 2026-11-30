@@ -1,6 +1,6 @@
 # 文档维护
 
-适用：README、AGENTS、指南、计划、状态和历史索引。依据：[课程第四讲](https://walkinglabs.github.io/learn-harness-engineering/zh/lectures/lecture-04-why-one-giant-instruction-file-fails/)和[已安装 harness-creator](../../.agents/skills/harness-creator/SKILL.md)。
+适用：README、AGENTS、指南、计划、状态和历史索引。依据：[课程第四讲](https://walkinglabs.github.io/learn-harness-engineering/zh/lectures/lecture-04-why-one-giant-instruction-file-fails/)和[harness-creator](https://github.com/walkinglabs/learn-harness-engineering/blob/main/skills/harness-creator/SKILL.md)。
 
 ## 权威位置
 
@@ -40,5 +40,5 @@
 2. 修改权威位置，更新导航和需要的 feature status。
 3. 用 node scripts/render-readme.mjs 更新[验收结果](../evidence/acceptance-results.md)页。
 4. 运行 node scripts/check-docs.mjs，检查链接、预算、索引、依赖图、done 证据和漂移。
-5. 运行 node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .；分数只代表结构，不证明插件兼容或 agent 性能。
+5. 若已本地安装 `harness-creator`，可运行 `node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .` 补充结构审计。安装元数据见 [skills-lock.json](../../skills-lock.json)。
 6. 交接记录实际验证命令/输出和下一任务。文档整理不需重复 24 小时实验；运行时改动按开发指南验证。

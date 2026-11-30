@@ -1,0 +1,105 @@
+{
+  "task": "ISSUE-70",
+  "evidence_date": "2026-11-30",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/70",
+  "baseline_commit": "b750ac90930fa0c14533f410d55f044ea91b2933",
+  "worktree_branch": "codex/issue-70-koishi-undici",
+  "environment": {
+    "os": "Windows",
+    "lock_update": "Node 24.22.1 / npm 12.0.2",
+    "koishi_verification": "Node 24.20.0 / npm 11.19.0"
+  },
+  "baseline": {
+    "cwd": "hosts/koishi",
+    "command": "npm ls undici --all --package-lock-only",
+    "output": "@cordisjs/plugin-proxy-agent@0.3.3 -> undici@6.29.0"
+  },
+  "lock_update": {
+    "cwd": "hosts/koishi",
+    "command": "npm update undici --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "exit_code": 0,
+    "output": "Only the version, URL and integrity of node_modules/undici changed. The parent range remains ^6.10.1.",
+    "sha256": "644b116fd59924cc8b372600a693438f952eb8595f1491785115992aef459f1c"
+  },
+  "checks": [
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm ci",
+      "exit_code": 0,
+      "output": "Installed 233 packages with no preexisting node_modules."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm ls undici --all",
+      "exit_code": 0,
+      "output": "@koishijs/plugin-mock@2.6.6 -> koishi@4.18.11 -> @koishijs/plugin-proxy-agent@0.3.3 -> @cordisjs/plugin-proxy-agent@0.3.3 -> undici@6.29.1"
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm ls undici --all --omit=dev",
+      "exit_code": 1,
+      "output": "(empty), as expected for a development-only dependency."
+    },
+    {
+      "cwd": "hosts/koishi",
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "16 passed, 0 failed."
+    },
+    {
+      "cwd": ".",
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output": "4 passed, 0 failed."
+    },
+    {
+      "cwd": ".",
+      "command": "node .agents/skills/harness-creator/scripts/validate-harness.mjs --target .",
+      "exit_code": 0,
+      "output": "100/100 structural score with the local skill installed."
+    },
+    {
+      "cwd": ".",
+      "command": "git check-ignore -v .agents/skills/harness-creator/SKILL.md",
+      "exit_code": 0,
+      "output": "Matched /.agents/skills/harness-creator/. The local SKILL.md SHA-256 remained 6b152a8c5191fb3092f8371046e43846b8f42c60509c7c6eec282658beee81df."
+    },
+    {
+      "cwd": "staged index snapshot",
+      "command": "git checkout-index --all --prefix=<snapshot>/; pwsh -NoProfile -File init.ps1 -Mode docs",
+      "exit_code": 0,
+      "output": "The harness-creator directory was absent. Passed: 30 documents, 904 local links, 17 indexed historical Markdown files, 70 features, 0 failures."
+    }
+  ],
+  "audit": {
+    "cwd": "hosts/koishi",
+    "command": "npm audit --json --package-lock-only",
+    "undici_advisories_before": [
+      "GHSA-4qv8-2p9j-2685",
+      "GHSA-xjj6-f33q-929c",
+      "GHSA-2m5v-pch6-74hx",
+      "GHSA-qrxm-fqhp-jwvm",
+      "GHSA-9fm3-97px-rjf6"
+    ],
+    "undici_advisories_after": [],
+    "counts_before": {
+      "moderate": 4,
+      "high": 9
+    },
+    "counts_after": {
+      "moderate": 4,
+      "high": 8
+    },
+    "exit_code_before_and_after": 1
+  },
+  "dependabot": {
+    "command": "gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state",
+    "observed_on_default_branch_before_merge": {
+      "24": "open",
+      "26": "open",
+      "27": "open",
+      "28": "open"
+    },
+    "post_merge_verification": "pending"
+  }
+}

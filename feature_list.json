@@ -5703,6 +5703,20 @@
       "evidence_paths": [
         "outputs/acceptance/ci-speed-verification-20261130.json"
       ]
+    },
+    {
+      "id": "feat-070",
+      "task_id": "ISSUE-70",
+      "name": "升级 Koishi 开发依赖 undici",
+      "description": "定向更新 Koishi 锁文件中的 undici，处置 Dependabot #24、#26、#27、#28。同一 PR 按请求停止追踪本地 harness-creator 技能。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "干净安装通过 npm ci、npm ls undici --all 和 npm test，生产依赖树不包含 undici。未安装本地技能的检出通过 docs 检查。默认分支合入后确认四条 Dependabot 告警均为 fixed。",
+      "evidence": "本地验收通过：Koishi 干净安装后仅开发依赖解析到 undici 6.29.1，16 项测试通过，npm 审计已移除 undici 的公告。harness-creator 已停止追踪，待默认分支合入后核验四条告警。",
+      "evidence_paths": [
+        "hosts/koishi/package-lock.json",
+        "outputs/acceptance/issue-70-koishi-undici-20261130.json"
+      ]
     }
   ]
 }
