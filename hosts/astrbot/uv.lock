@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12.14, <3.13"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -170,7 +170,7 @@ wheels = [
 
 [[package]]
 name = "astrbot"
-version = "4.29.1"
+version = "4.29.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiocqhttp" },
@@ -200,6 +200,8 @@ dependencies = [
     { name = "mcp" },
     { name = "openai" },
     { name = "openpyxl" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
     { name = "ormsgpack" },
     { name = "packaging" },
     { name = "pandas" },
@@ -236,9 +238,9 @@ dependencies = [
     { name = "xinference-client" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/2d/7b6340603ef89244ae896708a889d2bb9f4aace5a6bd6058e8f3c1c2fd70/astrbot-4.29.1.tar.gz", hash = "sha256:cd8eda0980730ec8ebb7b78a17860831c54288d4a347180260c069510cf5ad10", size = 11813973, upload-time = "2026-10-17T09:42:43.518Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz", hash = "sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698", size = 12420983, upload-time = "2026-10-31T12:00:05.665Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9f/5d/8000a36926968653d54ea261ef00b190f90625afd0101bc19db0ebdf48bd/astrbot-4.29.1-py3-none-any.whl", hash = "sha256:0b865b9fff3f0b7aa5feeae14d155515d30639a1926315e4e139f4655203c263", size = 7142587, upload-time = "2026-10-17T09:42:40.748Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/82/e7834f2b0f3347c2f7bef532ee7ecfea780a79df143016efd9442ab65075/astrbot-4.29.4-py3-none-any.whl", hash = "sha256:189e9b07bff6fb91fe0ebaa3e9273af6b028f190023dcc43cbbbe4d3ec00a5b5", size = 7273523, upload-time = "2026-10-31T12:00:02.467Z" },
 ]
 
 [[package]]
@@ -925,7 +927,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "astrbot", specifier = "==4.29.1" },
+    { name = "astrbot", specifier = "==4.29.4" },
     { name = "jsonschema", specifier = "==4.25.1" },
 ]
 
