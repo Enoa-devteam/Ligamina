@@ -1,0 +1,23 @@
+version = 1
+revision = 3
+requires-python = ">=3.12.14, <3.13"
+
+[[package]]
+name = "h11"
+version = "0.15.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/2d/97/37b2c35d6e21fbaa1a066a6372712e7603f423d36ca1b32f6004eae8897e/h11-0.15.0.tar.gz", hash = "sha256:2a7db2d2beffd4e6c6bbe3a64305ab77d89087976e8aed8fdcff4b054744e72f", size = 100693, upload-time = "2025-04-24T03:07:01.972Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/df/b7f5fb41d8a028392661f3507b5d3ef41dafebee7b95dce68cf5697e3710/h11-0.15.0-py3-none-any.whl", hash = "sha256:ba64a7de94075657373ea90d9bd313a1429ba54868e702702ebeb089054f9812", size = 37476, upload-time = "2025-04-24T03:07:00.502Z" },
+]
+
+[[package]]
+name = "ligamina-dependency-review-probe-uv"
+version = "0.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "h11" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "h11", specifier = "==0.15.0" }]
