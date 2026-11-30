@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-30",
-  "active_feature": "feat-074",
+  "active_feature": "feat-075",
   "next_feature": null,
   "features": [
     {
@@ -5756,12 +5756,28 @@
       "dependencies": [
         "feat-072"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "12 个基线告警按编号为 fixed，默认分支双平台 CI 和打包通过。",
-      "evidence": "基线捕获 1,389 个唯一告警和 167 个文件。#94 已修复两个 ip-address 告警，其余升级完成本地验证，待托管 CI 和 GitHub 告警确认。",
+      "evidence": "基线捕获 1,389 个唯一告警和 167 个文件。#94 已修复两个 ip-address 告警，其余升级完成本地验证，待托管 CI 和 GitHub 告警确认。 #102 合入后，12 个基线告警逐项为 fixed。托管 CI 通过，Linux 镜像读回 opentelemetry-api 1.45.2，断网原生 smoke 通过。",
       "evidence_paths": [
         "outputs/acceptance/dependabot-alert-baseline-20261130.json",
-        "outputs/acceptance/dependabot-maintained-20261130.json"
+        "outputs/acceptance/dependabot-maintained-20261130.json",
+        "outputs/acceptance/dependabot-maintained-readback-20261130.json"
+      ]
+    },
+    {
+      "id": "feat-075",
+      "task_id": "ISSUE-77",
+      "name": "T13 WSL full retry 冻结快照归档试点",
+      "description": "在原件恢复和读取方核查通过后，从默认分支迁出 #77 的 36 个原始依赖文件。",
+      "dependencies": [
+        "feat-074"
+      ],
+      "status": "in-progress",
+      "done_when": "两路恢复逐字节一致，迁出通过托管验证并合入，342 个基线告警按编号复核。",
+      "evidence": "受保护标签、发布 ZIP 与远程下载复验完成。原始 36 个文件和报告哈希已核对，等待迁出 PR 与 Dependabot 复核。",
+      "evidence_paths": [
+        "outputs/acceptance/t13-wsl-retry-archive-20261130.json"
       ]
     }
   ]

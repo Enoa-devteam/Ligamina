@@ -33,6 +33,19 @@
 - [Windows Sandbox C14](../../outputs/acceptance/t15-windows-sandbox-c14-20261011.json)
 - [Linux 容器 smoke](../../outputs/acceptance/t16-linux-wsl-container-20261010.json)
 
+### T13 WSL full retry 锁文件归档
+
+本批保留 36 个已跟踪文件的原路径及字节。原报告额外引用的一份未跟踪 `.env.prod` 超出本批范围。 [原报告](../../outputs/acceptance/t13-representative-wsl-full-retry-20261010.json) · [逐文件清单和恢复验证](../../outputs/acceptance/t13-wsl-retry-archive-20261130.json) · [发布 ZIP 和校验文件](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/t13-wsl-full-retry-20261010)
+
+可在独立恢复目录解压发布 ZIP，按清单核对每个文件的字节数与 SHA-256。发布 ZIP 的整包 SHA-256 为 `5a10defcc058848da4d849ee5d406c46a9ee39cade82d19b7a0957f92bb4820d`。
+
+也可在单独的仓库副本中从受保护标签生成恢复包。解压后同样按逐文件清单核验。
+
+```bash
+git fetch origin refs/tags/evidence/t13-wsl-full-retry-20261010:refs/tags/evidence/t13-wsl-full-retry-20261010
+git archive --format=zip --output=t13-wsl-full-retry-from-git.zip refs/tags/evidence/t13-wsl-full-retry-20261010 -- outputs/acceptance/t13-representative-wsl-full-retry-20261010-locks
+```
+
 ## 第二阶段目录实验
 
 - [S2-10 全快照 census](../../outputs/acceptance/phase2-s210-census-interim-20261012.json)
