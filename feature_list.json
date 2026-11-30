@@ -5818,16 +5818,17 @@
     {
       "id": "feat-078",
       "task_id": "ISSUE-101-UPDATERS",
-      "name": "恢复 Python Host 自动更新并处置 Koishi 驱动升级阻塞",
-      "description": "让 Dependabot 解析 CPython 3.12 补丁版本，固定实际运行的 3.12.14，暂停 SQLite driver 单独跨主版本的定期更新。",
+      "name": "完成 Dependabot 更新与依赖审查收尾",
+      "description": "让 Dependabot 解析 CPython 3.12 补丁版本，固定实际运行的 3.12.14，暂停 SQLite driver 单独跨主版本的定期更新。新增 #78 依赖审查，以便新升级进入默认分支前经过漏洞检查。",
       "dependencies": [
         "feat-077"
       ],
       "status": "in-progress",
-      "done_when": "两项 uv 版本更新作业恢复，受维护依赖运行通过，#40 处置完成且告警复查通过。",
+      "done_when": "两项 uv 版本更新作业恢复，受维护依赖运行通过，#40 处置完成。依赖审查通过正常 PR 和公开 fork 反例验收，随后启用 main 的必需检查并验证合并。",
       "evidence": "Windows 3.12.14 基线和变更后检查通过。NoneBot pytest 7/7 与 native Bridge 通过，AstrBot Bridge smoke 通过，两份 uv.lock 只有 Python 范围变化，AstrBot 发布依赖清单内容一致。CPython 3.12.16 锁检查通过。合成差分测试的旧失败已复现，改用固定测试输入后 17 项通过，错误收件人复现仍被拒绝。",
       "evidence_paths": [
         ".github/dependabot.yml",
+        ".github/workflows/dependency-review.yml",
         "hosts/nonebot/uv.lock",
         "hosts/astrbot/uv.lock"
       ]

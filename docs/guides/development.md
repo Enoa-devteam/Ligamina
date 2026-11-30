@@ -48,6 +48,8 @@ CI 并行运行 `windows checks`、`linux checks`、Windows 打包安装验收�
 
 Windows 打包验收从 [受维护的 autohelp profile](../../samples/fixtures/windows-install/nonebot-autohelp/uv.lock) 锁定安装依赖。验收检查 [样本清单](../../samples/third-party.lock.json) 中的插件版本和 wheel SHA-256，并通过虚拟网关验证真实插件的帮助响应。更新此锁后需复跑 Windows 打包安装验收。
 
+面向 `main` 的 PR 运行 [Dependency Review](../../.github/workflows/dependency-review.yml)。检查通过 GitHub 依赖图审查新增的 High/Critical 公告，覆盖运行、开发和未知作用域。作业仅使用只读权限，无需检出 PR 文件或安装依赖。
+
 ## 运行与诊断
 
 ```powershell
