@@ -2,6 +2,8 @@
 
 ## Current Objective
 
+- **2026-11-30 Dependabot 维护依赖。** 固定 [告警和原始文件基线](outputs/acceptance/dependabot-alert-baseline-20261130.json)，包括 1,389 个告警编号、167 个 Git 文件和 #77 的 36 个哈希绑定文件。#94 合并后两项 ip-address 告警已固定，fast-uri、opentelemetry-api 和 pytest 已完成本地验证。 [本地验证](outputs/acceptance/dependabot-maintained-20261130.json)
+
 - **2026-11-30 Issue #72 / feat-072。** 工作树为 `E:/stella/Ligamina-issue-72`，分支为 `codex/issue-72-qs-ip-address`。在 Node 24.20.0 下进入 `hosts/koishi` 与 `clients/reference`，分别运行 `npm ci`、`npm ls qs ip-address --all` 和 `npm test`。Koishi 追加 `npm run test:mcp`。[验证命令与结果](outputs/acceptance/issue-72-qs-ip-address-20261130.json)
 - **合入后复核。** 对 1、8、16、25 分别运行 `gh api repos/Enoa-devteam/Ligamina/dependabot/alerts/<number> --jq .state`。四条均为 `fixed` 后将 `feat-072` 标为完成。
 

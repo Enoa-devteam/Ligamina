@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-11-30",
-  "active_feature": null,
+  "active_feature": "feat-074",
   "next_feature": null,
   "features": [
     {
@@ -5739,13 +5739,29 @@
       "name": "修复 Koishi Host 与参考客户端的 qs 和 ip-address 告警",
       "description": "核验两份运行时锁文件中的 qs 与 ip-address，更新仍受影响的解析版本。",
       "dependencies": [],
-      "status": "blocked",
+      "status": "done",
       "done_when": "两处 npm ci、npm ls qs ip-address --all、npm test 及 Koishi npm run test:mcp 通过。默认分支上四条目标 Dependabot 告警均为 fixed。",
-      "evidence": "本地验收通过。两份运行时锁文件均解析到 qs 6.17.1 与 ip-address 10.7.7。Windows Node 24.20.0 下，两处干净安装与完整依赖树检查成功，Koishi 16 项、MCP 2 项、参考客户端 25 项通过。qs 告警 #25/#8 已为 fixed。待合入默认分支后复核 ip-address 告警 #16/#1。",
+      "evidence": "本地验收通过。两份运行时锁文件均解析到 qs 6.17.1 与 ip-address 10.7.7。Windows Node 24.20.0 下，两处干净安装与完整依赖树检查成功，Koishi 16 项、MCP 2 项、参考客户端 25 项通过。qs 告警 #25/#8 已为 fixed。待合入默认分支后复核 ip-address 告警 #16/#1。 PR #94 已合并至 daa483d，告警 #1、#8、#16、#25 逐项核验为 fixed。",
       "evidence_paths": [
         "hosts/koishi/package-lock.json",
         "clients/reference/package-lock.json",
         "outputs/acceptance/issue-72-qs-ip-address-20261130.json"
+      ]
+    },
+    {
+      "id": "feat-074",
+      "task_id": "DEPENDABOT-MAINTAINED",
+      "name": "修复维护依赖的 Dependabot 告警",
+      "description": "固定 #101 的告警及文件基线，处理维护锁文件关联的 12 条告警。",
+      "dependencies": [
+        "feat-072"
+      ],
+      "status": "in-progress",
+      "done_when": "12 个基线告警按编号为 fixed，默认分支双平台 CI 和打包通过。",
+      "evidence": "基线捕获 1,389 个唯一告警和 167 个文件。#94 已修复两个 ip-address 告警，其余升级完成本地验证，待托管 CI 和 GitHub 告警确认。",
+      "evidence_paths": [
+        "outputs/acceptance/dependabot-alert-baseline-20261130.json",
+        "outputs/acceptance/dependabot-maintained-20261130.json"
       ]
     }
   ]
