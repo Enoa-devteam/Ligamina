@@ -5732,6 +5732,21 @@
         "clients/reference/package-lock.json",
         "outputs/acceptance/issue-71-mcp-hono-20261130.json"
       ]
+    },
+    {
+      "id": "feat-072",
+      "task_id": "ISSUE-72",
+      "name": "修复 Koishi Host 与参考客户端的 qs 和 ip-address 告警",
+      "description": "核验两份运行时锁文件中的 qs 与 ip-address，更新仍受影响的解析版本。",
+      "dependencies": [],
+      "status": "blocked",
+      "done_when": "两处 npm ci、npm ls qs ip-address --all、npm test 及 Koishi npm run test:mcp 通过。默认分支上四条目标 Dependabot 告警均为 fixed。",
+      "evidence": "本地验收通过。两份运行时锁文件均解析到 qs 6.17.1 与 ip-address 10.7.7。Windows Node 24.20.0 下，两处干净安装与完整依赖树检查成功，Koishi 16 项、MCP 2 项、参考客户端 25 项通过。qs 告警 #25/#8 已为 fixed。待合入默认分支后复核 ip-address 告警 #16/#1。",
+      "evidence_paths": [
+        "hosts/koishi/package-lock.json",
+        "clients/reference/package-lock.json",
+        "outputs/acceptance/issue-72-qs-ip-address-20261130.json"
+      ]
     }
   ]
 }

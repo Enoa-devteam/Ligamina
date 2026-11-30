@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-11-30 Issue #72 / feat-072 本地验收通过。** 组织仓库基线 `af3a3e1` 已通过 #69 将两处 `qs` 更新至 6.17.1，告警 #25/#8 已 fixed。本次将两处 `ip-address` 从 10.7.3 更新至 10.7.7，核验了 `express-rate-limit` 与 Koishi 额外的 `socks` 路径。Windows Node 24.20.0 下，两处 `npm ci` 与 `npm ls qs ip-address --all` 通过，Koishi 16 项、MCP 2 项、参考客户端 25 项通过。两份生产依赖审计均移除了本次目标公告。[本地验证结果](outputs/acceptance/issue-72-qs-ip-address-20261130.json) 合入后待复核 #16/#1。
+
 - **2026-11-30 Issue #71 / feat-071 本地验收通过。** 基于组织仓库 `main@6d5d2c0`，Koishi 与参考客户端锁定 `hono 4.13.23` 和 `@hono/node-server 2.1.11`。Windows Node 24.20.0 下双方 `npm ci` 通过，Koishi 16 项、MCP 2 项、参考客户端 25 项测试通过。两份生产依赖审计均移除了目标公告，各仍报告 `fast-uri` 和 `ip-address`。14 条目标 Dependabot 告警待合入后复核。[命令与验收记录](outputs/acceptance/issue-71-mcp-hono-20261130.json)
 
 - **2026-11-30 Issue #70 / feat-070 本地验收通过。** Koishi 锁定 `undici 6.29.1`，保留现有父依赖范围。Windows Node 24.20.0 下干净安装成功，`npm ls` 确认只由开发依赖引入，16 项 Koishi 测试通过。本地 npm 审计已移除 `undici` 的公告。`harness-creator` 从 Git 索引移除并加入忽略规则，文档检查支持未安装技能的检出。四条 Dependabot 告警待合入后复核。[本地验证](outputs/acceptance/issue-70-koishi-undici-20261130.json)
