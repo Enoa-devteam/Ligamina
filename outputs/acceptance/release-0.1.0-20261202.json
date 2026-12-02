@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task_id": "REL-01",
+  "feature_id": "feat-079",
+  "recorded_at": "2026-12-02T00:40:58Z",
+  "repository": "Enoa-devteam/Ligamina",
+  "pull_request": {
+    "number": 129,
+    "url": "https://github.com/Enoa-devteam/Ligamina/pull/129",
+    "head_commit": "341d8193cdfe2de978a6bc60ad2ea9e790c44ec0",
+    "merge_commit": "ac61eafede9bab7fb586d26a53913a0f3493f640",
+    "merged_at": "2026-12-02T00:30:41Z",
+    "checks": "all required checks passed"
+  },
+  "release": {
+    "tag": "v0.1.0",
+    "name": "Ligamina 0.1.0",
+    "url": "https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0",
+    "published_at": "2026-12-02T00:40:55Z",
+    "tag_target_commit": "ac61eafede9bab7fb586d26a53913a0f3493f640",
+    "draft": false,
+    "prerelease": false
+  },
+  "workflow": {
+    "run_id": 46779586972,
+    "url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779586972",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Validate release tag",
+        "conclusion": "success"
+      },
+      {
+        "name": "Full locked CI and Linux container build",
+        "conclusion": "success"
+      },
+      {
+        "name": "Full locked CI and Windows packaging and install acceptance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Full locked Linux checks and G1 smoke",
+        "conclusion": "success"
+      },
+      {
+        "name": "Full locked Windows checks and G1 smoke",
+        "conclusion": "success"
+      },
+      {
+        "name": "Publish GitHub Release",
+        "conclusion": "success"
+      }
+    ],
+    "release_checks": [
+      "tag version matched workspace, Host, Windows manifest, and Linux image versions",
+      "tag commit was reachable from default branch",
+      "Windows packaged runtime installed and started successfully",
+      "Linux amd64 image built and archived"
+    ]
+  },
+  "assets": [
+    {
+      "name": "Ligamina-0.1.0-windows-x64.zip",
+      "size_bytes": 8419012,
+      "sha256": "dea20e50385a378bacbcb5c02f9708791200ed348146b03b96eb44b3c138e952"
+    },
+    {
+      "name": "Ligamina-0.1.0-linux-amd64-image.tar.gz",
+      "size_bytes": 148414165,
+      "sha256": "fd425a78f51b88a3870e94858984090578b3dabe877b9d5b3848ca8617181eb3"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size_bytes": 203,
+      "sha256": "3f8191acdaead4dac2f43eab9364531aa422528295d777ea90ab1f5cbb6e5803"
+    }
+  ],
+  "checksum_verification": {
+    "command": "sha256sum --check SHA256SUMS",
+    "result": "passed",
+    "downloaded_assets": [
+      "Ligamina-0.1.0-windows-x64.zip",
+      "Ligamina-0.1.0-linux-amd64-image.tar.gz"
+    ],
+    "stdout": [
+      "Ligamina-0.1.0-windows-x64.zip: OK",
+      "Ligamina-0.1.0-linux-amd64-image.tar.gz: OK"
+    ]
+  }
+}
