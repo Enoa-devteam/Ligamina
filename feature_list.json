@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-02",
-  "active_feature": "feat-081",
+  "active_feature": null,
   "next_feature": null,
   "features": [
     {
@@ -5885,11 +5885,13 @@
         "feat-079",
         "feat-037"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "三个 Host 的组件版本与 v0.1.1 一致；Windows 和 Linux 发布包均包含 AstrBot 并通过实际 Host 启动验收；保留隔离及兼容性声明边界；canonical main 上的 v0.1.1 release workflow 全绿，Release 资产和 SHA256SUMS 下载复核通过，计划/状态/证据齐全。",
-      "evidence": "2026-12-02 开始。基线 canonical main@5fead30，bash init.sh docs 通过（34 documents / 994 links / 17 historical Markdown / 79 features / 0 failures）。",
+      "evidence": "2026-12-02 complete: PR #135 merged to canonical main@5a9426c; v0.1.1 Release workflow 46839779231 passed all validation, Windows/Linux package acceptance, and locked CI jobs. All three Hosts started in both package paths; downloaded Windows/Linux assets passed SHA256SUMS verification. Full job results, startup reports, asset hashes, and sizes: outputs/acceptance/release-0.1.1-20261202.json.",
       "evidence_paths": [
-        "docs/plans/2026-12-02-release-0.1.1.md"
+        "docs/plans/2026-12-02-release-0.1.1.md",
+        "outputs/acceptance/release-0.1.1-20261202.json",
+        "outputs/acceptance/release-0.1.1-20261202.json.sha256"
       ],
       "plan_path": "docs/plans/2026-12-02-release-0.1.1.md"
     }
