@@ -8,7 +8,7 @@ The archive metadata says `v1.0.5`, while the `@register` decorator in its uncha
 
 ## Prepare
 
-Run in the repository root on Linux x86_64. The artifact downloader checks the original ZIP before extracting its files unchanged to `.work`. The locked AstrBot profile includes a separate `build` dependency group for `setuptools` and `wheel`. The pinned `aiocqhttp` release has no wheel, so its hash-checked sdist is built in the digest-pinned Python preparation container with `--no-build-isolation` and only those locked build tools. The container has network access for pinned package downloads, no Docker socket or capabilities, a read-only root, a non-root user, and explicit resource limits. It does not start AstrBot or import the plugin.
+Run in the repository root on Linux x86_64. The artifact downloader checks the original ZIP before extracting its files unchanged to `.work`. The locked AstrBot profile includes a separate `build` dependency group with `setuptools==84.2.1` and `wheel==0.46.2`. The pinned `aiocqhttp` release has no wheel, so its hash-checked sdist is built in the digest-pinned Python preparation container with `--no-build-isolation` and only those locked build tools. The container has network access for pinned package downloads, no Docker socket or capabilities, a read-only root, a non-root user, and explicit resource limits. It does not start AstrBot or import the plugin.
 
 ```bash
 python3 samples/plugin-installation/prepare.py astrbot

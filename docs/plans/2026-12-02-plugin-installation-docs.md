@@ -125,3 +125,8 @@
 - 根 README 中英文版、`docs/README.md`、开发指南、Bot 接入指南、Windows/Linux 部署说明和 0.1.0 发布说明均链接主指南或源码样例，并准确描述发布包限制。
 - feature、progress 与 session handoff 记录教程范围、运行证据、门禁结果和 release-path 阻塞。D1–D5 的代码/文档/证据按阶段提交；没有更改 runtime，也没有把 unknown、未执行或 blocked 的路径写成通过。
 - 最终状态：指南、样例与 Linux 源码路径实测完成；由于 Windows 原生 Worker admission 与 Linux 0.1.0 Compose 子 Worker 路径仍 blocked，`feat-080` 不满足“全部必要路径通过”条件，状态保留 blocked。解阻需要另行实现/准入相应发布运行路径并执行计划所列验收。
+
+### PR 依赖审查跟进（2026-12-02）
+
+- PR #134 的 Dependency Review 首次运行发现新 AstrBot build group 中 `wheel==0.45.1` 命中 [GHSA-8rrh-rw8j-w5fx](https://github.com/advisories/GHSA-8rrh-rw8j-w5fx)；advisory 标明 `<=0.46.1` 受影响、`0.46.2` 修复。已将仅用于准备阶段的 build group 固定为 `setuptools==84.2.1`、`wheel==0.46.2`，profile lock SHA-256 更新为 `195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e`。
+- 更新锁后重新运行 `python3 samples/plugin-installation/prepare.py astrbot` 退出 0；`aiocqhttp` 与 `jieba` 两个 sdist 均构建成功。启动隔离 AstrBot 并通过实际 `tools/list` 返回的工具调用 `组队昵称`，结果 `已设置昵称：复测员`；生成凭据、数据和容器均清理。该改动只更新准备阶段 build 工具，不改 Host runtime profile 或第三方插件原始归档。PR CI 在新 head 上重新审查。

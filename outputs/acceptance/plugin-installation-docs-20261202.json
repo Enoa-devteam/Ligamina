@@ -141,12 +141,12 @@
         "host": "AstrBot 4.29.1",
         "python": "3.12.14",
         "lock": "samples/plugin-installation/astrbot/uv.lock",
-        "lock_sha256": "5c1d97ad0b3b342873f0ccec9d9df82d08dad23366830d84b8ef33303ae9f8f8"
+        "lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
       },
       "preparation": {
         "command": "python3 samples/plugin-installation/prepare.py astrbot",
         "exit_code": 0,
-        "result": "verified original ZIP; locked Host profile prepared, aiocqhttp sdist built with locked setuptools/wheel build group"
+        "result": "verified original ZIP; 158 locked runtime packages installed; build group installed setuptools 84.2.1 and wheel 0.46.2; aiocqhttp and jieba sdists built successfully"
       },
       "positive_checks": [
         {
@@ -160,6 +160,10 @@
         {
           "command": "python3 samples/plugin-installation/mcp_client.py --host astrbot --tool cmd.astrbot-demo.ligamina_echo --arguments hello",
           "result": "passed; exact live tools/list name returned HELLO"
+        },
+        {
+          "command": "after updating the build lock, python3 samples/plugin-installation/mcp_client.py --host astrbot --tool cmd.astrbot-demo.____-f0d4f036 --arguments-json '{\"nickname\":\"复测员\"}'",
+          "result": "passed; returned 已设置昵称：复测员"
         }
       ],
       "disable_check": {
@@ -210,6 +214,19 @@
     "exit_code": 0,
     "passed": 4,
     "failed": 0
+  },
+  "dependency_review_followup": {
+    "initial_pr_check": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46798734586",
+    "finding": "The Dependency Review gate flagged wheel 0.45.1 in the new AstrBot build group for GHSA-8rrh-rw8j-w5fx.",
+    "advisory": "https://github.com/advisories/GHSA-8rrh-rw8j-w5fx",
+    "remediation": {
+      "setuptools": "84.2.1",
+      "wheel": "0.46.2",
+      "profile_lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
+    },
+    "reprepare_exit_code": 0,
+    "astrbot_mcp_recheck": "passed; 组队昵称 returned 已设置昵称：复测员",
+    "ci_rerun": "triggered by the remediation commit"
   },
   "decision": {
     "source_tutorials": "passed",
