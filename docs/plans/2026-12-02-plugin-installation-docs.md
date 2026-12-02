@@ -112,3 +112,10 @@
 - 新增 [插件安装与验证指南](../guides/plugin-installation.md)，54 行，覆盖源码样例的 Linux 运行范围、发布包差异、信任/隔离要求、依赖锁所有权、三 Host 操作索引、MCP 与 Gateway 行为边界、停用和回滚要点；不复制各生态的完整命令。
 - 扩展三个 Host README：NoneBot 解释发行名/模块名、框架环境与 `.env`；Koishi 解释 specifier、`file:` 导入和服务依赖；AstrBot 解释归档目录/入口、OS 分隔符、复制/残留规则、插件数据和懒安装风险。完整命令和预期放在 `samples/plugin-installation/<host>/README.md`。
 - NoneBot 的用户样例经复跑确认 `COMMAND_START=["/","!"]` 在插件 `help` 输出中显示为 `command_start: !, /`；移除对空 `nickname` 的不实断言，`LIGAMINA_NONEBOT_NICKNAMES` 标注为 Host bridge 配置。D3 内容完成；入口链接与文档门禁留在 D5。
+
+### D4 按教程复跑（2026-12-02）
+
+- 在 WSL2 Linux x86_64 / Docker Engine 29.1.3 上准备三个锁定 profile，分别使用 `python3 samples/plugin-installation/prepare.py nonebot|koishi|astrbot`，全部退出 0。Core 启动每个 digest-pinned `trust: untrusted` Worker 后，按样例调用插件并以 exact live `tools/list` 名称调用 MCP；NoneBot 事件 matcher 通过 `/v1/events` 和本地 mock Gateway 验证。三者均停用插件并重启：第三方插件的行为/工具消失，自写 `ligamina.echo` 仍可用。
+- 每个 Host 另用错误模块/包/目录复核加载失败：NoneBot `NoneBot plugin could not be loaded: nonebot_plugin_autohelpp`；Koishi `Cannot find package 'koishi-plugin-missing' ...`；AstrBot `AstrBot plugin directory has no main.py: /opt/ligamina/plugins/missing-plugin`，Core 均以 exit 1 报出。正向调用、停用恢复、错误结果与精确名称见 [完整验收记录](../../outputs/acceptance/plugin-installation-docs-20261202.json)。
+- Worker 边界 10 项探针通过且 cleanup 全部 confirmed，Linux admission 为 admitted；报告和摘要另见 [probe](../../outputs/acceptance/plugin-installation-linux-worker-probe-20261202.json) 与 [admission](../../outputs/acceptance/plugin-installation-linux-admission-20261202.json)。`bash init.sh docs` 当前通过（34 documents / 987 links / 17 historical Markdown / 79 features）；`node --test scripts/evidence-hash.test.mjs` 4/4 通过，`git diff --check` 通过。
+- Windows 原生 Sandbox/App Control Worker 与 Linux 0.1.0 单容器下的子 Worker 未执行，分别因 admission 未开放、Compose 不挂载 Docker socket；不把这两条路径标为通过。AstrBot 也不在 0.1.0 发布包中。源码教程的三生态实测通过，但受计划的路径验收条件约束，整体 feat-080 保持 blocked。
