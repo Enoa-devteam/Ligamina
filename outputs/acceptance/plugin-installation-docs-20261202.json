@@ -248,9 +248,45 @@
         "koishi_mcp_recheck": "passed; game-mini start/stop behaviors unchanged",
         "negative_loader_recheck_exit_code": 1,
         "negative_loader_observation": "Cannot find package 'koishi-plugin-missing' imported from /opt/ligamina/hosts/koishi/dist/lifecycle.js"
+      },
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566118",
+        "conclusion": "success",
+        "finding": "Dependency Review passed after both dependency remediations; no vulnerable dependency was reported."
       }
     ],
-    "latest_pr_review_after_remediation": "pending new head"
+    "latest_pr_review_after_remediation": "passed; 1c94a71 head; all six required PR checks passed",
+    "pr_ci": {
+      "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566099",
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "windows checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "linux checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Windows packaging and install acceptance",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux container build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux contracts and automation regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dependency Review",
+          "conclusion": "success",
+          "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566118"
+        }
+      ]
+    }
   },
   "decision": {
     "source_tutorials": "passed",
