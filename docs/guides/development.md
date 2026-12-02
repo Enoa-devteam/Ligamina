@@ -28,6 +28,8 @@ bash init.sh full
 
 NoneBot 和 AstrBot 的锁允许从 CPython 3.12.14 起的 3.12 补丁版本，供 Dependabot 解析。两个 Host 的本地默认解释器、CI 和交付仍固定 3.12.14，验收结果以实际运行的解释器为准。合成差分 fixture 单独绑定[固定测试输入](../../samples/fixtures/event-routing/single-group-reply.lock.txt)的 SHA-256，实际插件验收仍绑定执行时的 Host 或插件 profile 依赖锁。
 
+安装用户插件时，先读[插件安装与验证指南](plugin-installation.md)，再参考对应生态的[完整源码样例](../../samples/plugin-installation/README.md)。不要把第三方包临时装进 Host 默认环境：后续 `uv sync --locked` 或 `npm ci` 会恢复该 Host 自己的锁定依赖。需要与插件依赖联合解析时，使用独立 profile 和锁，并在 Core `isolation` Worker 里运行未受信代码。
+
 ## 按改动选择检查
 
 | 改动 | 必要验证 |

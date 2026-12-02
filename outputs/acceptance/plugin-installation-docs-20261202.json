@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "kind": "plugin_installation_docs_acceptance",
+  "date": "2026-12-02",
+  "task_id": "DOC-INSTALL",
+  "feature_id": "feat-080",
+  "source_commit": "a03c377",
+  "documentation_commit": "774deea",
+  "environment": {
+    "host_os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "uv": "0.12.5",
+    "node": "24.20.0",
+    "docker_engine": "29.1.3",
+    "core_execution": "Linux source checkout on host; third-party Hosts in Core-managed Docker Workers",
+    "worker_admission": "admitted",
+    "admission_fingerprint": "a068aa67f0d466af16972685dc775d790435cce7ee0fa455ce2e4cff302545a7"
+  },
+  "worker_evidence": {
+    "probe_report": "outputs/acceptance/plugin-installation-linux-worker-probe-20261202.json",
+    "probe_report_sha256": "677fab5691c4d1359f2ab270c7fb2f05c9d761f2ee6a38fb66282cd8141a3e8f",
+    "probe_status": "passed",
+    "probe_count": 10,
+    "all_cleanup_confirmed": true,
+    "admission_report": "outputs/acceptance/plugin-installation-linux-admission-20261202.json",
+    "admission_report_sha256": "cbcaf091bd1b78451c9889877ad17d4373c4ff3132c35474794d51617a32b77b"
+  },
+  "runtime_images": {
+    "python": "python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "node": "node:24.20.0-bookworm-slim@sha256:6642ef280aebc09c4541bee0b15c9f89f0f3f3c247ddee79ae1d37eddfdcbbaa"
+  },
+  "tutorial_runs": [
+    {
+      "host": "nonebot",
+      "artifact": {
+        "name": "nonebot-plugin-autohelp",
+        "version": "0.1.7",
+        "module": "nonebot_plugin_autohelp",
+        "sha256": "70faef1a7f05a42a448e4d886a4b4a58611d86260df7d6f6e2e2b9deb0e49472"
+      },
+      "profile": {
+        "host": "NoneBot 2.5.0 + OneBot adapter 2.4.6",
+        "python": "3.12.14",
+        "lock": "samples/plugin-installation/nonebot/uv.lock",
+        "lock_sha256": "084d429fdf5fd01588f6128345304697c1bab0029425dac6abe62046dfbdc8c4"
+      },
+      "preparation": {
+        "command": "python3 samples/plugin-installation/prepare.py nonebot",
+        "exit_code": 0,
+        "result": "verified original wheel; installed 39 hash-locked distributions in isolated profile"
+      },
+      "positive_checks": [
+        {
+          "command": "target/debug/ligamina-cli daemon --config $LIGAMINA_PLUGIN_INSTALL_WORK/nonebot/daemon.json",
+          "result": "Core ready; Host active"
+        },
+        {
+          "command": "python3 samples/plugin-installation/nonebot/event_probe.py",
+          "result": "synthetic event accepted; autohelp returned usage: help [-h]; local mock Gateway receipt succeeded"
+        },
+        {
+          "command": "python3 samples/plugin-installation/nonebot/event_probe.py --message help --expect 'command_start: !, /'",
+          "result": "passed; effective COMMAND_START observed in plugin output"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host nonebot --tool cmd.nonebot-demo.ligamina.echo --arguments hello",
+          "result": "passed; exact live tools/list name returned HELLO"
+        }
+      ],
+      "disable_check": {
+        "command": "python3 samples/plugin-installation/set_plugin.py --host nonebot disable; restart Core; event_probe.py --expect-absent; call cmd.nonebot-demo.ligamina.echo",
+        "result": "passed; no mock Gateway operation after disable; self-authored echo still returned AFTER-DISABLE"
+      },
+      "negative_check": {
+        "misconfiguration": "module nonebot_plugin_autohelpp",
+        "process_exit_code": 1,
+        "observed_error": "NoneBot plugin could not be loaded: nonebot_plugin_autohelpp"
+      },
+      "scope": "The local mock Gateway receipt is not platform or QQ delivery; autohelp is an event matcher and is not expected in tools/list."
+    },
+    {
+      "host": "koishi",
+      "artifact": {
+        "name": "koishi-plugin-game-mini",
+        "version": "0.4.3",
+        "sha256": "e15d698285ca47c7b1e546173510fae1bb4e865483033e6f358b7aa6ef31939e",
+        "integrity": "sha512-kTovHhKSP9N8gvk1iVjTfA2tYZRji2roxy1vQrvhzw92xs+Y1zduOUVURVtPe18duxDShchrQyGuILJpEKooqA=="
+      },
+      "profile": {
+        "host": "@koishijs/core 4.18.11 + @minatojs/driver-sqlite 4.7.0",
+        "node": "24.20.0",
+        "lock": "samples/plugin-installation/koishi/package-lock.json",
+        "lock_sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44"
+      },
+      "preparation": {
+        "command": "python3 samples/plugin-installation/prepare.py koishi",
+        "exit_code": 0,
+        "result": "npm ci installed 236 locked packages with koa-body 8.0.1 and zod 4.6.7; TypeScript fixture build passed"
+      },
+      "positive_checks": [
+        {
+          "command": "target/debug/ligamina-cli daemon --config $LIGAMINA_PLUGIN_INSTALL_WORK/koishi/daemon.json",
+          "result": "Core ready; Host active"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.___-10ca9b67 --arguments-json '{\"action\":\"开始\"}'",
+          "result": "passed; plugin returned one-round game start text"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.___-10ca9b67 --arguments-json '{\"action\":\"结束\"}'",
+          "result": "passed; plugin returned game stopped text"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.ligamina.echo --arguments hello",
+          "result": "passed; exact live tools/list name returned hello"
+        },
+        {
+          "command": "after lock override, python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.___-10ca9b67 --arguments-json '{\"action\":\"开始\"}' and '{\"action\":\"结束\"}'",
+          "result": "passed; game start and stop behaviors unchanged with koa-body 8.0.1 and zod 4.6.7"
+        }
+      ],
+      "disable_check": {
+        "command": "python3 samples/plugin-installation/set_plugin.py --host koishi disable; restart Core; re-run tools/list and echo",
+        "result": "passed; game-mini tools disappeared; self-authored echo remained and returned still works"
+      },
+      "negative_check": {
+        "misconfiguration": "missing plugin koishi-plugin-missing",
+        "process_exit_code": 1,
+        "observed_error": "Cannot find package 'koishi-plugin-missing' imported from /opt/ligamina/hosts/koishi/dist/lifecycle.js"
+      },
+      "scope": "The sample profile overrides transitive koa-body to 8.0.1 and resolves zod 4.6.7. Command descriptor presence alone did not establish that every game-mini behavior is enabled; only the start/stop calls above are recorded."
+    },
+    {
+      "host": "astrbot",
+      "artifact": {
+        "name": "astrbot_plugin_teamup",
+        "version": "1.0.5",
+        "metadata_version": "v1.0.5",
+        "sha256": "f5603cb4d41293d802270b90fbaf201b84ad6852a214ee1778ec91de3611557a",
+        "requirements_file": null,
+        "archive_register_decorator_version": "1.0.4"
+      },
+      "profile": {
+        "host": "AstrBot 4.29.1",
+        "python": "3.12.14",
+        "lock": "samples/plugin-installation/astrbot/uv.lock",
+        "lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
+      },
+      "preparation": {
+        "command": "python3 samples/plugin-installation/prepare.py astrbot",
+        "exit_code": 0,
+        "result": "verified original ZIP; 158 locked runtime packages installed; build group installed setuptools 84.2.1 and wheel 0.46.2; aiocqhttp and jieba sdists built successfully"
+      },
+      "positive_checks": [
+        {
+          "command": "target/debug/ligamina-cli daemon --config $LIGAMINA_PLUGIN_INSTALL_WORK/astrbot/daemon.json",
+          "result": "Core ready; Host active with 120000 ms startup timeout"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host astrbot --tool cmd.astrbot-demo.____-f0d4f036 --arguments-json '{\"nickname\":\"测试员\"}'",
+          "result": "passed; plugin returned 已设置昵称：测试员"
+        },
+        {
+          "command": "python3 samples/plugin-installation/mcp_client.py --host astrbot --tool cmd.astrbot-demo.ligamina_echo --arguments hello",
+          "result": "passed; exact live tools/list name returned HELLO"
+        },
+        {
+          "command": "after updating the build lock, python3 samples/plugin-installation/mcp_client.py --host astrbot --tool cmd.astrbot-demo.____-f0d4f036 --arguments-json '{\"nickname\":\"复测员\"}'",
+          "result": "passed; returned 已设置昵称：复测员"
+        }
+      ],
+      "disable_check": {
+        "command": "python3 samples/plugin-installation/set_plugin.py --host astrbot disable; restart Core; re-run tools/list and echo",
+        "result": "passed; teamup tools disappeared; self-authored echo remained and returned HELLO"
+      },
+      "negative_check": {
+        "misconfiguration": "directory /opt/ligamina/plugins/missing-plugin with no main.py",
+        "process_exit_code": 1,
+        "observed_error": "AstrBot plugin directory has no main.py: /opt/ligamina/plugins/missing-plugin"
+      },
+      "scope": "The original ZIP was unchanged. Its metadata declares v1.0.5 while unchanged main.py decorator declares 1.0.4; plugin state and copied code were under ephemeral /tmp."
+    }
+  ],
+  "release_paths": {
+    "linux_0_1_0_compose": {
+      "status": "blocked",
+      "reason": "The published single-container deployment has no Docker socket and cannot launch Core-managed isolated child Workers."
+    },
+    "windows_0_1_0_bundle": {
+      "status": "blocked",
+      "reason": "Native Windows third-party Worker Sandbox/App Control admission is not available for this task's validation path."
+    },
+    "astrbot_release_package": {
+      "status": "not_applicable",
+      "reason": "AstrBot is not included in the 0.1.0 Windows or Linux package."
+    }
+  },
+  "cleanup": {
+    "core_processes_stopped": true,
+    "sample_worker_containers_stopped": true,
+    "generated_credentials_restored_to_enabled_sample_config": true,
+    "temporary_work_directory_removed": true,
+    "temporary_work_directory_contains_private_generated_credentials": false
+  },
+  "documentation_gates": {
+    "command": "bash init.sh docs",
+    "exit_code": 0,
+    "result": "passed",
+    "documents": 34,
+    "local_links": 994,
+    "indexed_historical_markdown": 17,
+    "features": 79,
+    "failures": []
+  },
+  "evidence_hash_test": {
+    "command": "node --test scripts/evidence-hash.test.mjs",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0
+  },
+  "dependency_review_followup": {
+    "runs": [
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46798734586",
+        "conclusion": "failure",
+        "finding": "wheel 0.45.1 in the AstrBot build group was flagged by GHSA-8rrh-rw8j-w5fx.",
+        "advisory": "https://github.com/advisories/GHSA-8rrh-rw8j-w5fx",
+        "remediation": {
+          "setuptools": "84.2.1",
+          "wheel": "0.46.2",
+          "profile_lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
+        },
+        "reprepare_exit_code": 0,
+        "astrbot_mcp_recheck": "passed; 组队昵称 returned 已设置昵称：复测员"
+      },
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46800724936",
+        "conclusion": "failure",
+        "finding": "zod 3.25.76 nested under koa-body 6.0.1 in the Koishi sample lock was flagged by GHSA-mrhx-c7xc-m3w5.",
+        "advisory": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+        "remediation": {
+          "koa_body_override": "8.0.1",
+          "zod": "4.6.7",
+          "profile_lock_sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44"
+        },
+        "reprepare_exit_code": 0,
+        "koishi_mcp_recheck": "passed; game-mini start/stop behaviors unchanged",
+        "negative_loader_recheck_exit_code": 1,
+        "negative_loader_observation": "Cannot find package 'koishi-plugin-missing' imported from /opt/ligamina/hosts/koishi/dist/lifecycle.js"
+      },
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566118",
+        "conclusion": "success",
+        "finding": "Dependency Review passed after both dependency remediations; no vulnerable dependency was reported."
+      }
+    ],
+    "latest_pr_review_after_remediation": "passed; 1c94a71 head; all six required PR checks passed",
+    "pr_ci": {
+      "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566099",
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "windows checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "linux checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Windows packaging and install acceptance",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux container build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux contracts and automation regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dependency Review",
+          "conclusion": "success",
+          "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46802566118"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "source_tutorials": "passed",
+    "documentation_gates": "passed",
+    "feature_status": "blocked",
+    "reason": "The plan requires release-path applicability checks; the Windows native Worker and Linux 0.1.0 child-Worker paths remain blocked, so those unrun paths are not marked passed."
+  },
+  "post_dependency_remediation_validation": {
+    "documentation": {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "documents": 34,
+      "local_links": 994,
+      "indexed_historical_markdown": 17,
+      "features": 79,
+      "failures": []
+    },
+    "evidence_hash_tests": {
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    "python_compile": {
+      "command": "python3 -m py_compile samples/plugin-installation/*.py samples/plugin-installation/nonebot/event_probe.py",
+      "exit_code": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "report_sidecar": {
+      "command": "sha256sum --check outputs/acceptance/plugin-installation-docs-20261202.json.sha256",
+      "exit_code": 0
+    },
+    "koishi_lock": {
+      "sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44",
+      "koa_body": "8.0.1",
+      "zod": "4.6.7",
+      "zod_3_25_76_present": false
+    }
+  }
+}

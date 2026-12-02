@@ -26,6 +26,10 @@ This Compose setup runs one Ligamina Core container. The Core starts its selecte
 
 The image is pinned to exact linux/amd64 Rust, CPython, and Node image digests. uv 0.12.5 is downloaded with BuildKit checksum verification; Python and Node dependencies use their committed lock files.
 
+## User plugins
+
+The published image has no Docker socket, so it cannot launch separate Core-managed Workers for untrusted third-party plugin code. Keep this package on its checked-in Host profiles. For the exercised Linux source path with digest-pinned isolated Workers, use the [plugin installation guide](../../docs/guides/plugin-installation.md) and [samples](../../samples/plugin-installation/README.md). AstrBot is not in this release image.
+
 ## Run from WSL Ubuntu 24.04
 
 ```bash

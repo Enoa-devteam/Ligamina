@@ -85,7 +85,7 @@ LIGAMINA_ADMIN_TOKEN=<token> ligamina-cli doctor --url http://127.0.0.1:<port>
 ligamina-cli report <report.json> --format text --gate compatibility
 ```
 
-Run `bash init.sh docs` or `bash init.sh full` for documentation and runtime checks (on Windows: `pwsh -NoProfile -File init.ps1 -Mode docs|full`). See [Bot & Agent Integration](docs/guides/bot-integration.md) for host wiring.
+Run `bash init.sh docs` or `bash init.sh full` for documentation and runtime checks (on Windows: `pwsh -NoProfile -File init.ps1 -Mode docs|full`). See the [plugin installation guide](docs/guides/plugin-installation.md) for user plugin setup and [Bot & Agent Integration](docs/guides/bot-integration.md) for host wiring.
 
 ## Repository Structure
 

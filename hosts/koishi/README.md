@@ -30,3 +30,13 @@ npm run test:mcp
 ```
 
 The native plugin used by the Host smoke tests is self-authored and demonstrates Host mechanics. Separate lab smoke tests now exercise the production Core HTTP routes, supervised Hosts, cross-Host capabilities, and virtual gateway receipts. The [T18 audit](../../outputs/acceptance/t18-final-audit-20261012.json) closes first-stage acceptance and limits third-party behavior support to exact tested versions. Full official-catalog coverage, independent native baselines, and broader service/loader profiles are [phase-two work](../../docs/plans/2026-10-12-phase-2-full-catalog.md).
+
+## Install a user plugin
+
+See the [Koishi installation sample](../../samples/plugin-installation/koishi/README.md) and [plugin installation guide](../../docs/guides/plugin-installation.md) for a hash-pinned profile and working daemon configuration.
+
+- `LIGAMINA_KOISHI_PLUGINS` is a comma-separated list of import specifiers. Bare npm names resolve from the prepared project's `node_modules`; local JavaScript files use a full `file:` URL. TypeScript plugins need a build step before the Worker imports their output.
+- Resolve the plugin together with `@koishijs/core`, its `koishi` peer, and needed services into one `package-lock.json`. `npm ci` restores that lock and removes packages installed ad hoc in `hosts/koishi`.
+- `LIGAMINA_KOISHI_PLUGIN_CONFIG` is JSON keyed by the exact specifier in `LIGAMINA_KOISHI_PLUGINS`. The SQLite driver provides `database`; plugin state is stored under `LIGAMINA_KOISHI_DATA_DIR/koishi.sqlite`.
+- Stop Core before editing the generated config or changing the profile; the Host has no hot reload. A command appearing in `tools/list` proves discovery, not that its configuration enables the command.
+- Third-party code belongs in a `trust: untrusted` isolated Worker with a pinned image and locked dependencies. See [ADR 0003](../../docs/adr/0003-host-trust-and-isolation.md).
