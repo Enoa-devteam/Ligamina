@@ -12,7 +12,7 @@
 
 [Ligamina](https://github.com/Enoa-devteam/Ligamina) is a multi-framework chatbot plugin runtime and compatibility lab. A **Rust Core** supervisor orchestrates isolated, framework-native host processes so that **Koishi**, **NoneBot**, and **AstrBot** plugins run directly inside their original frameworks—without modifying plugin source code and while preserving native command parsing, middleware, permissions, and storage.
 
-The [0.1.0 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0) provides Windows x64 and Linux amd64 packages for the NoneBot and Koishi profiles. Review its [scope and install steps](docs/releases/0.1.0.md) before downloading; release packaging does not extend the compatibility matrix or provide a real chat-platform connection.
+The [0.1.1 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.1) provides Windows x64 and Linux amd64 packages for the NoneBot, Koishi, and AstrBot profiles. Review its [scope and install steps](docs/releases/0.1.1.md) before downloading; release packaging does not extend the compatibility matrix or provide a real chat-platform connection.
 
 The companion **Compatibility Lab** locks official plugin catalogs by hash, executes install, load, and behavioral verification inside network-disabled OS-isolated workers, and binds every result to exact plugin versions, artifact hashes, lockfiles, and test cases.
 

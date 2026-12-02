@@ -44,6 +44,7 @@ finally { Pop-Location }
 $cliSource = Join-Path $repo "target\release\ligamina-cli.exe"
 $nonebotSource = Join-Path $repo "hosts\nonebot"
 $koishiDist = Join-Path $koishiRoot "dist"
+$astrbotSource = Join-Path $repo "hosts\astrbot"
 $contractsSource = Join-Path $repo "contracts"
 foreach ($required in @(
     $cliSource,
@@ -53,6 +54,10 @@ foreach ($required in @(
     (Join-Path $koishiRoot "package.json"),
     (Join-Path $koishiRoot "package-lock.json"),
     (Join-Path $koishiDist "worker.js"),
+    (Join-Path $astrbotSource "pyproject.toml"),
+    (Join-Path $astrbotSource "uv.lock"),
+    (Join-Path $astrbotSource "DISTRIBUTION-NOTICE.txt"),
+    (Join-Path $astrbotSource "ligamina_astrbot\worker.py"),
     (Join-Path $contractsSource "v0.1\event-envelope.schema.json"),
     (Join-Path $contractsSource "v0.1\platform-operation.schema.json"),
     (Join-Path $contractsSource "v0.1\capability-descriptor.schema.json")
@@ -70,13 +75,17 @@ if (Test-Path -LiteralPath $output) {
 
 $payloadNonebot = Join-Path $output "hosts\nonebot"
 $payloadKoishi = Join-Path $output "hosts\koishi"
+$payloadAstrbot = Join-Path $output "hosts\astrbot"
 $payloadDeploy = Join-Path $output "deploy\windows"
-New-Item -ItemType Directory -Force -Path $payloadNonebot, $payloadKoishi, $payloadDeploy, (Join-Path $output "target\release") | Out-Null
+New-Item -ItemType Directory -Force -Path $payloadNonebot, $payloadKoishi, $payloadAstrbot, $payloadDeploy, (Join-Path $output "target\release") | Out-Null
 Copy-Item -LiteralPath $cliSource -Destination (Join-Path $output "target\release\ligamina-cli.exe") -Force
 Copy-Item -LiteralPath (Join-Path $nonebotSource "pyproject.toml"), (Join-Path $nonebotSource "uv.lock") -Destination $payloadNonebot -Force
 Copy-Item -LiteralPath (Join-Path $nonebotSource "ligamina_nonebot") -Destination $payloadNonebot -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $koishiRoot "package.json"), (Join-Path $koishiRoot "package-lock.json") -Destination $payloadKoishi -Force
 Copy-Item -LiteralPath $koishiDist -Destination $payloadKoishi -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $astrbotSource "pyproject.toml"), (Join-Path $astrbotSource "uv.lock") -Destination $payloadAstrbot -Force
+Copy-Item -LiteralPath (Join-Path $astrbotSource "DISTRIBUTION-NOTICE.txt") -Destination $payloadAstrbot -Force
+Copy-Item -LiteralPath (Join-Path $astrbotSource "ligamina_astrbot") -Destination $payloadAstrbot -Recurse -Force
 Copy-Item -LiteralPath $contractsSource -Destination $output -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "runtime-manifest.json"), (Join-Path $PSScriptRoot "install.ps1"), (Join-Path $PSScriptRoot "update.ps1"), (Join-Path $PSScriptRoot "uninstall.ps1"), (Join-Path $PSScriptRoot "run.ps1"), (Join-Path $PSScriptRoot "configure.ps1") -Destination $payloadDeploy -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "licenses") -Destination $payloadDeploy -Recurse -Force

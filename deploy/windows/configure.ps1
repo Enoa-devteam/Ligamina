@@ -22,7 +22,8 @@ function New-HostConfiguration(
     [string]$Program,
     [string[]]$Arguments,
     [string]$CurrentDirectory,
-    [hashtable]$Environment
+    [hashtable]$Environment,
+    [int]$StartupTimeoutMs = 60000
 ) {
     return [ordered]@{
         id = $Id
@@ -33,7 +34,7 @@ function New-HostConfiguration(
         environment = $Environment
         max_restarts = 3
         restart_backoff_ms = 1000
-        startup_timeout_ms = 60000
+        startup_timeout_ms = $StartupTimeoutMs
         shutdown_timeout_ms = 10000
         operation_grants = @()
     }
@@ -57,7 +58,7 @@ if (-not $versionRoot.StartsWith($installPrefix, [System.StringComparison]::Ordi
 }
 
 $availableProfiles = @($active.profiles | ForEach-Object { "$($_)".Trim().ToLowerInvariant() } | Where-Object { $_ } | Sort-Object -Unique)
-if ($availableProfiles.Count -eq 0 -or @($availableProfiles | Where-Object { $_ -notin @("nonebot", "koishi") }).Count -gt 0) {
+if ($availableProfiles.Count -eq 0 -or @($availableProfiles | Where-Object { $_ -notin @("nonebot", "koishi", "astrbot") }).Count -gt 0) {
     throw "The active installation does not contain a supported Host profile."
 }
 
@@ -98,6 +99,15 @@ if ($selectedProfiles -contains "nonebot") {
     $dataRoot = Join-Path $hostDataRoot "nonebot"
     New-Item -ItemType Directory -Force -Path $dataRoot | Out-Null
     $hosts.Add((New-HostConfiguration -Id "nonebot-default" -Program $pythonExe -Arguments @("-m", "ligamina_nonebot.worker") -CurrentDirectory $hostRoot -Environment @{ LIGAMINA_NONEBOT_DATA_DIR = $dataRoot }))
+}
+
+if ($selectedProfiles -contains "astrbot") {
+    $hostRoot = Join-Path $versionRoot "hosts\astrbot"
+    $pythonExe = Join-Path $hostRoot ".venv\Scripts\python.exe"
+    if (-not (Test-Path -LiteralPath $pythonExe)) { throw "The installed AstrBot runtime is missing: '$pythonExe'." }
+    $dataRoot = Join-Path $hostDataRoot "astrbot"
+    New-Item -ItemType Directory -Force -Path $dataRoot | Out-Null
+    $hosts.Add((New-HostConfiguration -Id "astrbot-default" -Program $pythonExe -Arguments @("-m", "ligamina_astrbot.worker") -CurrentDirectory $hostRoot -Environment @{ LIGAMINA_ASTRBOT_DATA_DIR = $dataRoot } -StartupTimeoutMs 120000))
 }
 
 if ($selectedProfiles -contains "koishi") {
