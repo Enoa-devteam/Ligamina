@@ -5,6 +5,7 @@ on:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -114,6 +115,27 @@ jobs:
       - name: Install and start packaged Windows runtime
         run: pwsh -NoProfile -File scripts/windows-install-acceptance.ps1 -ReportPath outputs/acceptance/ci-windows-install-acceptance.json
 
+      - name: Archive the Windows release bundle
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $bundleRoot = Join-Path $PWD '.work\releases\ligamina-win-x64'
+          $assetRoot = Join-Path $PWD '.work\release-assets'
+          New-Item -ItemType Directory -Force -Path $assetRoot | Out-Null
+          $assetPath = Join-Path $assetRoot "Ligamina-$version-windows-x64.zip"
+          Compress-Archive -Path (Join-Path $bundleRoot '*') -DestinationPath $assetPath -CompressionLevel Optimal
+          Get-FileHash -LiteralPath $assetPath -Algorithm SHA256 | Format-List
+
+      - name: Upload Windows release bundle
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets-windows-x64
+          path: .work/release-assets/Ligamina-*-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload Windows install evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -133,8 +155,31 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set release image version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: echo "LIGAMINA_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
       - name: Build Linux container image
         env:
           LIGAMINA_ADMIN_TOKEN: ci-build-placeholder-token-not-for-runtime
           LIGAMINA_PROFILES: nonebot,koishi
         run: docker compose -f deploy/linux/compose.yaml --profile nonebot --profile koishi build
+
+      - name: Archive the Linux release image
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p .work/release-assets
+          docker image inspect "ligamina:${version}" >/dev/null
+          docker save "ligamina:${version}" | gzip -1 -n > ".work/release-assets/Ligamina-${version}-linux-amd64-image.tar.gz"
+
+      - name: Upload Linux release image
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets-linux-amd64
+          path: .work/release-assets/Ligamina-*-linux-amd64-image.tar.gz
+          if-no-files-found: error
+          retention-days: 7

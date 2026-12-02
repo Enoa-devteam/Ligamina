@@ -2,7 +2,21 @@
 
 `runtime-manifest.json` pins the uv, managed CPython, and Node runtime inputs. The Python profile uses uv's managed CPython 3.12.14 build because Python.org publishes 3.12.14 as a source-only security release without a Windows installer. The Node zip and uv archive are checked against fixed SHA-256 values before extraction.
 
-## Build and install
+## Install the published 0.1.0 bundle
+
+Download `Ligamina-0.1.0-windows-x64.zip` and `SHA256SUMS` from the [0.1.0 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0). Verify the ZIP SHA-256 with `Get-FileHash`, extract it, and run the installer from PowerShell:
+
+```powershell
+Expand-Archive .\Ligamina-0.1.0-windows-x64.zip -DestinationPath .\Ligamina-0.1.0
+pwsh -NoProfile -File .\Ligamina-0.1.0\deploy\windows\install.ps1 `
+  -PayloadRoot (Resolve-Path .\Ligamina-0.1.0).Path `
+  -InstallRoot "$env:LOCALAPPDATA/Programs/Ligamina" `
+  -Profile nonebot,koishi
+```
+
+The published bundle targets Windows x64 and contains the NoneBot and Koishi profiles.
+
+## Build from source
 
 Run from a Windows x64 development checkout with the pinned Rust toolchain and Node 24.20.0:
 

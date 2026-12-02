@@ -88,3 +88,7 @@ P3 entry-bound 行为 suite 的合同和冻结身份可用 `uv run --locked --pr
 S2-03 的发布物和依赖锁可按 [兼容性指南](compatibility.md#发布物与依赖锁s2-03) 重跑并校验。它只读取官方元数据、下载并校验归档、解析依赖；不在宿主机执行 sdist backend 或 npm lifecycle scripts。
 
 S2-05 配对回归见[兼容性指南](compatibility.md#当前可运行入口)。报告保留 artifact/profile/config/stimulus 指纹、每条路径结果、oracle 比较和 Worker 清理。当前 Windows Sandbox 启动前置被 App Control 阻止；不可据此声明 Windows 插件行为通过。
+
+## Release
+
+The [Release workflow](../../.github/workflows/release.yml) accepts semantic version tags such as `v0.1.0` only from commits already reachable from `main`. It calls the same locked CI checks used by pull requests, packages the Windows x64 bundle and Linux amd64 image, verifies component versions against the tag, and creates a GitHub Release with `SHA256SUMS`. Each release requires matching notes at `docs/releases/<version>.md`; see [the 0.1.0 notes](../releases/0.1.0.md) for artifact scope and installation links. Create and push a version tag only after its implementation is merged to the canonical default branch.

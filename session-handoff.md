@@ -2,6 +2,8 @@
 
 ## Current Objective
 
+- **2026-12-02 REL-01 / feat-079：发布 Ligamina 0.1.0。** 当前分支 `codex/release-0-1-0`。工作流、版本校验、发行说明及两平台安装文档已在本地完成。基线 `main@de9e62d` 的文档门禁和改后文档门禁通过（30/934 与 32/944）；actionlint 1.7.12 通过，tag 版本检查通过且错误/不匹配 tag 被拒。下一步：审查 diff、提交并推送分支，建立 PR 等双平台 CI；合入规范仓库 main 后创建 `v0.1.0` tag，由 release workflow 构建并发布。原有 24 个未跟踪路径保持原样。Linux image build 与 Windows install acceptance 尚未跑。详见 [发布计划](docs/plans/2026-12-02-release-0.1.0.md)。
+
 - **2026-11-30 #101、#78 / feat-078 完成。** 两个 Python Host 更新器在默认分支成功，四项兼容更新已合入，#40 已关闭。Dependency Review 在 main 已必需，公开 fork 三类公告反例均失败。开放告警和 Dependabot PR 均为 0。AstrBot 4.29.4 验收由 [#126](https://github.com/Enoa-devteam/Ligamina/issues/126) 跟踪。 [更新与门禁证据](outputs/acceptance/dependabot-closeout-20261130.json)
 
 - **2026-11-30 #101 / feat-077 完成。** 四批历史依赖经 #108、#106、#105、#109 移出默认分支，1,035 条历史告警逐号确认关闭。原始 1,389 条告警均已 fixed，默认分支开放告警为 0。 [合入后逐编号记录](outputs/acceptance/dependabot-historical-post-merge-20261130.json) · [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130)

@@ -80,7 +80,7 @@ Copy-Item -LiteralPath $koishiDist -Destination $payloadKoishi -Recurse -Force
 Copy-Item -LiteralPath $contractsSource -Destination $output -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "runtime-manifest.json"), (Join-Path $PSScriptRoot "install.ps1"), (Join-Path $PSScriptRoot "update.ps1"), (Join-Path $PSScriptRoot "uninstall.ps1"), (Join-Path $PSScriptRoot "run.ps1"), (Join-Path $PSScriptRoot "configure.ps1") -Destination $payloadDeploy -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "licenses") -Destination $payloadDeploy -Recurse -Force
-Copy-Item -LiteralPath (Join-Path $repo "README.md") -Destination $output -Force
+Copy-Item -LiteralPath (Join-Path $repo "README.md"), (Join-Path $repo "LICENSE") -Destination $output -Force
 
 $cliHash = (Get-FileHash -LiteralPath (Join-Path $output "target\release\ligamina-cli.exe") -Algorithm SHA256).Hash.ToLowerInvariant()
 $bundleInfo = [ordered]@{
