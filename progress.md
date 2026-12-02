@@ -2,6 +2,8 @@
 
 ## Current State
 
+- **2026-12-02 REL-01 / feat-079 in progress:** 已实现可复用 CI、tag 版本/祖先校验、Windows x64 bundle 与 Linux amd64 镜像打包、SHA-256 清单和 GitHub Release 发布 job；安装说明已加入两平台指南。当前仅在分支 `codex/release-0-1-0`，尚未合入、创建 tag 或公开发布。Baseline `main@de9e62d` 的 `bash init.sh docs` 通过；实现后 docs gate 32 documents / 945 local links / 17 indexed historical Markdown / 78 features，通过；actionlint 1.7.12、`v0.1.0` 版本检查和负例通过，`git diff --check` 通过。Linux 容器托管构建及 Windows packaged install acceptance 待 PR CI。规范仓库尚无 `v0.1.0` tag；实施方案见 [发布计划](docs/plans/2026-12-02-release-0.1.0.md)。
+
 - **2026-11-30 #101、#78 / feat-078 完成。** 两个 Python Host 更新器在默认分支成功，四项兼容更新已合入，#40 已关闭。Dependency Review 在 main 已必需，公开 fork 三类公告反例均失败。开放告警和 Dependabot PR 均为 0。AstrBot 4.29.4 验收由 [#126](https://github.com/Enoa-devteam/Ligamina/issues/126) 跟踪。 [更新与门禁证据](outputs/acceptance/dependabot-closeout-20261130.json)
 
 - **2026-11-30 #101 / feat-077 完成。** 四批历史依赖经 #108、#106、#105、#109 移出默认分支，1,035 条历史告警逐号确认关闭。原始 1,389 条告警均已 fixed，默认分支开放告警为 0。 [合入后逐编号记录](outputs/acceptance/dependabot-historical-post-merge-20261130.json) · [发布归档](https://github.com/Enoa-devteam/Ligamina/releases/tag/evidence/dependabot-historical-locks-20261130)

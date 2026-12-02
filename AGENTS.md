@@ -28,6 +28,7 @@ Ligamina 是独立的插件联邦运行时与兼容性实验室：Rust Core + �
 | --- | --- |
 | 修改 Core、Host、Client 或协议 | [架构与接口边界](docs/guides/architecture.md) |
 | 构建、测试、安装、CI 或运行诊断 | [开发与验证](docs/guides/development.md) |
+| 版本发布与 release workflow | [0.1.0 发布计划](docs/plans/2026-12-02-release-0.1.0.md)、[开发与验证](docs/guides/development.md) |
 | 插件来源、全量扫描、差分测试或支持结论 | [兼容性实验](docs/guides/compatibility.md) |
 | CLI/实验报告输出或验收结果页展示 | [输出规范](docs/guides/reporting.md) |
 | 第二阶段实施与任务验收 | [第二阶段计划](docs/plans/2026-10-12-phase-2-full-catalog.md) |

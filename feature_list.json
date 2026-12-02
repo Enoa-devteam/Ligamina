@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30",
-  "active_feature": null,
+  "updated_at": "2026-12-02",
+  "active_feature": "feat-079",
   "next_feature": null,
   "features": [
     {
@@ -5832,6 +5832,24 @@
         "hosts/nonebot/uv.lock",
         "hosts/astrbot/uv.lock",
         "outputs/acceptance/dependabot-closeout-20261130.json"
+      ]
+    },
+    {
+      "id": "feat-079",
+      "task_id": "REL-01",
+      "name": "构建并发布 Ligamina 0.1.0",
+      "description": "建立 tag 驱动的 release workflow，复用双平台 CI，生成 Windows x64 bundle 和 Linux amd64 容器归档，校验版本与 SHA-256，并发布到规范 GitHub 仓库。",
+      "dependencies": [
+        "feat-078"
+      ],
+      "status": "in-progress",
+      "done_when": "main 合入工作流后，v0.1.0 指向 main 提交；tag workflow 全绿；GitHub Release 发布 Windows x64 bundle、Linux amd64 镜像归档与 SHA256SUMS；安装说明和发布证据可复现核验。",
+      "evidence": "Baseline: main@de9e62d; `bash init.sh docs` passed (30 documents / 934 local links / 17 indexed historical Markdown / 77 features). Existing 24 untracked local paths were preserved. v0.1.0 tag does not yet exist.",
+      "evidence_paths": [
+        "docs/plans/2026-12-02-release-0.1.0.md",
+        ".github/workflows/release.yml",
+        "scripts/check-release-version.py",
+        "docs/releases/0.1.0.md"
       ]
     }
   ]

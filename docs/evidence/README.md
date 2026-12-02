@@ -23,6 +23,11 @@
 ## 设计记录
 
 - [ADR 0001](../adr/0001-baseline.md)：2026-10-09/10 工具链、协议与阶段性实现；其中旧 G2 状态不是当前裁决。
+- [Ligamina 0.1.0 release plan](../plans/2026-12-02-release-0.1.0.md)：tag validation、双平台产物、发布与复核条件。
+
+## Versioned releases
+
+- [Ligamina 0.1.0 release notes](../releases/0.1.0.md) · [GitHub Release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0)
 
 ## 第一阶段关键验收
 

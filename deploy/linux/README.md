@@ -1,5 +1,27 @@
 # Linux single-container deployment
 
+## Run the published 0.1.0 image
+
+Download `Ligamina-0.1.0-linux-amd64-image.tar.gz` and `SHA256SUMS` from the [0.1.0 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0), then verify and load the image:
+
+```bash
+sha256sum --check SHA256SUMS
+docker load --input Ligamina-0.1.0-linux-amd64-image.tar.gz
+```
+
+Check out the matching source tag, configure `deploy/linux/.env` and `daemon.json` as described below, then start Compose without rebuilding the image:
+
+```bash
+git checkout v0.1.0
+cd deploy/linux
+cp .env.example .env
+cp daemon.example.json daemon.json
+# Set fresh private tokens in both files before starting.
+docker compose --profile nonebot --profile koishi up --no-build -d
+```
+
+The loaded image is tagged `ligamina:0.1.0`, the default in Compose. The image contains the NoneBot and Koishi profiles on linux/amd64.
+
 This Compose setup runs one Ligamina Core container. The Core starts its selected NoneBot and Koishi Workers as stdio child processes. The config and database are separate: `daemon.json` is read-only and `ligamina-data` is a named persistent volume. The port is published only on host loopback. The container has a read-only root filesystem, no added capabilities, and no Docker socket mount.
 
 The image is pinned to exact linux/amd64 Rust, CPython, and Node image digests. uv 0.12.5 is downloaded with BuildKit checksum verification; Python and Node dependencies use their committed lock files.

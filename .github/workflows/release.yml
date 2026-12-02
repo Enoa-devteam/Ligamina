@@ -1,0 +1,100 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tag-check:
+    name: Validate release tag
+    if: github.repository == 'Enoa-devteam/Ligamina'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout full history without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check tag and component versions
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts/check-release-version.py "$RELEASE_TAG"
+          version="${RELEASE_TAG#v}"
+          git fetch --no-tags origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+          git merge-base --is-ancestor "$RELEASE_SHA" "refs/remotes/origin/${DEFAULT_BRANCH}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  verify:
+    name: Run full locked CI and package release assets
+    needs: tag-check
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  publish:
+    name: Publish GitHub Release
+    needs: [tag-check, verify]
+    if: github.repository == 'Enoa-devteam/Ligamina'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout tagged release without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download verified platform assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-assets-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate and verify SHA-256 manifest
+        env:
+          RELEASE_VERSION: ${{ needs.tag-check.outputs.version }}
+        run: |
+          set -euo pipefail
+          test -f "release-assets/Ligamina-${RELEASE_VERSION}-windows-x64.zip"
+          test -f "release-assets/Ligamina-${RELEASE_VERSION}-linux-amd64-image.tar.gz"
+          cd release-assets
+          sha256sum Ligamina-*.zip Ligamina-*.tar.gz > SHA256SUMS
+          sha256sum --check SHA256SUMS
+
+      - name: Create or update the versioned GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_VERSION: ${{ needs.tag-check.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="docs/releases/${RELEASE_VERSION}.md"
+          test -f "$notes"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$RELEASE_TAG" release-assets/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Ligamina ${RELEASE_VERSION}" \
+              --notes-file "$notes" \
+              --latest \
+              --verify-tag
+          fi
