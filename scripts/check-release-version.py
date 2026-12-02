@@ -18,7 +18,7 @@ def component_versions() -> dict[str, str]:
     cargo = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
     versions = {"workspace": cargo["workspace"]["package"]["version"]}
 
-    for relative in ("hosts/nonebot/pyproject.toml",):
+    for relative in ("hosts/nonebot/pyproject.toml", "hosts/astrbot/pyproject.toml"):
         project = tomllib.loads((ROOT / relative).read_text(encoding="utf-8"))["project"]
         versions[relative] = project["version"]
 

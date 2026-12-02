@@ -2,7 +2,7 @@
 param(
     [string]$PayloadRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path,
     [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA "Programs\Ligamina"),
-    [string[]]$Profile = @("nonebot", "koishi"),
+    [string[]]$Profile = @("nonebot", "koishi", "astrbot"),
     [string]$ManifestPath = (Join-Path $PSScriptRoot "runtime-manifest.json")
 )
 

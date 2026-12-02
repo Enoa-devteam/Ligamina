@@ -7,11 +7,11 @@
 | 路径 | 当前适用范围 | 结果边界 |
 | --- | --- | --- |
 | Linux 源码 + 独立 Docker Worker | 本指南的三生态样例；宿主 Core 能访问 Docker Engine | 第三方 Host 使用 digest 锁定镜像、只读源码、禁网、限资源；这是虚拟工具/事件行为，不是兼容目录声明 |
-| 0.1.0 Linux 容器发布包 | 当前 Compose 不挂载 Docker socket | 包内 Host 可运行自带 fixture；Core 不能从此容器创建这些隔离 Worker |
-| 0.1.0 Windows x64 bundle | NoneBot、Koishi | bundle 的插件环境由托管 runtime 控制；第三方隔离 Worker 的 Windows Sandbox/App Control 准入仍阻塞，不能照搬 Linux `isolation` 配置 |
-| AstrBot | Linux 源码 Host | 不包含在 0.1.0 Windows/Linux 发布包中 |
+| 0.1.1 Linux 容器发布包 | NoneBot、Koishi、AstrBot；当前 Compose 不挂载 Docker socket | 包内 Host 可启动；Core 不能从此容器创建这些隔离 Worker |
+| 0.1.1 Windows x64 bundle | NoneBot、Koishi、AstrBot | bundle 的插件环境由托管 runtime 控制；第三方隔离 Worker 的 Windows Sandbox/App Control 准入仍阻塞，不能照搬 Linux `isolation` 配置 |
+| AstrBot | 0.1.1 Windows/Linux 包及 Linux 源码 Host | 仅表示锁定框架 Host 随包分发；不能据此在发布包中运行未经隔离准入的第三方插件 |
 
-Windows 原生隔离、Linux 发布容器启动子 Worker 及 AstrBot 发布包不是本次可用安装路径。不要把第三方代码改为可信本机进程来绕过它们。
+Windows 原生隔离和 Linux 发布容器启动子 Worker 仍未获准；0.1.1 随包提供 AstrBot Host，但发布包中的第三方插件运行路径仍受这些限制。不要把第三方代码改为可信本机进程来绕过它们。
 
 ## 安装前确认
 

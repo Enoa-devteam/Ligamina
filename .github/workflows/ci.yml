@@ -163,8 +163,22 @@ jobs:
       - name: Build Linux container image
         env:
           LIGAMINA_ADMIN_TOKEN: ci-build-placeholder-token-not-for-runtime
-          LIGAMINA_PROFILES: nonebot,koishi
-        run: docker compose -f deploy/linux/compose.yaml --profile nonebot --profile koishi build
+          LIGAMINA_PROFILES: nonebot,koishi,astrbot
+        run: docker compose -f deploy/linux/compose.yaml --profile nonebot --profile koishi --profile astrbot build
+
+      - name: Start packaged Linux image with all three Hosts and networking disabled
+        env:
+          LIGAMINA_LINUX_IMAGE_ACCEPTANCE_REPORT: outputs/acceptance/ci-linux-image-astrbot-acceptance.json
+        run: bash scripts/linux-image-astrbot-acceptance.sh
+
+      - name: Upload packaged Linux Host startup evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-evidence-linux-image-astrbot
+          path: outputs/acceptance/ci-linux-image-astrbot-acceptance.json
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Archive the Linux release image
         if: startsWith(github.ref, 'refs/tags/v')

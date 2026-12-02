@@ -25,9 +25,9 @@ def main() -> int:
         print("LIGAMINA_ADMIN_TOKEN must match daemon.json admin_token and must not be CHANGE_ME", file=sys.stderr)
         return 2
 
-    profiles = {part.strip().lower() for part in os.environ.get("LIGAMINA_PROFILES", "nonebot,koishi").split(",") if part.strip()}
-    if not profiles or profiles - {"nonebot", "koishi"}:
-        print("LIGAMINA_PROFILES must be a comma-separated subset of nonebot,koishi", file=sys.stderr)
+    profiles = {part.strip().lower() for part in os.environ.get("LIGAMINA_PROFILES", "nonebot,koishi,astrbot").split(",") if part.strip()}
+    if not profiles or profiles - {"nonebot", "koishi", "astrbot"}:
+        print("LIGAMINA_PROFILES must be a comma-separated subset of nonebot,koishi,astrbot", file=sys.stderr)
         return 2
 
     hosts = config.get("hosts")
@@ -57,6 +57,17 @@ def main() -> int:
             })
             environment = host.setdefault("environment", {})
             environment["LIGAMINA_KOISHI_DATA_DIR"] = str(DATA_ROOT / "koishi")
+        elif host_id == "astrbot-container":
+            profile = "astrbot"
+            host_root = HOST_ROOT / "astrbot"
+            host.update({
+                "program": str(host_root / ".venv/bin/python"),
+                "args": ["-m", "ligamina_astrbot.worker"],
+                "current_dir": str(host_root),
+                "startup_timeout_ms": 120000,
+            })
+            environment = host.setdefault("environment", {})
+            environment["LIGAMINA_ASTRBOT_DATA_DIR"] = str(DATA_ROOT / "astrbot")
         else:
             print(f"unsupported container Host id: {host_id!r}", file=sys.stderr)
             return 2
@@ -66,8 +77,8 @@ def main() -> int:
         seen.add(profile)
         host["enabled"] = profile in profiles
 
-    if seen != {"nonebot", "koishi"}:
-        print("daemon.json must include both nonebot-container and koishi-container entries", file=sys.stderr)
+    if seen != {"nonebot", "koishi", "astrbot"}:
+        print("daemon.json must include nonebot-container, koishi-container, and astrbot-container entries", file=sys.stderr)
         return 2
 
     # Docker's bridge forwards to the container interface. Compose restricts the

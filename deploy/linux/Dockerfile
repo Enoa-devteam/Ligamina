@@ -20,6 +20,13 @@ RUN tar -xzf /tmp/uv.tar.gz -C /tmp \
 COPY hosts/nonebot/pyproject.toml hosts/nonebot/uv.lock ./
 COPY hosts/nonebot/ligamina_nonebot ./ligamina_nonebot
 RUN uv sync --locked --no-dev --python 3.12.14
+WORKDIR /opt/ligamina/hosts/astrbot
+COPY hosts/astrbot/pyproject.toml hosts/astrbot/uv.lock ./
+COPY hosts/astrbot/ligamina_astrbot ./ligamina_astrbot
+COPY hosts/astrbot/DISTRIBUTION-NOTICE.txt ./DISTRIBUTION-NOTICE.txt
+RUN uv sync --locked --only-group build --python 3.12.14 \
+    && uv sync --locked --no-dev --group build --no-build-isolation --python 3.12.14 \
+    && uv pip uninstall --python .venv/bin/python setuptools wheel
 
 FROM ${NODE_IMAGE} AS koishi-host
 WORKDIR /opt/ligamina/hosts/koishi
@@ -34,6 +41,9 @@ ENV PYTHONUNBUFFERED=1 NODE_ENV=production
 WORKDIR /opt/ligamina
 COPY --from=core-build /src/target/release/ligamina-cli /usr/local/bin/ligamina-cli
 COPY --from=python-host /opt/ligamina/hosts/nonebot /opt/ligamina/hosts/nonebot
+COPY --from=python-host /opt/ligamina/hosts/astrbot /opt/ligamina/hosts/astrbot
+RUN install -D -m 0644 /opt/ligamina/hosts/astrbot/.venv/lib/python3.12/site-packages/astrbot-4.29.1.dist-info/licenses/LICENSE /opt/ligamina/licenses/astrbot/LICENSE
+COPY --from=python-host /opt/ligamina/hosts/astrbot/DISTRIBUTION-NOTICE.txt /opt/ligamina/licenses/astrbot/DISTRIBUTION-NOTICE.txt
 COPY --from=koishi-host /usr/local/bin/node /usr/local/bin/node
 COPY --from=koishi-host /opt/ligamina/hosts/koishi/dist /opt/ligamina/hosts/koishi/dist
 COPY --from=koishi-host /opt/ligamina/hosts/koishi/node_modules /opt/ligamina/hosts/koishi/node_modules

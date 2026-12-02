@@ -2,21 +2,21 @@
 
 `runtime-manifest.json` pins the uv, managed CPython, and Node runtime inputs. The Python profile uses uv's managed CPython 3.12.14 build because Python.org publishes 3.12.14 as a source-only security release without a Windows installer. The Node zip and uv archive are checked against fixed SHA-256 values before extraction.
 
-## Install the published 0.1.0 bundle
+## Install the published 0.1.1 bundle
 
-Download `Ligamina-0.1.0-windows-x64.zip` and `SHA256SUMS` from the [0.1.0 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0). Verify the ZIP SHA-256 with `Get-FileHash`, extract it, and run the installer from PowerShell:
+Download `Ligamina-0.1.1-windows-x64.zip` and `SHA256SUMS` from the [0.1.1 release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.1). Compare the ZIP's `Get-FileHash` SHA-256 value with its line in `SHA256SUMS`, extract it, and run the installer from PowerShell:
 
 ```powershell
-Expand-Archive .\Ligamina-0.1.0-windows-x64.zip -DestinationPath .\Ligamina-0.1.0
-pwsh -NoProfile -File .\Ligamina-0.1.0\deploy\windows\install.ps1 `
-  -PayloadRoot (Resolve-Path .\Ligamina-0.1.0).Path `
+Expand-Archive .\Ligamina-0.1.1-windows-x64.zip -DestinationPath .\Ligamina-0.1.1
+pwsh -NoProfile -File .\Ligamina-0.1.1\deploy\windows\install.ps1 `
+  -PayloadRoot (Resolve-Path .\Ligamina-0.1.1).Path `
   -InstallRoot "$env:LOCALAPPDATA/Programs/Ligamina" `
-  -Profile nonebot,koishi
+  -Profile nonebot,koishi,astrbot
 ```
 
-The published bundle targets Windows x64 and contains the NoneBot and Koishi profiles.
+The published bundle targets Windows x64 and includes all three locked Host profiles. The installer puts the Python profiles in separate environments; AstrBot uses the pinned 4.29.1 framework and locked build tools.
 
-For user-plugin installation steps and scope, see the [plugin installation guide](../../docs/guides/plugin-installation.md). The bundle does not provide a validated native third-party Worker admission path; Windows Sandbox/App Control admission remains blocked. Do not install untrusted plugins into its managed Host environments as a substitute. AstrBot is not included.
+For user-plugin installation steps and scope, see the [plugin installation guide](../../docs/guides/plugin-installation.md). The bundle does not provide a validated native third-party Worker admission path; Windows Sandbox/App Control admission remains blocked. Do not install untrusted plugins into its managed Host environments as a substitute.
 
 ## Build from source
 
@@ -27,7 +27,7 @@ pwsh -File deploy/windows/build-bundle.ps1
 pwsh -File .work/releases/ligamina-win-x64/deploy/windows/install.ps1 `
   -PayloadRoot .work/releases/ligamina-win-x64 `
   -InstallRoot "$env:LOCALAPPDATA/Programs/Ligamina" `
-  -Profile nonebot,koishi
+  -Profile nonebot,koishi,astrbot
 ```
 
 The installer creates a versioned candidate and only updates `active.json` after the selected runtimes, locked dependencies, and Core executable pass their checks. Runtime files and Host environments remain under the application directory. The Python install disables registry registration and executable shims; neither Python nor Node is added to the machine PATH. Updates retain the previous version directory for recovery.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-02",
-  "active_feature": null,
+  "active_feature": "feat-081",
   "next_feature": null,
   "features": [
     {
@@ -5875,6 +5875,23 @@
         "outputs/acceptance/plugin-installation-linux-admission-20261202.json"
       ],
       "plan_path": "docs/plans/2026-12-02-plugin-installation-docs.md"
+    },
+    {
+      "id": "feat-081",
+      "task_id": "REL-02",
+      "name": "构建并发布包含 AstrBot 的 Ligamina 0.1.1",
+      "description": "将 AstrBot Host 与锁定运行时纳入 Windows x64 bundle 和 Linux amd64 镜像，完成 profile 配置、版本门禁、干净安装验收、发布说明及 v0.1.1 发布。",
+      "dependencies": [
+        "feat-079",
+        "feat-037"
+      ],
+      "status": "in-progress",
+      "done_when": "三个 Host 的组件版本与 v0.1.1 一致；Windows 和 Linux 发布包均包含 AstrBot 并通过实际 Host 启动验收；保留隔离及兼容性声明边界；canonical main 上的 v0.1.1 release workflow 全绿，Release 资产和 SHA256SUMS 下载复核通过，计划/状态/证据齐全。",
+      "evidence": "2026-12-02 开始。基线 canonical main@5fead30，bash init.sh docs 通过（34 documents / 994 links / 17 historical Markdown / 79 features / 0 failures）。",
+      "evidence_paths": [
+        "docs/plans/2026-12-02-release-0.1.1.md"
+      ],
+      "plan_path": "docs/plans/2026-12-02-release-0.1.1.md"
     }
   ]
 }

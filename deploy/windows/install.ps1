@@ -2,7 +2,7 @@
 param(
     [string]$PayloadRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path,
     [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA "Programs\Ligamina"),
-    [string[]]$Profile = @("nonebot", "koishi"),
+    [string[]]$Profile = @("nonebot", "koishi", "astrbot"),
     [string]$ManifestPath = (Join-Path $PSScriptRoot "runtime-manifest.json")
 )
 
@@ -115,8 +115,8 @@ function Write-AtomicJson([string]$Path, $Value) {
 }
 
 $profileNames = @($Profile | ForEach-Object { $_.Split(',') } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ } | Sort-Object -Unique)
-if ($profileNames.Count -eq 0 -or @($profileNames | Where-Object { $_ -notin @("nonebot", "koishi") }).Count -gt 0) {
-    throw "Profile must contain nonebot, koishi, or both."
+if ($profileNames.Count -eq 0 -or @($profileNames | Where-Object { $_ -notin @("nonebot", "koishi", "astrbot") }).Count -gt 0) {
+    throw "Profile must contain nonebot, koishi, astrbot, or a comma-separated combination."
 }
 
 $payloadFull = Get-FullPath $PayloadRoot
@@ -161,7 +161,7 @@ try {
         created_at = [DateTime]::UtcNow.ToString("o")
     }
 
-    if ($profileNames -contains "nonebot") {
+    if ($profileNames -contains "nonebot" -or $profileNames -contains "astrbot") {
         $uvRuntime = $manifest.runtimes.uv
         $uvArchive = Get-VerifiedArchive $uvRuntime $cacheRoot
         $uvRoot = Join-Path $runtimeRoot "uv-$($uvRuntime.version)"
@@ -197,26 +197,65 @@ try {
         $pythonVersion = (& $pythonExe --version | Out-String).Trim()
         if ($pythonVersion -ne "Python $($pythonRuntime.version)") { throw "Unexpected Python version: $pythonVersion" }
 
-        $nonebotSource = Join-Path $payloadFull "hosts\nonebot"
-        $nonebotTarget = Join-Path $candidate "hosts\nonebot"
-        New-Item -ItemType Directory -Force -Path $nonebotTarget | Out-Null
-        Copy-Item -LiteralPath (Join-Path $nonebotSource "pyproject.toml"), (Join-Path $nonebotSource "uv.lock") -Destination $nonebotTarget -Force
-        Copy-Item -LiteralPath (Join-Path $nonebotSource "ligamina_nonebot") -Destination $nonebotTarget -Recurse -Force
-        $previousUvProjectEnvironment = $env:UV_PROJECT_ENVIRONMENT
-        $env:UV_PROJECT_ENVIRONMENT = Join-Path $nonebotTarget ".venv"
-        try {
-            Invoke-Checked $uvExe @("sync", "--project", $nonebotTarget, "--locked", "--no-dev", "--python", $pythonExe) "Install locked NoneBot profile"
-        }
-        finally {
-            if ($null -eq $previousUvProjectEnvironment) {
-                Remove-Item Env:\UV_PROJECT_ENVIRONMENT -ErrorAction SilentlyContinue
+        if ($profileNames -contains "nonebot") {
+            $nonebotSource = Join-Path $payloadFull "hosts\nonebot"
+            $nonebotTarget = Join-Path $candidate "hosts\nonebot"
+            New-Item -ItemType Directory -Force -Path $nonebotTarget | Out-Null
+            Copy-Item -LiteralPath (Join-Path $nonebotSource "pyproject.toml"), (Join-Path $nonebotSource "uv.lock") -Destination $nonebotTarget -Force
+            Copy-Item -LiteralPath (Join-Path $nonebotSource "ligamina_nonebot") -Destination $nonebotTarget -Recurse -Force
+            $previousUvProjectEnvironment = $env:UV_PROJECT_ENVIRONMENT
+            $env:UV_PROJECT_ENVIRONMENT = Join-Path $nonebotTarget ".venv"
+            try {
+                Invoke-Checked $uvExe @("sync", "--project", $nonebotTarget, "--locked", "--no-dev", "--python", $pythonExe) "Install locked NoneBot profile"
             }
-            else {
-                $env:UV_PROJECT_ENVIRONMENT = $previousUvProjectEnvironment
+            finally {
+                if ($null -eq $previousUvProjectEnvironment) {
+                    Remove-Item Env:\UV_PROJECT_ENVIRONMENT -ErrorAction SilentlyContinue
+                }
+                else {
+                    $env:UV_PROJECT_ENVIRONMENT = $previousUvProjectEnvironment
+                }
             }
+            $nonebotPython = Join-Path $nonebotTarget ".venv\Scripts\python.exe"
+            Invoke-Checked $nonebotPython @("-c", "import nonebot, nonebot.adapters.onebot.v11; print(nonebot.__version__)") "Verify NoneBot runtime"
         }
-        $nonebotPython = Join-Path $nonebotTarget ".venv\Scripts\python.exe"
-        Invoke-Checked $nonebotPython @("-c", "import nonebot, nonebot.adapters.onebot.v11; print(nonebot.__version__)") "Verify NoneBot runtime"
+
+        if ($profileNames -contains "astrbot") {
+            $astrbotSource = Join-Path $payloadFull "hosts\astrbot"
+            $astrbotTarget = Join-Path $candidate "hosts\astrbot"
+            if (-not (Test-Path -LiteralPath (Join-Path $astrbotSource "ligamina_astrbot\worker.py"))) {
+                throw "Missing bundled AstrBot worker at hosts/astrbot/ligamina_astrbot/worker.py."
+            }
+            New-Item -ItemType Directory -Force -Path $astrbotTarget | Out-Null
+            Copy-Item -LiteralPath (Join-Path $astrbotSource "pyproject.toml"), (Join-Path $astrbotSource "uv.lock") -Destination $astrbotTarget -Force
+            Copy-Item -LiteralPath (Join-Path $astrbotSource "ligamina_astrbot") -Destination $astrbotTarget -Recurse -Force
+            $previousUvProjectEnvironment = $env:UV_PROJECT_ENVIRONMENT
+            $env:UV_PROJECT_ENVIRONMENT = Join-Path $astrbotTarget ".venv"
+            try {
+                Invoke-Checked $uvExe @("sync", "--project", $astrbotTarget, "--locked", "--only-group", "build", "--python", $pythonExe) "Install pinned AstrBot build tools"
+                Invoke-Checked $uvExe @("sync", "--project", $astrbotTarget, "--locked", "--no-dev", "--group", "build", "--no-build-isolation", "--python", $pythonExe) "Install locked AstrBot profile"
+            }
+            finally {
+                if ($null -eq $previousUvProjectEnvironment) {
+                    Remove-Item Env:\UV_PROJECT_ENVIRONMENT -ErrorAction SilentlyContinue
+                }
+                else {
+                    $env:UV_PROJECT_ENVIRONMENT = $previousUvProjectEnvironment
+                }
+            }
+            $astrbotPython = Join-Path $astrbotTarget ".venv\Scripts\python.exe"
+            Invoke-Checked $astrbotPython @("-c", "from importlib.metadata import version; assert version('astrbot') == '4.29.1'; print(version('astrbot'))") "Verify AstrBot runtime"
+            Invoke-Checked $uvExe @("pip", "uninstall", "--python", $astrbotPython, "setuptools", "wheel") "Remove AstrBot build-only tools"
+            $astrbotLicenseSource = (& $astrbotPython -c "from importlib.metadata import distribution; print(distribution('astrbot').locate_file('astrbot-4.29.1.dist-info/licenses/LICENSE'))" | Out-String).Trim()
+            if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $astrbotLicenseSource -PathType Leaf)) {
+                throw "AstrBot 4.29.1 license text was missing from the installed distribution."
+            }
+            $astrbotLicenseRoot = Join-Path $licensesRoot "astrbot"
+            New-Item -ItemType Directory -Force -Path $astrbotLicenseRoot | Out-Null
+            Copy-Item -LiteralPath $astrbotLicenseSource -Destination (Join-Path $astrbotLicenseRoot "LICENSE") -Force
+            Copy-Item -LiteralPath (Join-Path $astrbotSource "DISTRIBUTION-NOTICE.txt") -Destination $astrbotLicenseRoot -Force
+            $evidence.runtimes.astrbot = [ordered]@{ framework_version = "4.29.1"; profile_version = "0.1.1"; python = $astrbotPython }
+        }
 
         foreach ($licenseName in $uvRuntime.license_files) {
             $sourceLicense = Join-Path (Split-Path -Parent $ManifestPath) $licenseName

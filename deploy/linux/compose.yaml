@@ -1,11 +1,11 @@
 services:
   ligamina:
-    image: ligamina:${LIGAMINA_VERSION:-0.1.0}
+    image: ligamina:${LIGAMINA_VERSION:-0.1.1}
     platform: linux/amd64
     build:
       context: ../..
       dockerfile: deploy/linux/Dockerfile
-    profiles: [nonebot, koishi]
+    profiles: [nonebot, koishi, astrbot]
     init: true
     read_only: true
     security_opt:
@@ -19,7 +19,7 @@ services:
       - "127.0.0.1:${LIGAMINA_PORT:-26701}:26701"
     environment:
       LIGAMINA_ADMIN_TOKEN: ${LIGAMINA_ADMIN_TOKEN:?Set LIGAMINA_ADMIN_TOKEN in deploy/linux/.env}
-      LIGAMINA_PROFILES: ${LIGAMINA_PROFILES:-nonebot,koishi}
+      LIGAMINA_PROFILES: ${LIGAMINA_PROFILES:-nonebot,koishi,astrbot}
     volumes:
       - ./daemon.json:/etc/ligamina/daemon.json:ro
       - ligamina-data:/var/lib/ligamina

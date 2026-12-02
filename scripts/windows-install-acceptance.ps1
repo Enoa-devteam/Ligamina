@@ -40,13 +40,13 @@ try {
     $env:APPDATA = $appDataRoot
 
     $installScript = Join-Path $payloadRoot "deploy\windows\install.ps1"
-    & $installScript -PayloadRoot $payloadRoot -InstallRoot $installRoot -Profile @("nonebot", "koishi")
+    & $installScript -PayloadRoot $payloadRoot -InstallRoot $installRoot -Profile @("nonebot", "koishi", "astrbot")
     $active = Get-Content -LiteralPath (Join-Path $installRoot "active.json") -Raw -Encoding UTF8 | ConvertFrom-Json
     $versionRoot = [System.IO.Path]::GetFullPath((Join-Path $installRoot $active.version_path))
-    if (@($active.profiles).Count -ne 2 -or @($active.profiles | Where-Object { $_ -notin @("nonebot", "koishi") }).Count -gt 0) {
-        throw "The fresh install did not activate both requested profiles."
+    if (@($active.profiles).Count -ne 3 -or @($active.profiles | Where-Object { $_ -notin @("nonebot", "koishi", "astrbot") }).Count -gt 0) {
+        throw "The fresh install did not activate all three requested profiles."
     }
-    Add-Check "fresh_install" "Both locked profiles installed and the candidate version activated from the bundled installer."
+    Add-Check "fresh_install" "All three locked profiles installed and the candidate version activated from the bundled installer."
 
     $activePath = Join-Path $installRoot "active.json"
     $initialActiveJson = Get-Content -LiteralPath $activePath -Raw -Encoding UTF8
@@ -59,7 +59,7 @@ try {
     $updateScript = Join-Path $payloadRoot "deploy\windows\update.ps1"
     $rollbackError = $null
     try {
-        & $updateScript -PayloadRoot $payloadRoot -InstallRoot $installRoot -Profile @("nonebot", "koishi") -ManifestPath $invalidManifestPath
+        & $updateScript -PayloadRoot $payloadRoot -InstallRoot $installRoot -Profile @("nonebot", "koishi", "astrbot") -ManifestPath $invalidManifestPath
         throw "The synthetic update unexpectedly succeeded with an invalid runtime SHA-256."
     }
     catch {
@@ -83,7 +83,7 @@ try {
     Add-Check "failed_update_rollback" "Rejected a candidate with a corrupted pinned uv archive hash; active.json and the previous version stayed byte-for-byte unchanged and the failed candidate was removed."
 
     $configureScript = Join-Path $payloadRoot "deploy\windows\configure.ps1"
-    & $configureScript -InstallRoot $installRoot -ConfigPath $configPath -UserDataRoot $userDataRoot -Profiles @("nonebot", "koishi")
+    & $configureScript -InstallRoot $installRoot -ConfigPath $configPath -UserDataRoot $userDataRoot -Profiles @("nonebot", "koishi", "astrbot")
     $config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($config.listen -ne "127.0.0.1:26701" -or $config.allow_non_loopback_listen -ne $false) {
         throw "First-run configuration did not keep Core loopback-only."
@@ -91,8 +91,8 @@ try {
     if ($config.admin_token.Length -lt 40 -or @($config.clients | Where-Object { $_.token.Length -lt 40 -or $_.operation_grants.Count -ne 0 }).Count -gt 0) {
         throw "First-run configuration did not create required credentials or least-privilege client grants."
     }
-    if (@($config.hosts).Count -ne 2 -or @($config.hosts | Where-Object { $_.operation_grants.Count -ne 0 }).Count -gt 0) {
-        throw "First-run configuration did not create two Hosts without operation grants."
+    if (@($config.hosts).Count -ne 3 -or @($config.hosts | Where-Object { $_.operation_grants.Count -ne 0 }).Count -gt 0) {
+        throw "First-run configuration did not create all three Hosts without operation grants."
     }
     $normalizedUserDataRoot = [System.IO.Path]::GetFullPath($userDataRoot).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
     $normalizedDatabasePath = [System.IO.Path]::GetFullPath([string]$config.database_path)
@@ -209,7 +209,7 @@ try {
         -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -WindowStyle Hidden
 
     $status = $null
-    $deadline = [DateTime]::UtcNow.AddMinutes(2)
+    $deadline = [DateTime]::UtcNow.AddMinutes(4)
     while ([DateTime]::UtcNow -lt $deadline) {
         if ($daemonProcess.HasExited) {
             $stderrText = if (Test-Path $stderrPath) { Get-Content -LiteralPath $stderrPath -Raw } else { "" }
@@ -223,8 +223,8 @@ try {
     }
     if ($null -eq $status) { throw "Core did not become available at its loopback address within two minutes." }
     $hosts = @($status.hosts)
-    if ($hosts.Count -ne 2 -or @($hosts | Where-Object { $_.state -ne "active" -or $_.restart_count -ne 0 -or $null -ne $_.last_error }).Count -gt 0) {
-        throw "Core did not report both Hosts active without restarts or errors."
+    if ($hosts.Count -ne 3 -or @($hosts | Where-Object { $_.state -ne "active" -or $_.restart_count -ne 0 -or $null -ne $_.last_error }).Count -gt 0) {
+        throw "Core did not report all three Hosts active without restarts or errors."
     }
     $hostProcessIds = @($hosts | ForEach-Object { [int]$_.pid })
     foreach ($hostPid in $hostProcessIds) {
@@ -233,7 +233,7 @@ try {
             throw "Host PID $hostPid did not use a runtime inside the installed version root."
         }
     }
-    Add-Check "core_and_hosts" "Packaged Core became ready; both Host processes were active, error-free, and launched from the installed version while system Node/Python were absent from PATH."
+    Add-Check "core_and_hosts" "Packaged Core became ready; all three Host processes were active, error-free, and launched from the installed version while system Node/Python were absent from PATH."
 
     $gateway = $config.gateways[0]
     $gatewayHeaders = @{ Authorization = ("Bearer " + $gateway.registration_token) }
@@ -409,8 +409,8 @@ $report = [ordered]@{
     environment = [ordered]@{
         runner_os = if ($env:RUNNER_OS) { $env:RUNNER_OS } else { "local" }
         system_runtime_path_hidden_during_core_start = $true
-        app_version = "0.1.0"
-        profiles = @("nonebot", "koishi")
+        app_version = "0.1.1"
+        profiles = @("nonebot", "koishi", "astrbot")
     }
     checks = @($checks.ToArray())
     shutdown_http = $shutdownStatus

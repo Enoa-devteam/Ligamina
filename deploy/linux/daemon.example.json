@@ -57,6 +57,21 @@
       "startup_timeout_ms": 60000,
       "shutdown_timeout_ms": 10000,
       "operation_grants": []
+    },
+    {
+      "id": "astrbot-container",
+      "enabled": true,
+      "program": "/opt/ligamina/hosts/astrbot/.venv/bin/python",
+      "args": ["-m", "ligamina_astrbot.worker"],
+      "current_dir": "/opt/ligamina/hosts/astrbot",
+      "environment": {
+        "LIGAMINA_ASTRBOT_DATA_DIR": "/var/lib/ligamina/astrbot"
+      },
+      "max_restarts": 3,
+      "restart_backoff_ms": 1000,
+      "startup_timeout_ms": 120000,
+      "shutdown_timeout_ms": 10000,
+      "operation_grants": []
     }
   ],
   "router": {
