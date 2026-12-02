@@ -62,7 +62,9 @@ config["admin_token"] = os.environ["LIGAMINA_TEST_ADMIN_TOKEN"]
 config["clients"][0]["token"] = os.environ["LIGAMINA_TEST_CLIENT_TOKEN"]
 config["gateways"][0]["registration_token"] = os.environ["LIGAMINA_TEST_GATEWAY_TOKEN"]
 destination.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-destination.chmod(0o600)
+# The packaged image runs as UID 10001. These one-run random test credentials
+# must be readable by that container user so its entrypoint can load the config.
+destination.chmod(0o644)
 PY
 
 docker run --detach --pull never --init \
