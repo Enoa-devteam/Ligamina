@@ -103,7 +103,7 @@
 ### D2 可复现样例（2026-12-02）
 
 - 新增 `samples/plugin-installation/`，以 `plugins.lock.json` 绑定三个原始发布物 URL/版本/摘要、Host profile 与锁文件摘要，以 `runtime-images.lock.json` 绑定 Linux x86_64 Python 3.12.14 和 Node 24.20.0 digest 镜像。原始插件归档逐字节保留；生成的 profile、daemon 配置、令牌和临时数据均在工作树外或忽略的 `.work`。
-- `prepare.py nonebot` 使用独立 `uv.lock` 安装 39 个锁定分发包并校验原始 wheel；`prepare.py koishi` 使用 `npm ci` 安装 234 个包并完成 TypeScript build；`prepare.py astrbot` 使用独立 AstrBot `uv.lock` 和锁定 build 组构建无 wheel 的 `aiocqhttp` sdist。三条命令均退出 0。准备容器只联网获取依赖，不挂 Docker socket，不加载/运行插件。
+- `prepare.py nonebot` 使用独立 `uv.lock` 安装 39 个锁定分发包并校验原始 wheel；初始 `prepare.py koishi` 使用 `npm ci` 安装 234 个包并完成 TypeScript build；`prepare.py astrbot` 使用独立 AstrBot `uv.lock` 和锁定 build 组构建无 wheel 的 `aiocqhttp` sdist。三条命令均退出 0。PR Dependency Review 后，Koishi 样例 lock 更新至 `koa-body@8.0.1` / Zod 4.6.7，现安装 236 个锁定包并重新构建通过，见下方依赖审查跟进。准备容器只联网获取依赖，不挂 Docker socket，不加载/运行插件。
 - `configure.py --host <name>` 生成完整当前 schema daemon 配置与 0600 私密凭据，Core 只在 `trust: untrusted`、禁网、digest 锁定 Worker 中运行第三方代码；三 Host 样例均在 Linux 源码 Core 路径使用。NoneBot 事件探针与 MCP 客户端在样例目录内，Koishi/AstrBot 使用同一精确工具名检查 MCP 的小客户端。
 - 每份 Host 样例给出目录布局、依赖锁所有者、准备与启动命令、行为预期、停用/升级回退与错误症状；sample profile 不扩展兼容矩阵声明。D2 通过，D3 继续撰写用户指南和项目导航。
 
@@ -130,3 +130,6 @@
 
 - PR #134 的 Dependency Review 首次运行发现新 AstrBot build group 中 `wheel==0.45.1` 命中 [GHSA-8rrh-rw8j-w5fx](https://github.com/advisories/GHSA-8rrh-rw8j-w5fx)；advisory 标明 `<=0.46.1` 受影响、`0.46.2` 修复。已将仅用于准备阶段的 build group 固定为 `setuptools==84.2.1`、`wheel==0.46.2`，profile lock SHA-256 更新为 `195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e`。
 - 更新锁后重新运行 `python3 samples/plugin-installation/prepare.py astrbot` 退出 0；`aiocqhttp` 与 `jieba` 两个 sdist 均构建成功。启动隔离 AstrBot 并通过实际 `tools/list` 返回的工具调用 `组队昵称`，结果 `已设置昵称：复测员`；生成凭据、数据和容器均清理。该改动只更新准备阶段 build 工具，不改 Host runtime profile 或第三方插件原始归档。PR CI 在新 head 上重新审查。
+- 第二次 Dependency Review 在 Koishi combined profile 中发现 `koa-body@6.0.1` 带入 `zod@3.25.76`，命中 [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)（`<4.6.6` 受影响）。样例 profile 现将传递依赖覆写为 [koa-body 8.0.1](https://github.com/koajs/koa-body/blob/v8.0.1/package.json)，其 manifest 使用 `zod ^4.5.4`；样例 Node 24.20.0 满足 v8 的运行版本要求。新的 lock SHA-256 为 `645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44`，profile 中无 Zod 3.25.76。
+- 修复后 `prepare.py koishi` 退出 0（236 packages、TypeScript build 通过）；Core ready，精确 live MCP 工具的猜数字开始/停止行为通过，缺包错误复核仍以 exit 1 报出相同可识别错误。此 override 只存在于用户样例 combined profile，不改变 `hosts/koishi` 的运行时锁。第二次失败检查后，第三次审查需在新提交上确认。
+- 本轮收尾门禁：`bash init.sh docs` 通过（34 documents / 994 local links / 17 indexed historical Markdown / 79 features / 0 failures）；`node --test scripts/evidence-hash.test.mjs` 4/4 通过；样例 Python 编译、报告 SHA-256 sidecar 与 `git diff --check` 通过。Koishi lock 与 profile 摘要匹配，锁内为 `koa-body@8.0.1`、Zod 4.6.7，未含 Zod 3.25.76。

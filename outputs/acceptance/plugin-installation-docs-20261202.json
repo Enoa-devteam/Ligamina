@@ -91,12 +91,12 @@
         "host": "@koishijs/core 4.18.11 + @minatojs/driver-sqlite 4.7.0",
         "node": "24.20.0",
         "lock": "samples/plugin-installation/koishi/package-lock.json",
-        "lock_sha256": "1c4196035bdb8bf782cc668570e87a4deb439c33e231fe794d0fad5295d79d09"
+        "lock_sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44"
       },
       "preparation": {
         "command": "python3 samples/plugin-installation/prepare.py koishi",
         "exit_code": 0,
-        "result": "npm ci installed 234 locked packages; TypeScript fixture build passed"
+        "result": "npm ci installed 236 locked packages with koa-body 8.0.1 and zod 4.6.7; TypeScript fixture build passed"
       },
       "positive_checks": [
         {
@@ -114,6 +114,10 @@
         {
           "command": "python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.ligamina.echo --arguments hello",
           "result": "passed; exact live tools/list name returned hello"
+        },
+        {
+          "command": "after lock override, python3 samples/plugin-installation/mcp_client.py --host koishi --tool cmd.koishi-demo.___-10ca9b67 --arguments-json '{\"action\":\"开始\"}' and '{\"action\":\"结束\"}'",
+          "result": "passed; game start and stop behaviors unchanged with koa-body 8.0.1 and zod 4.6.7"
         }
       ],
       "disable_check": {
@@ -125,7 +129,7 @@
         "process_exit_code": 1,
         "observed_error": "Cannot find package 'koishi-plugin-missing' imported from /opt/ligamina/hosts/koishi/dist/lifecycle.js"
       },
-      "scope": "Command descriptor presence alone did not establish that every game-mini behavior is enabled; only the start/stop calls above are recorded."
+      "scope": "The sample profile overrides transitive koa-body to 8.0.1 and resolves zod 4.6.7. Command descriptor presence alone did not establish that every game-mini behavior is enabled; only the start/stop calls above are recorded."
     },
     {
       "host": "astrbot",
@@ -204,7 +208,7 @@
     "exit_code": 0,
     "result": "passed",
     "documents": 34,
-    "local_links": 992,
+    "local_links": 994,
     "indexed_historical_markdown": 17,
     "features": 79,
     "failures": []
@@ -216,22 +220,77 @@
     "failed": 0
   },
   "dependency_review_followup": {
-    "initial_pr_check": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46798734586",
-    "finding": "The Dependency Review gate flagged wheel 0.45.1 in the new AstrBot build group for GHSA-8rrh-rw8j-w5fx.",
-    "advisory": "https://github.com/advisories/GHSA-8rrh-rw8j-w5fx",
-    "remediation": {
-      "setuptools": "84.2.1",
-      "wheel": "0.46.2",
-      "profile_lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
-    },
-    "reprepare_exit_code": 0,
-    "astrbot_mcp_recheck": "passed; 组队昵称 returned 已设置昵称：复测员",
-    "ci_rerun": "triggered by the remediation commit"
+    "runs": [
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46798734586",
+        "conclusion": "failure",
+        "finding": "wheel 0.45.1 in the AstrBot build group was flagged by GHSA-8rrh-rw8j-w5fx.",
+        "advisory": "https://github.com/advisories/GHSA-8rrh-rw8j-w5fx",
+        "remediation": {
+          "setuptools": "84.2.1",
+          "wheel": "0.46.2",
+          "profile_lock_sha256": "195429151c6fa36a26685e62d5efdfa0264fb1088a04de2875299939a470d14e"
+        },
+        "reprepare_exit_code": 0,
+        "astrbot_mcp_recheck": "passed; 组队昵称 returned 已设置昵称：复测员"
+      },
+      {
+        "run": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46800724936",
+        "conclusion": "failure",
+        "finding": "zod 3.25.76 nested under koa-body 6.0.1 in the Koishi sample lock was flagged by GHSA-mrhx-c7xc-m3w5.",
+        "advisory": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+        "remediation": {
+          "koa_body_override": "8.0.1",
+          "zod": "4.6.7",
+          "profile_lock_sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44"
+        },
+        "reprepare_exit_code": 0,
+        "koishi_mcp_recheck": "passed; game-mini start/stop behaviors unchanged",
+        "negative_loader_recheck_exit_code": 1,
+        "negative_loader_observation": "Cannot find package 'koishi-plugin-missing' imported from /opt/ligamina/hosts/koishi/dist/lifecycle.js"
+      }
+    ],
+    "latest_pr_review_after_remediation": "pending new head"
   },
   "decision": {
     "source_tutorials": "passed",
     "documentation_gates": "passed",
     "feature_status": "blocked",
     "reason": "The plan requires release-path applicability checks; the Windows native Worker and Linux 0.1.0 child-Worker paths remain blocked, so those unrun paths are not marked passed."
+  },
+  "post_dependency_remediation_validation": {
+    "documentation": {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "documents": 34,
+      "local_links": 994,
+      "indexed_historical_markdown": 17,
+      "features": 79,
+      "failures": []
+    },
+    "evidence_hash_tests": {
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    "python_compile": {
+      "command": "python3 -m py_compile samples/plugin-installation/*.py samples/plugin-installation/nonebot/event_probe.py",
+      "exit_code": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "report_sidecar": {
+      "command": "sha256sum --check outputs/acceptance/plugin-installation-docs-20261202.json.sha256",
+      "exit_code": 0
+    },
+    "koishi_lock": {
+      "sha256": "645d51e93b340c649e0842d8a1239eec73e6cd6dc89a43a3a174e96439940a44",
+      "koa_body": "8.0.1",
+      "zod": "4.6.7",
+      "zod_3_25_76_present": false
+    }
   }
 }

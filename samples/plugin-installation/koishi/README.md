@@ -8,6 +8,8 @@
 
 Run in the repository root on Linux x86_64. The preparation script copies the checked-in Host source into a fresh `.work` project, performs `npm ci --ignore-scripts` against the combined lock, and compiles the Host. The plugin package is already published with `lib/`; its package build script is not run. A separate download verifies the original npm archive's SHA-256 and SRI.
 
+The combined profile overrides Koishi's transitive `koa-body` 6.x with `koa-body@8.0.1`. This release supports Node 22+ and depends on Zod 4; the sample uses Node 24.20.0 and pins the patched Zod version in its lock. The override keeps the existing Koishi Host/profile release unchanged while avoiding Zod 3.25.76 pulled by `koa-body@6.0.1`.
+
 ```bash
 python3 samples/plugin-installation/prepare.py koishi
 python3 samples/plugin-installation/configure.py --host koishi
