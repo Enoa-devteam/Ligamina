@@ -114,5 +114,15 @@ PY
 done
 
 echo "Packaged Linux image did not start all three Hosts within five minutes." >&2
-docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{end}}' "$container_name" >&2 || true
+docker inspect --format 'Container state: status={{.State.Status}} exit={{.State.ExitCode}} error={{.State.Error}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$container_name" >&2 || true
+docker logs --tail 100 "$container_name" 2>&1 \
+  | python3 -c '
+import sys
+
+text = sys.stdin.read()
+for token in sys.argv[1:]:
+    if token:
+        text = text.replace(token, "[REDACTED]")
+sys.stderr.write(text[-20000:])
+' "$admin_token" "$client_token" "$gateway_token" >&2 || true
 exit 1
