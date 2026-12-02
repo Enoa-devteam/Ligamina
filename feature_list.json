@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-02",
-  "active_feature": "feat-079",
+  "active_feature": null,
   "next_feature": null,
   "features": [
     {
@@ -5842,14 +5842,16 @@
       "dependencies": [
         "feat-078"
       ],
-      "status": "in-progress",
+      "status": "done",
       "done_when": "main 合入工作流后，v0.1.0 指向 main 提交；tag workflow 全绿；GitHub Release 发布 Windows x64 bundle、Linux amd64 镜像归档与 SHA256SUMS；安装说明和发布证据可复现核验。",
-      "evidence": "Baseline: main@de9e62d; `bash init.sh docs` passed (30 documents / 934 local links / 17 indexed historical Markdown / 77 features). Existing 24 untracked local paths were preserved. v0.1.0 tag does not yet exist.",
+      "evidence": "PR #129 merged to canonical main; v0.1.0 tag resolves to ac61eafede9bab7fb586d26a53913a0f3493f640. Release workflow 46779586972 succeeded: tag/version/ancestor validation, reusable locked CI, Windows packaged install, Linux amd64 image build, both release packages, SHA256SUMS generation/verification, and GitHub Release publication. Downloaded release assets passed sha256sum --check SHA256SUMS. Exact asset sizes, hashes, workflow job results, and URLs are recorded in outputs/acceptance/release-0.1.0-20261202.json.",
       "evidence_paths": [
+        "outputs/acceptance/release-0.1.0-20261202.json",
         "docs/plans/2026-12-02-release-0.1.0.md",
         ".github/workflows/release.yml",
         "scripts/check-release-version.py",
-        "docs/releases/0.1.0.md"
+        "docs/releases/0.1.0.md",
+        "outputs/acceptance/release-0.1.0-20261202.json.sha256"
       ]
     }
   ]

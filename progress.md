@@ -2,7 +2,7 @@
 
 ## Current State
 
-- **2026-12-02 REL-01 / feat-079 in progress:** 已实现可复用 CI、tag 版本/祖先校验、Windows x64 bundle 与 Linux amd64 镜像打包、SHA-256 清单和 GitHub Release 发布 job；安装说明已加入两平台指南。当前仅在分支 `codex/release-0-1-0`，尚未合入、创建 tag 或公开发布。Baseline `main@de9e62d` 的 `bash init.sh docs` 通过；实现后 docs gate 32 documents / 945 local links / 17 indexed historical Markdown / 78 features，通过；actionlint 1.7.12、`v0.1.0` 版本检查和负例通过，`git diff --check` 通过。Linux 容器托管构建及 Windows packaged install acceptance 待 PR CI。规范仓库尚无 `v0.1.0` tag；实施方案见 [发布计划](docs/plans/2026-12-02-release-0.1.0.md)。
+- **2026-12-02 REL-01 / feat-079 完成：** PR [#129](https://github.com/Enoa-devteam/Ligamina/pull/129) 已合入；tag v0.1.0 指向 main@ac61eafede9bab7fb586d26a53913a0f3493f640。发布工作流 [46779586972](https://github.com/Enoa-devteam/Ligamina/actions/runs/46779586972) 全绿，版本/祖先校验、双平台锁定 CI、Windows 打包安装验收、Linux amd64 镜像构建、发布和 SHA-256 manifest 均通过。GitHub Release 已公开：[Ligamina 0.1.0](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0)。本地下载后运行 sha256sum --check SHA256SUMS，两个平台资产均为 OK。资产哈希及作业明细见 [发布验收报告](outputs/acceptance/release-0.1.0-20261202.json)；设计与安装说明见 [发布计划](docs/plans/2026-12-02-release-0.1.0.md)。实现前 baseline main@de9e62d 的文档门禁通过；改动后的文档门禁、actionlint、版本正例和错误/不匹配 tag 负例均通过。原有未跟踪的 P7 证据文件和 .claude/ 保持未改动。
 
 - **2026-11-30 #101、#78 / feat-078 完成。** 两个 Python Host 更新器在默认分支成功，四项兼容更新已合入，#40 已关闭。Dependency Review 在 main 已必需，公开 fork 三类公告反例均失败。开放告警和 Dependabot PR 均为 0。AstrBot 4.29.4 验收由 [#126](https://github.com/Enoa-devteam/Ligamina/issues/126) 跟踪。 [更新与门禁证据](outputs/acceptance/dependabot-closeout-20261130.json)
 

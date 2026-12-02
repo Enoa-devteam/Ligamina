@@ -28,6 +28,7 @@
 ## Versioned releases
 
 - [Ligamina 0.1.0 release notes](../releases/0.1.0.md) · [GitHub Release](https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.0)
+- [Ligamina 0.1.0 publication evidence](../../outputs/acceptance/release-0.1.0-20261202.json): tag/workflow/merge identity, hosted checks, released assets, and downloaded SHA-256 verification. · [report SHA-256](../../outputs/acceptance/release-0.1.0-20261202.json.sha256)
 
 ## 第一阶段关键验收
 
