@@ -1,6 +1,6 @@
 # 三生态插件安装说明补齐计划
 
-日期：2026-12-02。任务：DOC-INSTALL / feat-080。状态：实施中。
+日期：2026-12-02。任务：DOC-INSTALL / feat-080。状态：源码教程已实施；发布路径验收保持 blocked。
 
 ## 目标与完成边界
 
@@ -79,7 +79,7 @@
 
 ## 验证和证据
 
-本次仅编制计划。起点为 main@604dd69，已存在的未跟踪 `.claude/` 与 P7 证据保持原状。启动基线 `bash init.sh docs` 退出 0：32 documents、948 local links、17 indexed historical Markdown、78 features。
+实施起点为 main@604dd69；同一工作区已有的 `.claude/` 与 P7 证据保持原状。启动基线 `bash init.sh docs` 退出 0：32 documents、948 local links、17 indexed historical Markdown、78 features。实施依次按 D1–D5 推进，命令输出及后续证据保存在本计划与单独 acceptance report 中。
 
 实施阶段采用以下验证：
 
@@ -88,14 +88,21 @@
 3. 若 D1 发现运行时缺陷，单独记录 scope 和 baseline，再按 [开发指南](../guides/development.md) 运行受影响检查；涉及安装代码时执行对应平台安装验收与必要 CI。
 4. 建议实施证据为 `outputs/acceptance/plugin-installation-docs-<date>.json` 及 SHA-256 sidecar，保存来源、锁摘要、步骤结果、边界与未验证项；不覆盖历史实验报告。
 
-当前阻塞：计划编制无阻塞。教程尚未实施，第三方插件未在本次安装或执行；Windows 原生隔离准入及 Linux 发布容器的子 Worker 运行边界需在 D1 明确，不能提前承诺全部路径可运行。
+当前路径状态：Linux 源码 Core + digest-pinned Docker Worker 可运行；0.1.0 Linux 单容器不能启动受限子 Worker，Windows bundle 原生第三方 Worker 仍受 Sandbox/App Control admission 阻塞。发布路径按此限制描述，不得宣称已验证。
 
 ## 实施记录
 
 ### D1 事实清单（2026-12-02）
 
 - Core 读取 daemon JSON 中每个 Host 的 `program`、`args`、`current_dir`、`environment`；这些配置直接启动本机子进程，只适用于自写或已审阅的可信插件。第三方插件必须使用 Core `isolation`，image 固定为摘要，挂载只读、数据仅通过单独可写临时挂载提供，网络固定为 none；隔离字段与本机命令字段不能并用（ADR 0003）。
-- NoneBot 锁为 2.5.0 + OneBot adapter 2.4.6；Host 调用 `nonebot.init(driver="~fastapi", nickname=...)`，从启动进程的当前目录读取 NoneBot 配置，之后依 `LIGAMINA_NONEBOT_PLUGINS` 的逗号分隔 import module 调用 `nonebot.load_plugin`。本示例冻结 `nonebot-plugin-autohelp==0.1.7`：模块 `nonebot_plugin_autohelp`；wheel SHA-256 `70faef1a7f05a42a448e4d886a4b4a58611d86260df7d6f6e2e2b9deb0e49472`；上游依赖 `logzero` 已纳入独立示例 uv lock。样例命令 `help -h` 有固定输出，无需额外插件配置。
+- NoneBot 锁为 2.5.0 + OneBot adapter 2.4.6；Host 调用 `nonebot.init(driver="~fastapi", nickname=...)`，从启动进程环境及当前目录 `.env` 读取框架配置，之后依 `LIGAMINA_NONEBOT_PLUGINS` 的逗号分隔 import module 调用 `nonebot.load_plugin`。冻结 `nonebot-plugin-autohelp==0.1.7`：模块 `nonebot_plugin_autohelp`；wheel SHA-256 `70faef1a7f05a42a448e4d886a4b4a58611d86260df7d6f6e2e2b9deb0e49472`；`logzero` 与 Host 依赖纳入独立示例 uv lock。它注册 message matcher，不是命令 matcher，因此通过 `/v1/events` + 本地 mock Gateway 验证 `help -h` 行为，MCP 命令由独立 self-authored smoke fixture 覆盖。框架设置 `COMMAND_START=["/","!"]` 经 Worker 环境传入并由插件 `help` 输出验证；样例 Host 源码挂载只读。
 - Koishi 锁定 Host `@koishijs/core==4.18.11` 与 SQLite driver 4.7.0；worker 用原生 `import(specifier)` 加载插件，配置对象按同一个完整 specifier 键控，数据写入 `LIGAMINA_KOISHI_DATA_DIR/koishi.sqlite`。示例冻结 `koishi-plugin-game-mini@0.4.3`，registry tarball 的 SHA-512 SRI 与 `samples/third-party.lock.json` 一致；需要 `database` 服务，示例关闭海龟汤、随机自动操作和积分榜，仅运行可重复的开始/停止路径。
-- AstrBot 锁定 4.29.1；Host 要求插件目录含 `main.py`（或同名入口）及 `metadata.yaml`，按当前 OS `os.pathsep` 拆分目录后复制到 `<LIGAMINA_ASTRBOT_DATA_DIR>/data/plugins/<目录名>`。复制前会递归删除同名目标；不在当前列表中的旧目录不会因此删除。AstrBot 在该数据根生成 `data/`、`cmd_config.json` 和 SQLite；无 Dashboard 生命周期。示例冻结原始 teamup 1.0.5 ZIP，SHA-256 `f5603cb4d41293d802270b90fbaf201b84ad6852a214ee1778ec91de3611557a`；归档含 `main.py`、`metadata.yaml` 和 `_conf_schema.json`，无 `requirements.txt`。已有 P6/P7 证据仅限其锁定 Host / artifact / 用例，不代表发布包包含 AstrBot 或广泛兼容。
-- D1 选择：NoneBot `nonebot-autohelp`、Koishi `koishi-game-mini`、AstrBot `astrbot_plugin_teamup`。锁定来自公开原始归档及版本库锁文件，不把本机缓存、私有配置或历史机器绝对路径当作教程前提。Windows 原生第三方 Worker 仍受 App Control 准入限制；Linux 0.1.0 单容器无 Docker socket，不能由 Core 再启动隔离子 Worker。后续样例按宿主 Core + 独立摘要锁定 Docker Worker 组织；不能实际启动的发布路径保留 blocked。
+- AstrBot 锁定 4.29.1；Host 要求插件目录含 `main.py`（或同名入口）及 `metadata.yaml`，按当前 OS `os.pathsep` 拆分目录后复制到 `<LIGAMINA_ASTRBOT_DATA_DIR>/data/plugins/<目录名>`。复制前会递归删除同名目标；不在当前列表中的旧目录不会因此删除。AstrBot 在该数据根生成 `data/`、`cmd_config.json` 和 SQLite；无 Dashboard 生命周期。示例冻结原始 teamup 1.0.5 ZIP，SHA-256 `f5603cb4d41293d802270b90fbaf201b84ad6852a214ee1778ec91de3611557a`；归档含 `main.py`、`metadata.yaml` 和 `_conf_schema.json`，无 `requirements.txt`；`metadata.yaml` 声明 v1.0.5，而未修改 `main.py` 的 `@register` 声明 1.0.4，示例以归档及 SHA 锁定身份。AstrBot 隔离初始化需要较长启动时间，样例设置 120 秒；禁网环境中的内建 metadata 请求可能报网络错误但不阻止样例插件工具调用。已有 P6/P7 证据仅限其锁定 Host / artifact / 用例，不代表发布包包含 AstrBot 或广泛兼容。
+- D1 选择：NoneBot `nonebot-autohelp`、Koishi `koishi-game-mini`、AstrBot `astrbot_plugin_teamup`。锁定来自公开原始归档及版本库锁文件，不把本机缓存、私有配置或历史机器绝对路径当作教程前提。Windows 原生第三方 Worker 仍受 App Control 准入限制；Linux 0.1.0 单容器无 Docker socket，不能由 Core 再启动隔离子 Worker。D2 以宿主 Core + 独立摘要锁定 Docker Worker 组织源码教程；发布路径仍保持 blocked。
+
+### D2 可复现样例（2026-12-02）
+
+- 新增 `samples/plugin-installation/`，以 `plugins.lock.json` 绑定三个原始发布物 URL/版本/摘要、Host profile 与锁文件摘要，以 `runtime-images.lock.json` 绑定 Linux x86_64 Python 3.12.14 和 Node 24.20.0 digest 镜像。原始插件归档逐字节保留；生成的 profile、daemon 配置、令牌和临时数据均在工作树外或忽略的 `.work`。
+- `prepare.py nonebot` 使用独立 `uv.lock` 安装 39 个锁定分发包并校验原始 wheel；`prepare.py koishi` 使用 `npm ci` 安装 234 个包并完成 TypeScript build；`prepare.py astrbot` 使用独立 AstrBot `uv.lock` 和锁定 build 组构建无 wheel 的 `aiocqhttp` sdist。三条命令均退出 0。准备容器只联网获取依赖，不挂 Docker socket，不加载/运行插件。
+- `configure.py --host <name>` 生成完整当前 schema daemon 配置与 0600 私密凭据，Core 只在 `trust: untrusted`、禁网、digest 锁定 Worker 中运行第三方代码；三 Host 样例均在 Linux 源码 Core 路径使用。NoneBot 事件探针与 MCP 客户端在样例目录内，Koishi/AstrBot 使用同一精确工具名检查 MCP 的小客户端。
+- 每份 Host 样例给出目录布局、依赖锁所有者、准备与启动命令、行为预期、停用/升级回退与错误症状；sample profile 不扩展兼容矩阵声明。D2 通过，D3 继续撰写用户指南和项目导航。
