@@ -26,3 +26,13 @@ uv run --locked --python 3.12.14 python tests/worker_smoke.py
 The Host also reports its native command matchers (`on_command` / `on_shell_command`) in `host.initialize` and `runtime.capabilities` using the [v0.2 command contract](../../contracts/v0.2/command-descriptor.schema.json), so Core can expose them as MCP tools (see [ADR 0002](../../docs/adr/0002-plugins-as-tools.md)). `tests/command_tools.py` checks discovery and dispatch in a virtual tool session.
 
 The commands above run from this Host directory; from the repository root, use the exact paths in [scripts/check.ps1](../../scripts/check.ps1) or [check.sh](../../scripts/check.sh). Third-party support remains limited to the audited exact versions and fixtures, with virtual gateway receipts. Full official-catalog testing is [planned for phase two](../../docs/plans/2026-10-12-phase-2-full-catalog.md).
+
+## Install a user plugin
+
+For the complete hash-pinned Linux source example, including its isolated Worker config, event probe, and restart/disable steps, see [the NoneBot installation sample](../../samples/plugin-installation/nonebot/README.md) and the [plugin installation guide](../../docs/guides/plugin-installation.md).
+
+- `LIGAMINA_NONEBOT_PLUGINS` takes comma-separated **import module** names. The package name `nonebot-plugin-autohelp` is imported as `nonebot_plugin_autohelp`.
+- Install dependencies into the exact Python environment given to the Worker. Combining the plugin and Host into a separate lock is reproducible; an ad-hoc install in `hosts/nonebot` is removed by the next `uv sync --locked` because that Host lock does not own it.
+- `nonebot.init` reads its configuration from the Worker process environment and `.env` relative to the Worker current directory. The daemon's `isolation.environment` is a suitable place for non-secret settings. When the checkout is mounted read-only, mount a separate user-owned `.env` file read-only instead of editing the Host source.
+- Loading the plugin does not imply a command tool exists. `nonebot-plugin-autohelp` registers a message matcher and is checked through an event; only `on_command` and `on_shell_command` matchers appear in the MCP command list.
+- Stop Core, change only the plugin module list, and restart to disable/re-enable it. Do not install untrusted plugins into a trusted local process; see [ADR 0003](../../docs/adr/0003-host-trust-and-isolation.md).

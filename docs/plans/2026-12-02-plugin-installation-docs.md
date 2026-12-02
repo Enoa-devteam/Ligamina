@@ -106,3 +106,9 @@
 - `prepare.py nonebot` 使用独立 `uv.lock` 安装 39 个锁定分发包并校验原始 wheel；`prepare.py koishi` 使用 `npm ci` 安装 234 个包并完成 TypeScript build；`prepare.py astrbot` 使用独立 AstrBot `uv.lock` 和锁定 build 组构建无 wheel 的 `aiocqhttp` sdist。三条命令均退出 0。准备容器只联网获取依赖，不挂 Docker socket，不加载/运行插件。
 - `configure.py --host <name>` 生成完整当前 schema daemon 配置与 0600 私密凭据，Core 只在 `trust: untrusted`、禁网、digest 锁定 Worker 中运行第三方代码；三 Host 样例均在 Linux 源码 Core 路径使用。NoneBot 事件探针与 MCP 客户端在样例目录内，Koishi/AstrBot 使用同一精确工具名检查 MCP 的小客户端。
 - 每份 Host 样例给出目录布局、依赖锁所有者、准备与启动命令、行为预期、停用/升级回退与错误症状；sample profile 不扩展兼容矩阵声明。D2 通过，D3 继续撰写用户指南和项目导航。
+
+### D3 编写指南（2026-12-02）
+
+- 新增 [插件安装与验证指南](../guides/plugin-installation.md)，54 行，覆盖源码样例的 Linux 运行范围、发布包差异、信任/隔离要求、依赖锁所有权、三 Host 操作索引、MCP 与 Gateway 行为边界、停用和回滚要点；不复制各生态的完整命令。
+- 扩展三个 Host README：NoneBot 解释发行名/模块名、框架环境与 `.env`；Koishi 解释 specifier、`file:` 导入和服务依赖；AstrBot 解释归档目录/入口、OS 分隔符、复制/残留规则、插件数据和懒安装风险。完整命令和预期放在 `samples/plugin-installation/<host>/README.md`。
+- NoneBot 的用户样例经复跑确认 `COMMAND_START=["/","!"]` 在插件 `help` 输出中显示为 `command_start: !, /`；移除对空 `nickname` 的不实断言，`LIGAMINA_NONEBOT_NICKNAMES` 标注为 Host bridge 配置。D3 内容完成；入口链接与文档门禁留在 D5。

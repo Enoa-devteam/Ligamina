@@ -30,3 +30,13 @@ uv run --locked --python 3.12.14 python -m ligamina_astrbot.worker   # started b
 - Proactive `send_by_session` works only for conversations this Host has already seen through an event; it becomes a normal Core operation with a fresh trace (grant, ledger and Gateway apply, and tool accounts are refused). Sessions the Host has never seen are refused with `unsupported_api`.
 - Only text, mention, reply and image message components are mapped; others fail with `unsupported_api`.
 - AstrBot installs missing plugin requirements lazily with `pip` at import time. Catalog plugins must therefore run in admitted OS-isolated Workers with frozen, pre-installed dependencies, never on a developer machine.
+
+## Install a user plugin
+
+The [AstrBot installation sample](../../samples/plugin-installation/astrbot/README.md) uses a hash-verified marketplace archive and the locked Linux source Host. The [plugin installation guide](../../docs/guides/plugin-installation.md) compares that path with the 0.1.0 release packages.
+
+- `LIGAMINA_ASTRBOT_PLUGINS` is a list of plugin directories split by the **Worker OS** path separator (`:` on Linux, `;` on Windows). A source directory must contain `main.py` (or a same-named Python entry file) and `metadata.yaml`.
+- Verify the original archive or commit before extracting. Resolve any `requirements.txt` with the Host dependency lock and install it before execution. AstrBot's lazy installer is not a dependency-resolution path for an untrusted plugin.
+- `LIGAMINA_ASTRBOT_DATA_DIR` is the AstrBot root. The Host copies each selected plugin to `<root>/data/plugins/<directory-name>` before import. It replaces an existing same-named copy, but it does not remove copies for directories omitted from the current list.
+- Plugin configuration and plugin-owned state are separate. The sample's `teamup` command writes `data/teamup/state.json`; its tmpfs Worker intentionally discards this file on shutdown. A persistent writable data mount is not part of the current untrusted-worker contract.
+- Stop Core and restart after changing the list, profile or config. The standard 0.1.0 Windows and Linux packages do not include AstrBot; use the source Host path until packaging support is separately implemented.
