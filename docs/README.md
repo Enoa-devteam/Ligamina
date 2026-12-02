@@ -6,6 +6,7 @@
 | --- | --- |
 | 了解运行时和接口责任 | [架构与接口边界](guides/architecture.md) |
 | 运行、安装、测试、排查 CI | [开发与验证](guides/development.md) |
+| 补齐三生态插件安装教程（实施中） | [插件安装说明计划](plans/2026-12-02-plugin-installation-docs.md)：NoneBot、Koishi、AstrBot 的依赖、配置、验证与回退 |
 | 判断插件是否兼容 | [兼容性实验](guides/compatibility.md) |
 | 解读状态、日志、实验输出 | [输出规范](guides/reporting.md) |
 | 实施第二阶段 | [全量目录测试计划](plans/2026-10-12-phase-2-full-catalog.md) |

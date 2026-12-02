@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "task_id": "DOC-INSTALL",
+  "scope": "plan_only",
+  "base_commit": "604dd69",
+  "runtime_changed": false,
+  "plugins_installed_or_executed": false,
+  "plan": "docs/plans/2026-12-02-plugin-installation-docs.md",
+  "baseline": {
+    "command": "bash init.sh docs",
+    "exit_code": 0,
+    "output": {
+      "status": "passed",
+      "documents": 32,
+      "local_links": 948,
+      "indexed_historical_markdown": 17,
+      "features": 78,
+      "failures": []
+    }
+  },
+  "verification": [
+    {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "output": {
+        "status": "passed",
+        "documents": 33,
+        "local_links": 962,
+        "indexed_historical_markdown": 17,
+        "features": 79,
+        "failures": []
+      }
+    },
+    {
+      "command": "/opt/node-v24.20.0/bin/node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output": "✔ accepts the recorded S2-07 report hash from an LF checkout (11.332897ms)\n✔ still rejects text changes beyond line endings (0.510003ms)\n✔ accepts an LF digest from a CRLF checkout (0.292121ms)\n✔ does not normalize invalid UTF-8 bytes (0.234808ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 131.544596\n"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "implementation_status": "not-started",
+  "status": "passed"
+}
