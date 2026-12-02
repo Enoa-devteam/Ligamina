@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "task_id": "REL-02",
+  "feature_id": "feat-081",
+  "recorded_at": "2026-12-02T08:30:00Z",
+  "repository": "Enoa-devteam/Ligamina",
+  "pull_request": {
+    "number": 135,
+    "url": "https://github.com/Enoa-devteam/Ligamina/pull/135",
+    "head_commit": "19dd63e573999cab0eaddd9b71a7c47c1e553c43",
+    "merge_commit": "5a9426c4873d3346e18330a5ed814e56cc7c9153",
+    "merged_at": "2026-12-02T08:15:22Z",
+    "checks": "all six required checks passed",
+    "ci_run_id": 46838292462,
+    "ci_run_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46838292462"
+  },
+  "release": {
+    "tag": "v0.1.1",
+    "name": "Ligamina 0.1.1",
+    "url": "https://github.com/Enoa-devteam/Ligamina/releases/tag/v0.1.1",
+    "published_at": "2026-12-02T08:24:59Z",
+    "tag_object_sha": "d05b50696c397833957c63d5b1240f3e391d11fd",
+    "tag_target_commit": "5a9426c4873d3346e18330a5ed814e56cc7c9153",
+    "canonical_main_head": "5a9426c4873d3346e18330a5ed814e56cc7c9153",
+    "draft": false,
+    "prerelease": false
+  },
+  "workflow": {
+    "run_id": 46839779231,
+    "url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46839779231",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Validate release tag",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run full locked CI and package release assets / Windows packaging and install acceptance",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run full locked CI and package release assets / Linux container build",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run full locked CI and package release assets / linux checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run full locked CI and package release assets / windows checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "Publish GitHub Release",
+        "conclusion": "success"
+      }
+    ],
+    "release_checks": [
+      "v0.1.1 matched all six version components and the tag commit was reachable from canonical main",
+      "Windows x64 package installed all three locked profiles; Core reported all three Hosts active and error-free",
+      "Linux amd64 image started NoneBot, Koishi, and AstrBot as active Hosts with zero restarts and no outbound network",
+      "The image smoke loaded no third-party AstrBot plugin",
+      "All locked Windows/Linux checks and release packaging jobs passed"
+    ]
+  },
+  "packaged_acceptance": {
+    "windows": {
+      "artifact_name": "ci-evidence-windows-install",
+      "artifact_id": 15583732551,
+      "artifact_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46839779231/artifacts/15583732551",
+      "status": "pass",
+      "app_version": "0.1.1",
+      "profiles": [
+        "nonebot",
+        "koishi",
+        "astrbot"
+      ],
+      "fresh_install": "pass",
+      "core_and_hosts": "pass",
+      "active_hosts": [
+        "nonebot-default",
+        "koishi-default",
+        "astrbot-default"
+      ],
+      "grants": "empty"
+    },
+    "linux": {
+      "artifact_name": "ci-evidence-linux-image-astrbot",
+      "artifact_id": 15583812492,
+      "artifact_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46839779231/artifacts/15583812492",
+      "status": "pass",
+      "image": "ligamina:0.1.1",
+      "platform": "linux/amd64",
+      "network_mode": "none",
+      "third_party_plugins_loaded": false,
+      "hosts": [
+        {
+          "id": "astrbot-container",
+          "state": "active",
+          "restart_count": 0
+        },
+        {
+          "id": "koishi-container",
+          "state": "active",
+          "restart_count": 0
+        },
+        {
+          "id": "nonebot-container",
+          "state": "active",
+          "restart_count": 0
+        }
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "Ligamina-0.1.1-windows-x64.zip",
+      "size_bytes": 8516111,
+      "sha256": "70ee4880b842629b63178aeed795e7f23f169fe56f220ae1a71d43d299abd69c",
+      "url": "https://github.com/Enoa-devteam/Ligamina/releases/download/v0.1.1/Ligamina-0.1.1-windows-x64.zip"
+    },
+    {
+      "name": "Ligamina-0.1.1-linux-amd64-image.tar.gz",
+      "size_bytes": 457456365,
+      "sha256": "be3437c1e5c03aece19305df47f5aca56d45e56f7005c66bff5cbb02b2a12787",
+      "url": "https://github.com/Enoa-devteam/Ligamina/releases/download/v0.1.1/Ligamina-0.1.1-linux-amd64-image.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size_bytes": 203,
+      "sha256": "989450290af20d75bd80a47ba8d9c5c18f00744df9cb58856de34466f874944b",
+      "url": "https://github.com/Enoa-devteam/Ligamina/releases/download/v0.1.1/SHA256SUMS"
+    }
+  ],
+  "package_inspection": {
+    "windows_zip_contains": [
+      "hosts/astrbot/DISTRIBUTION-NOTICE.txt",
+      "hosts/astrbot/pyproject.toml",
+      "hosts/astrbot/uv.lock",
+      "hosts/astrbot/ligamina_astrbot/worker.py"
+    ],
+    "astrbot_framework_version": "4.29.1",
+    "upstream_license": "AGPL-3.0-or-later",
+    "third_party_plugin_admission": "unchanged; release inclusion does not expand compatibility or isolation claims"
+  },
+  "checksum_verification": {
+    "command": "sha256sum --check SHA256SUMS",
+    "result": "passed",
+    "downloaded_assets": [
+      "Ligamina-0.1.1-windows-x64.zip",
+      "Ligamina-0.1.1-linux-amd64-image.tar.gz"
+    ],
+    "stdout": [
+      "Ligamina-0.1.1-windows-x64.zip: OK",
+      "Ligamina-0.1.1-linux-amd64-image.tar.gz: OK"
+    ]
+  }
+}
