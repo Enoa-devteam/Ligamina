@@ -1,6 +1,6 @@
 # Bot 与 Agent 接入
 
-适用：让任意 bot、LLM 型 bot 或 Coding Agent 使用 Ligamina 加载的插件。决策依据见 [ADR 0002](../adr/0002-plugins-as-tools.md)，任务背景见 [插件工具面计划](../plans/2026-11-07-plugin-tool-surface.md)。Ligamina 不为任何特定 bot 写专用代码，下面两条路径对所有 bot 相同。
+适用：让任意 bot、LLM 型 bot 或 Coding Agent 使用 Ligamina 加载的插件。决策依据见 [ADR 0002](../adr/0002-plugins-as-tools.md)，任务背景见 [插件工具面计划](../plans/2026-11-07-plugin-tool-surface.md)。Ligamina 不为任何特定 bot 写专用代码，下面两条路径对所有 bot 相同。开始接入前，先按[插件安装与验证指南](plugin-installation.md)确认目标 Host 已加载需要的插件，并区分命令发现、虚拟会话行为和真实 Gateway 投递。
 
 ## 选哪条路径
 

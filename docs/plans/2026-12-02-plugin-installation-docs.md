@@ -117,5 +117,11 @@
 
 - 在 WSL2 Linux x86_64 / Docker Engine 29.1.3 上准备三个锁定 profile，分别使用 `python3 samples/plugin-installation/prepare.py nonebot|koishi|astrbot`，全部退出 0。Core 启动每个 digest-pinned `trust: untrusted` Worker 后，按样例调用插件并以 exact live `tools/list` 名称调用 MCP；NoneBot 事件 matcher 通过 `/v1/events` 和本地 mock Gateway 验证。三者均停用插件并重启：第三方插件的行为/工具消失，自写 `ligamina.echo` 仍可用。
 - 每个 Host 另用错误模块/包/目录复核加载失败：NoneBot `NoneBot plugin could not be loaded: nonebot_plugin_autohelpp`；Koishi `Cannot find package 'koishi-plugin-missing' ...`；AstrBot `AstrBot plugin directory has no main.py: /opt/ligamina/plugins/missing-plugin`，Core 均以 exit 1 报出。正向调用、停用恢复、错误结果与精确名称见 [完整验收记录](../../outputs/acceptance/plugin-installation-docs-20261202.json)。
-- Worker 边界 10 项探针通过且 cleanup 全部 confirmed，Linux admission 为 admitted；报告和摘要另见 [probe](../../outputs/acceptance/plugin-installation-linux-worker-probe-20261202.json) 与 [admission](../../outputs/acceptance/plugin-installation-linux-admission-20261202.json)。`bash init.sh docs` 当前通过（34 documents / 987 links / 17 historical Markdown / 79 features）；`node --test scripts/evidence-hash.test.mjs` 4/4 通过，`git diff --check` 通过。
+- Worker 边界 10 项探针通过且 cleanup 全部 confirmed，Linux admission 为 admitted；报告和摘要另见 [probe](../../outputs/acceptance/plugin-installation-linux-worker-probe-20261202.json) 与 [admission](../../outputs/acceptance/plugin-installation-linux-admission-20261202.json)。最终 `bash init.sh docs` 通过（34 documents / 992 links / 17 historical Markdown / 79 features）；`node --test scripts/evidence-hash.test.mjs` 4/4 通过，Python 样例编译和 `git diff --check` 通过。
 - Windows 原生 Sandbox/App Control Worker 与 Linux 0.1.0 单容器下的子 Worker 未执行，分别因 admission 未开放、Compose 不挂载 Docker socket；不把这两条路径标为通过。AstrBot 也不在 0.1.0 发布包中。源码教程的三生态实测通过，但受计划的路径验收条件约束，整体 feat-080 保持 blocked。
+
+### D5 导航与收尾（2026-12-02）
+
+- 根 README 中英文版、`docs/README.md`、开发指南、Bot 接入指南、Windows/Linux 部署说明和 0.1.0 发布说明均链接主指南或源码样例，并准确描述发布包限制。
+- feature、progress 与 session handoff 记录教程范围、运行证据、门禁结果和 release-path 阻塞。D1–D5 的代码/文档/证据按阶段提交；没有更改 runtime，也没有把 unknown、未执行或 blocked 的路径写成通过。
+- 最终状态：指南、样例与 Linux 源码路径实测完成；由于 Windows 原生 Worker admission 与 Linux 0.1.0 Compose 子 Worker 路径仍 blocked，`feat-080` 不满足“全部必要路径通过”条件，状态保留 blocked。解阻需要另行实现/准入相应发布运行路径并执行计划所列验收。

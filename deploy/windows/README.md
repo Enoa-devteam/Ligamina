@@ -16,6 +16,8 @@ pwsh -NoProfile -File .\Ligamina-0.1.0\deploy\windows\install.ps1 `
 
 The published bundle targets Windows x64 and contains the NoneBot and Koishi profiles.
 
+For user-plugin installation steps and scope, see the [plugin installation guide](../../docs/guides/plugin-installation.md). The bundle does not provide a validated native third-party Worker admission path; Windows Sandbox/App Control admission remains blocked. Do not install untrusted plugins into its managed Host environments as a substitute. AstrBot is not included.
+
 ## Build from source
 
 Run from a Windows x64 development checkout with the pinned Rust toolchain and Node 24.20.0:

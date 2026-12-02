@@ -70,7 +70,7 @@ LIGAMINA_ADMIN_TOKEN=<token> ligamina-cli doctor --url http://127.0.0.1:<port>
 ligamina-cli report <report.json> --format text --gate compatibility
 ```
 
-文档检查与运行时验证：`bash init.sh docs` / `bash init.sh full`（Windows 使用 `pwsh -NoProfile -File init.ps1 -Mode docs|full`）。更多接入说明见 [Bot 与 Agent 接入](docs/guides/bot-integration.md) 与[英文 README](README.md)。
+文档检查与运行时验证：`bash init.sh docs` / `bash init.sh full`（Windows 使用 `pwsh -NoProfile -File init.ps1 -Mode docs|full`）。插件安装步骤见[插件安装与验证指南](docs/guides/plugin-installation.md)，Bot/Agent 接入见 [Bot 与 Agent 接入](docs/guides/bot-integration.md) 与[英文 README](README.md)。
 
 ## 状态与验收
 
