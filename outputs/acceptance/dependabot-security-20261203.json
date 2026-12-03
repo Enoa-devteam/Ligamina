@@ -1,0 +1,1171 @@
+{
+  "schema_version": 1,
+  "report_kind": "dependabot_security_closeout",
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "captured_at": "2026-12-03T09:34:32.346647+00:00",
+  "status": "completed",
+  "scope": "Review and resolve all four remaining Dependabot PRs and three open alerts; also remove the existing Koishi Zod 3 advisory discovered by npm audit.",
+  "provenance": {
+    "initial_canonical_main": "c31c845b",
+    "main_after_dependabot_merges": "5fb56b1",
+    "implementation_commit": "fadcf53e8654b231f7b4eaa42046b1aaf7ffef7e",
+    "worktree": "/mnt/e/stella/Ligamina-dependabot-20261203",
+    "node_linux": "24.20.0",
+    "node_windows": "24.22.1",
+    "python": "3.12.14",
+    "uv": "0.12.5",
+    "original_worktree_status_after": "?? .claude/\n?? outputs/acceptance/p7-p704-differential-pilot-20261111-feat060-recheck-retry2.json.progress.json\n?? outputs/acceptance/p7-p704-differential-pilot-20261111-feat060-recheck.json.progress.json\n?? outputs/acceptance/p7-p704-local-candidate-diagnostic-20261112.json\n?? outputs/acceptance/p7-p704-local-candidate-diagnostic-20261112.json.sha256\n?? outputs/acceptance/p7-p704-local-candidate-diagnostic-adjudicated-20261112.json\n?? outputs/acceptance/p7-p704-local-candidate-diagnostic-adjudicated-20261112.json.sha256\n?? outputs/acceptance/p7-p709-astrbot-campaign-execution-smoke-20261112.json\n?? outputs/acceptance/p7-p709-astrbot-campaign-execution-smoke-20261112.json.sha256\n?? outputs/acceptance/p7-p709-astrbot-campaign-execution-smoke2-20261112.json\n?? outputs/acceptance/p7-p709-astrbot-campaign-execution-smoke2-20261112.json.sha256\n?? outputs/acceptance/p7-p709-astrbot-campaign-plan-20261112.json\n?? outputs/acceptance/p7-p709-astrbot-campaign-plan-20261112.json.sha256\n?? outputs/acceptance/p7-p709-linux-admission-astrbot-postcensus-20261112.json\n?? outputs/acceptance/p7-p709-linux-admission-campaign-20261119T131319Z-slot-2-pid-811364-b0035.json\n?? outputs/acceptance/p7-p709-linux-admission-campaign-20261119T131319Z-slot-2-pid-811364-b0035.json.sha256\n?? outputs/acceptance/p7-p709-linux-admission-campaign-20261119T132702Z-slot-1-pid-811020-b0035.json\n?? outputs/acceptance/p7-p709-linux-admission-campaign-20261119T132702Z-slot-1-pid-811020-b0035.json.sha256\n?? outputs/acceptance/p7-p709-linux-admission-postcensus-20261112.json\n?? outputs/acceptance/p7-p709-linux-worker-probe-campaign-20261119T131319Z-slot-2-pid-811364-b0035.json\n?? outputs/acceptance/p7-p709-linux-worker-probe-campaign-20261119T131319Z-slot-2-pid-811364-b0035.json.sha256\n?? outputs/acceptance/p7-p709-linux-worker-probe-campaign-20261119T132702Z-slot-1-pid-811020-b0035.json\n?? outputs/acceptance/p7-p709-linux-worker-probe-campaign-20261119T132702Z-slot-1-pid-811020-b0035.json.sha256\n?? outputs/acceptance/p7-p709-linux-worker-probe-postcensus-20261112.json\n",
+    "initial_workspace_commit": "938cdcc",
+    "initial_workspace_docs": {
+      "documents": 36,
+      "local_links": 1002,
+      "indexed_historical_markdown": 17,
+      "features": 80,
+      "failures": []
+    }
+  },
+  "baseline_alerts": [
+    {
+      "number": 1418,
+      "state": "open",
+      "manifest_path": "hosts/koishi/package-lock.json",
+      "package": "ws",
+      "version": "8.22.0",
+      "ghsa": "GHSA-37g9-w4hg-h9qr",
+      "severity": "high",
+      "first_patched_version": {
+        "identifier": "8.23.0"
+      },
+      "url": "https://github.com/Enoa-devteam/Ligamina/security/dependabot/1418"
+    },
+    {
+      "number": 1417,
+      "state": "open",
+      "manifest_path": "hosts/koishi/package-lock.json",
+      "package": "cross-spawn",
+      "version": "7.0.6",
+      "ghsa": "GHSA-ghv9-86vm-4v8m",
+      "severity": "critical",
+      "first_patched_version": {
+        "identifier": "7.1.0"
+      },
+      "url": "https://github.com/Enoa-devteam/Ligamina/security/dependabot/1417"
+    },
+    {
+      "number": 1416,
+      "state": "open",
+      "manifest_path": "clients/reference/package-lock.json",
+      "package": "cross-spawn",
+      "version": "7.0.6",
+      "ghsa": "GHSA-ghv9-86vm-4v8m",
+      "severity": "critical",
+      "first_patched_version": {
+        "identifier": "7.1.0"
+      },
+      "url": "https://github.com/Enoa-devteam/Ligamina/security/dependabot/1416"
+    }
+  ],
+  "reviews": [
+    {
+      "number": 128,
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/128",
+      "reviewed_head": "fdfe9fa71a88d5161936c2da91672a5dc190c72e",
+      "files": [
+        {
+          "path": "lab/pyproject.toml",
+          "additions": 1,
+          "deletions": 1,
+          "changeType": "MODIFIED"
+        },
+        {
+          "path": "lab/uv.lock",
+          "additions": 51,
+          "deletions": 51,
+          "changeType": "MODIFIED"
+        }
+      ],
+      "decision": "accepted",
+      "review_findings": "Only the intended package version, registry artifact/integrity and its own lock metadata change; parent dependency constraints remain compatible.",
+      "initial_checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:47:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591899",
+          "name": "windows checks",
+          "startedAt": "2026-11-30T18:38:49Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:38:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563235/job/142087589803",
+          "name": "Dependency Review",
+          "startedAt": "2026-11-30T18:38:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:40:58Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563136/job/142087590398",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-11-30T18:38:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:43:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591264",
+          "name": "linux checks",
+          "startedAt": "2026-11-30T18:38:49Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:42:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591758",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-11-30T18:38:49Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-30T18:41:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591918",
+          "name": "Linux container build",
+          "startedAt": "2026-11-30T18:38:50Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ],
+      "merge": {
+        "headRefOid": "fdfe9fa71a88d5161936c2da91672a5dc190c72e",
+        "mergeCommit": {
+          "oid": "5fb56b101d07aac734af073b392c4aa2d2832ed5"
+        },
+        "mergedAt": "2026-12-03T09:05:12Z",
+        "number": 128,
+        "state": "MERGED",
+        "statusCheckRollup": [
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:47:10Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591899",
+            "name": "windows checks",
+            "startedAt": "2026-11-30T18:38:49Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:38:55Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563235/job/142087589803",
+            "name": "Dependency Review",
+            "startedAt": "2026-11-30T18:38:49Z",
+            "status": "COMPLETED",
+            "workflowName": "Dependency Review"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:40:58Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563136/job/142087590398",
+            "name": "Linux contracts and automation regressions",
+            "startedAt": "2026-11-30T18:38:49Z",
+            "status": "COMPLETED",
+            "workflowName": "Phase 3 Linux self-test"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:43:29Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591264",
+            "name": "linux checks",
+            "startedAt": "2026-11-30T18:38:49Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:42:41Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591758",
+            "name": "Windows packaging and install acceptance",
+            "startedAt": "2026-11-30T18:38:49Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-11-30T18:41:47Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46486563941/job/142087591918",
+            "name": "Linux container build",
+            "startedAt": "2026-11-30T18:38:50Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          }
+        ],
+        "url": "https://github.com/Enoa-devteam/Ligamina/pull/128"
+      },
+      "diff_sha256": "186928b3cf124af3ec522e710bdecc304d581ab549d71e208f595ce8efc495ed"
+    },
+    {
+      "number": 130,
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/130",
+      "reviewed_head": "90fbf3f69f79aad9e7ca6a9b39cd31f285e8a00b",
+      "files": [
+        {
+          "path": "clients/reference/package-lock.json",
+          "additions": 3,
+          "deletions": 3,
+          "changeType": "MODIFIED"
+        }
+      ],
+      "decision": "accepted",
+      "review_findings": "Only the intended package version, registry artifact/integrity and its own lock metadata change; parent dependency constraints remain compatible.",
+      "initial_checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:40:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365316",
+          "name": "windows checks",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:32:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711808/job/143114364994",
+          "name": "Dependency Review",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:34:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711880/job/143114365511",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:36:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365225",
+          "name": "linux checks",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:35:58Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114364842",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:35:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365229",
+          "name": "Linux container build",
+          "startedAt": "2026-12-02T00:32:12Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ],
+      "merge": {
+        "headRefOid": "90fbf3f69f79aad9e7ca6a9b39cd31f285e8a00b",
+        "mergeCommit": {
+          "oid": "d6e19603aef1f5c51ebdd6445e90bfab45ffa3ce"
+        },
+        "mergedAt": "2026-12-03T09:04:09Z",
+        "number": 130,
+        "state": "MERGED",
+        "statusCheckRollup": [
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:40:45Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365316",
+            "name": "windows checks",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:32:17Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711808/job/143114364994",
+            "name": "Dependency Review",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "Dependency Review"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:34:23Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711880/job/143114365511",
+            "name": "Linux contracts and automation regressions",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "Phase 3 Linux self-test"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:36:45Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365225",
+            "name": "linux checks",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:35:58Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114364842",
+            "name": "Windows packaging and install acceptance",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:35:08Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779711906/job/143114365229",
+            "name": "Linux container build",
+            "startedAt": "2026-12-02T00:32:12Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          }
+        ],
+        "url": "https://github.com/Enoa-devteam/Ligamina/pull/130"
+      },
+      "diff_sha256": "9455654f03f42c8fb9c238cf873bca769775f682291b240abf6a0495a5f0889b"
+    },
+    {
+      "number": 131,
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/131",
+      "reviewed_head": "b1c551b2a8517b9ea64cb3642197b0368fdd57c0",
+      "files": [
+        {
+          "path": "hosts/koishi/package-lock.json",
+          "additions": 3,
+          "deletions": 3,
+          "changeType": "MODIFIED"
+        }
+      ],
+      "decision": "accepted",
+      "review_findings": "Only the intended package version, registry artifact/integrity and its own lock metadata change; parent dependency constraints remain compatible.",
+      "initial_checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:40:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114415062",
+          "name": "windows checks",
+          "startedAt": "2026-12-02T00:32:18Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:32:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779726811/job/143114413794",
+          "name": "Dependency Review",
+          "startedAt": "2026-12-02T00:32:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:34:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779726805/job/143114414113",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-12-02T00:32:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:36:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414978",
+          "name": "linux checks",
+          "startedAt": "2026-12-02T00:32:18Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:35:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414601",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-12-02T00:32:18Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:35:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414913",
+          "name": "Linux container build",
+          "startedAt": "2026-12-02T00:32:19Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ],
+      "merge": {
+        "headRefOid": "b1c551b2a8517b9ea64cb3642197b0368fdd57c0",
+        "mergeCommit": {
+          "oid": "2ad07433ba56a80291c8e3a3022c6fe5556341f8"
+        },
+        "mergedAt": "2026-12-03T09:04:24Z",
+        "number": 131,
+        "state": "MERGED",
+        "statusCheckRollup": [
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:40:31Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114415062",
+            "name": "windows checks",
+            "startedAt": "2026-12-02T00:32:18Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:32:27Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779726811/job/143114413794",
+            "name": "Dependency Review",
+            "startedAt": "2026-12-02T00:32:19Z",
+            "status": "COMPLETED",
+            "workflowName": "Dependency Review"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:34:23Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779726805/job/143114414113",
+            "name": "Linux contracts and automation regressions",
+            "startedAt": "2026-12-02T00:32:18Z",
+            "status": "COMPLETED",
+            "workflowName": "Phase 3 Linux self-test"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:36:48Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414978",
+            "name": "linux checks",
+            "startedAt": "2026-12-02T00:32:18Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:35:07Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414601",
+            "name": "Windows packaging and install acceptance",
+            "startedAt": "2026-12-02T00:32:18Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:35:15Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779727039/job/143114414913",
+            "name": "Linux container build",
+            "startedAt": "2026-12-02T00:32:19Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          }
+        ],
+        "url": "https://github.com/Enoa-devteam/Ligamina/pull/131"
+      },
+      "diff_sha256": "e309c1fcf2c9f75d5243f2e261665a094f02de30b9268ac0c5189e31ffd18c92"
+    },
+    {
+      "number": 132,
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/132",
+      "reviewed_head": "c938f5dc887c3557c98b961eda5b0d85bac1b3e2",
+      "files": [
+        {
+          "path": "hosts/koishi/package-lock.json",
+          "additions": 3,
+          "deletions": 3,
+          "changeType": "MODIFIED"
+        }
+      ],
+      "decision": "accepted",
+      "review_findings": "Only the intended package version, registry artifact/integrity and its own lock metadata change; parent dependency constraints remain compatible.",
+      "initial_checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:40:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455872",
+          "name": "windows checks",
+          "startedAt": "2026-12-02T00:34:25Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:34:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738761/job/143114454815",
+          "name": "Dependency Review",
+          "startedAt": "2026-12-02T00:34:08Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:34:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738818/job/143114455332",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-12-02T00:32:28Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:38:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455918",
+          "name": "linux checks",
+          "startedAt": "2026-12-02T00:34:19Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:36:11Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455924",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-12-02T00:33:37Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T00:35:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455556",
+          "name": "Linux container build",
+          "startedAt": "2026-12-02T00:32:48Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ],
+      "merge": {
+        "headRefOid": "c938f5dc887c3557c98b961eda5b0d85bac1b3e2",
+        "mergeCommit": {
+          "oid": "eb95c4ea8ad26cebf01d74cc734f0ab2d5001708"
+        },
+        "mergedAt": "2026-12-03T09:04:17Z",
+        "number": 132,
+        "state": "MERGED",
+        "statusCheckRollup": [
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:40:31Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455872",
+            "name": "windows checks",
+            "startedAt": "2026-12-02T00:34:25Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:34:17Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738761/job/143114454815",
+            "name": "Dependency Review",
+            "startedAt": "2026-12-02T00:34:08Z",
+            "status": "COMPLETED",
+            "workflowName": "Dependency Review"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:34:30Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738818/job/143114455332",
+            "name": "Linux contracts and automation regressions",
+            "startedAt": "2026-12-02T00:32:28Z",
+            "status": "COMPLETED",
+            "workflowName": "Phase 3 Linux self-test"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:38:53Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455918",
+            "name": "linux checks",
+            "startedAt": "2026-12-02T00:34:19Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:36:11Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455924",
+            "name": "Windows packaging and install acceptance",
+            "startedAt": "2026-12-02T00:33:37Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          },
+          {
+            "__typename": "CheckRun",
+            "completedAt": "2026-12-02T00:35:48Z",
+            "conclusion": "SUCCESS",
+            "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/46779738754/job/143114455556",
+            "name": "Linux container build",
+            "startedAt": "2026-12-02T00:32:48Z",
+            "status": "COMPLETED",
+            "workflowName": "CI"
+          }
+        ],
+        "url": "https://github.com/Enoa-devteam/Ligamina/pull/132"
+      },
+      "diff_sha256": "60687418c748e1a0fe2f9d59061f13f316ea3638e45e194825f5b0bdeec2b401"
+    }
+  ],
+  "alert_readback": [
+    {
+      "number": 1416,
+      "state": "fixed",
+      "fixed_at": "2026-12-03T09:04:22Z"
+    },
+    {
+      "number": 1417,
+      "state": "fixed",
+      "fixed_at": "2026-12-03T09:04:23Z"
+    },
+    {
+      "number": 1418,
+      "state": "fixed",
+      "fixed_at": "2026-12-03T09:04:28Z"
+    }
+  ],
+  "open_alerts_after_bot_merges": [],
+  "open_prs_after_bot_merges": [],
+  "additional_fix": {
+    "pr_url": "https://github.com/Enoa-devteam/Ligamina/pull/138",
+    "ghsa": "GHSA-mrhx-c7xc-m3w5",
+    "scope_extension_reason": "npm audit found eight affected dependency nodes from the pre-existing koa-body -> Zod 3 chain after the three baseline advisories were removed; align the default Host with the already maintained installation sample.",
+    "before": {
+      "koa_body": "6.0.1",
+      "zod": "3.25.76",
+      "audit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 8,
+        "critical": 0,
+        "total": 8
+      }
+    },
+    "after": {
+      "koa_body": "8.0.1",
+      "zod": "4.6.7",
+      "audit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "review": "Upgrade the parent parser to its compatible Zod 4 API rather than forcing a Zod 4 override into a Zod 3 consumer. Other changed packages are dependencies/types of koa-body 8.0.1. Actual Koishi server regression covers JSON, URL-encoded and multipart fields on an ephemeral loopback listener.",
+    "hosted_checks": {
+      "headRefOid": "962054c55284cd7533f70415c3def3c6ecd7935b",
+      "mergeCommit": {
+        "oid": "fadcf53e8654b231f7b4eaa42046b1aaf7ffef7e"
+      },
+      "mergedAt": "2026-12-03T09:32:48Z",
+      "number": 138,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:31:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567168/job/144145779662",
+          "name": "windows checks",
+          "startedAt": "2026-12-03T09:23:40Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:23:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567387/job/144145781731",
+          "name": "Dependency Review",
+          "startedAt": "2026-12-03T09:23:41Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:25:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567241/job/144145781202",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-12-03T09:23:41Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:28:23Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567168/job/144145779532",
+          "name": "linux checks",
+          "startedAt": "2026-12-03T09:23:40Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:28:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567168/job/144145779029",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-12-03T09:23:40Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T09:26:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47075567168/job/144145779507",
+          "name": "Linux container build",
+          "startedAt": "2026-12-03T09:23:40Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ],
+      "url": "https://github.com/Enoa-devteam/Ligamina/pull/138"
+    }
+  },
+  "reference_audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 96,
+        "dev": 23,
+        "optional": 20,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 118
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "npm",
+        "ci"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi",
+      "exit_code": 0,
+      "seconds": 61.67,
+      "output": "npm warn deprecated @koa/router@10.1.1: **IMPORTANT 10x+ PERFORMANCE UPGRADE**: Please upgrade to v12.0.1+ as we have fixed an issue with debuglog causing 10x slower router benchmark performance, see https://github.com/koajs/router/pull/173\n\nadded 234 packages, and audited 235 packages in 1m\n\n52 packages are looking for funding\n  run `npm fund` for details\n\n8 high severity vulnerabilities\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+      "output_sha256": "00b9ed1a3b0d377bcab86bbeeb5095b9e86bd9938a7595637dc0f197a87e54f8"
+    },
+    {
+      "argv": [
+        "npm",
+        "ls",
+        "cross-spawn",
+        "ws",
+        "--all"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi",
+      "exit_code": 0,
+      "seconds": 0.42,
+      "output": "@ligamina/koishi-host@0.1.1 /mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi\n├─┬ @koishijs/core@4.18.11\n│ └─┬ @satorijs/core@4.6.0\n│   └─┬ @cordisjs/plugin-http@0.6.3\n│     └── ws@8.23.1\n├─┬ @koishijs/plugin-mock@2.6.6\n│ └─┬ koishi@4.18.11\n│   └─┬ @koishijs/plugin-server@3.2.9\n│     └─┬ @cordisjs/plugin-server@0.2.9\n│       └── ws@8.23.1 deduped\n└─┬ @modelcontextprotocol/sdk@1.32.2\n  └── cross-spawn@7.1.2\n\n",
+      "output_sha256": "f73c25df2a6f204de6e5da23ec4ce9c63951072a797ec8d6a138b1c74fe3cb76"
+    },
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi",
+      "exit_code": 0,
+      "seconds": 3.72,
+      "output": "\n> @ligamina/koishi-host@0.1.1 test\n> npm run build && node --test tests/contracts.test.mjs tests/native-smoke.test.mjs tests/native-bridge.test.mjs tests/command-tools.test.mjs tests/worker-smoke.test.mjs tests/plugin-export.test.mjs tests/frames.test.mjs\n\n\n> @ligamina/koishi-host@0.1.1 build\n> tsc --project tsconfig.json\n\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi commands are described with the v0.2 contract and run in a virtual private session (125.247365ms)\n✔ all language-neutral event schema vectors agree (23.180366ms)\n✔ all language-neutral operation and collision vectors agree (18.987625ms)\n✔ all language-neutral capability descriptor vectors agree (9.629158ms)\n✔ all language-neutral lab v1 vectors validate in the TypeScript consumer (39.604423ms)\n✔ lone surrogates become U+FFFD and paired ones stay real characters (1.110051ms)\n✔ ordinary frames are byte-identical to JSON.stringify (0.224694ms)\n✔ the worker sends every frame through encodeFrame (4.549766ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi Session dispatch preserves quote/direct identity, authority, and SQLite persistence (124.738151ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ HostLifecycle resolves a CommonJS Koishi plugin object through its apply export (31.210463ms)\n✔ HostLifecycle can load a pinned database provider instead of the default SQLite driver (14.79688ms)\n✔ the locked Koishi core starts and shuts down without a server (24.737428ms)\n✔ unwraps a default plugin nested in a CommonJS namespace default (0.9881ms)\n✔ retains object plugins that expose an apply method (0.160245ms)\n✔ accepts a callable named export for service providers (0.172921ms)\n✔ Koishi stdio worker initializes, dispatches natively, calls the gateway, and shuts down (3146.039136ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3237.161189\n",
+      "output_sha256": "9bfa0884c8794dc1ac4b4ea69afa290adf547db4f8836feeaa6f4e7f6c142ea9"
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "test:mcp"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi",
+      "exit_code": 0,
+      "seconds": 78.97,
+      "output": "\n> @ligamina/koishi-host@0.1.1 test:mcp\n> node --test tests/mcp-interoperability.test.mjs tests/daemon-command-tools.test.mjs\n\n✔ daemon exposes Koishi commands over Streamable HTTP MCP only when command_tools is enabled (78318.208668ms)\n✔ rmcp 3.5.1 and TypeScript SDK 1.32.1 negotiate 2025-11-25 over stdio (74060.926021ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 79991.141104\n",
+      "output_sha256": "56a3237e919a6cbca89a6dd55497c2a0dc6baf444582d34a7ade69e30a517617"
+    },
+    {
+      "argv": [
+        "npm",
+        "ci"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/clients/reference",
+      "exit_code": 0,
+      "seconds": 30.65,
+      "output": "\nadded 99 packages, and audited 100 packages in 30s\n\n34 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+      "output_sha256": "fb1f11874b25662e5eaf9d61e679631f53b6f043bad70826b06d3cc7110d0175"
+    },
+    {
+      "argv": [
+        "npm",
+        "ls",
+        "cross-spawn",
+        "--all"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/clients/reference",
+      "exit_code": 0,
+      "seconds": 0.53,
+      "output": "@ligamina/reference-client@0.1.0 /mnt/e/stella/Ligamina-dependabot-20261203/clients/reference\n└─┬ @modelcontextprotocol/sdk@1.32.2\n  └── cross-spawn@7.1.2\n\n",
+      "output_sha256": "59223e14814c4539b91e4855fa02b4058188e92b5fa7f4dbc838a20b8fad12cf"
+    },
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203/clients/reference",
+      "exit_code": 0,
+      "seconds": 15.26,
+      "output": "\n> @ligamina/reference-client@0.1.0 test\n> npm run build && node --test\n\n\n> @ligamina/reference-client@0.1.0 build\n> tsc --project tsconfig.json\n\n✔ reference client keeps tokens in authorization headers and encodes route IDs (6.448343ms)\n✔ gateway operations use the registration token and rotated lease token for separate calls (2.649213ms)\n✔ reference client maps structured HTTP errors without exposing credentials (1.119813ms)\n✔ virtual platform sends idempotently and serves scoped history with message segments intact (8.300458ms)\n✔ independent TypeScript MCP SDK completes the legacy stdio lifecycle (7808.469546ms)\n✔ stage 1: an unsupported segment fails before sending and does not stop the next operation (9.884176ms)\n✔ stage 1: malformed requests fail without a platform call (4.883168ms)\n✔ stage 2: an uninterpretable reply is unknown for sends and failed for reads (8.405324ms)\n✔ stage 2: a non-object OneBot body is unknown, not a crash (0.567063ms)\n✔ stage 3: a transient report failure re-reports the same outcome without re-sending (1.850953ms)\n✔ stage 3: a server error on report is retried, a 403 is dropped and handed to onUnreported (2.122971ms)\n✔ stage 3: a report pending past lease expiry is dropped without calling Core (0.893935ms)\n✔ run(): Core outages back off and recover; every operation is sent once (17.617893ms)\n✔ run(): a Core restart that invalidates the lease leads to a fresh lease (4.457602ms)\n✔ run(): a OneBot outage yields unknown outcomes and the loop keeps serving (3.34868ms)\n✔ run(): abort ends the loop promptly even during backoff (1.160137ms)\n✔ a claimed send is performed through OneBot and reported with the lease credential (8.064576ms)\n✔ private sends use send_private_msg (1.74181ms)\n✔ forward nodes use standard send_group_msg node segments in original order (1.855324ms)\n✔ malformed forward nodes and private forward targets fail before OneBot is called (6.312996ms)\n✔ uncertain outcomes are reported as unknown and never retried (3.526408ms)\n✔ explicit OneBot failures are reported as failed (1.016761ms)\n✔ an empty claim does nothing (0.624065ms)\n✔ OneBot message events become Core envelopes; non-message events are ignored (0.673935ms)\n✔ segment mapping round-trips between Core and OneBot shapes (0.63242ms)\nℹ tests 25\nℹ suites 0\nℹ pass 25\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13500.024803\n",
+      "output_sha256": "b4759b78bc719d508838eba00ad459543b71a47dec161a8f50d85d4796d00e85"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--project",
+        "lab",
+        "--python",
+        "3.12.14",
+        "python",
+        "-m",
+        "lab.automation.p7_source_audit_cache"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203",
+      "exit_code": 0,
+      "seconds": 10.59,
+      "output": "Using CPython 3.12.14\nCreating virtual environment at: lab/.venv\nDownloading hypothesis (1.1MiB)\n Downloaded hypothesis\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target directories are on different filesystems, hardlinking may not be supported.\n         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.\nInstalled 9 packages in 4.51s\n{\n  \"status\": \"passed\",\n  \"verified_artifacts\": 10,\n  \"artifacts\": [\n    {\n      \"registry_entry_id\": \"ko-4b4932093937d2ef47f09a6c\",\n      \"package\": \"koishi-plugin-iirose-trace\",\n      \"version\": \"0.0.4\",\n      \"artifact_sha256\": \"702f50402f9f850a61b6b130fec9d65a7a698dbbbca04e53d93d695f97b5f36f\",\n      \"size_bytes\": 1509,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"ko-68ea4b6fd60ea7b3a207c402\",\n      \"package\": \"koishi-plugin-hjm-server-query\",\n      \"version\": \"1.0.3\",\n      \"artifact_sha256\": \"70407f95613efa823ef643c1314b723afcebaec1489e78f396b240a3cc3aa541\",\n      \"size_bytes\": 11574,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"ko-919bd13715bb892a7a8675e3\",\n      \"package\": \"@deepseaxx/koishi-plugin-subculture-id-tool\",\n      \"version\": \"0.4.5\",\n      \"artifact_sha256\": \"edb9f833306554a68fd4ca6371256762bfd71ccda93464482f28d3035a0ab452\",\n      \"size_bytes\": 16633,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"ko-d1c6923c1c0ddff7a16a31bf\",\n      \"package\": \"koishi-plugin-xun-jiangshanfuzhu\",\n      \"version\": \"0.0.2\",\n      \"artifact_sha256\": \"f50452569da7fae897dc35addd00d758f20dc6096611bfc26a770d4bd3dd4917\",\n      \"size_bytes\": 5719,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"ko-fcd188bbb6d1c2f93bd5b727\",\n      \"package\": \"koishi-plugin-hjm-server-query-plus\",\n      \"version\": \"1.1.1\",\n      \"artifact_sha256\": \"9154c5fbf078958d86c5b1263bcf8e482434e5f7e26b8dea7d44aff9c59ae2f6\",\n      \"size_bytes\": 10466,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"nb-250c92c282d77dcf502b9dbf\",\n      \"package\": \"nonebot_plugin_bilichat\",\n      \"version\": \"6.5.0\",\n      \"artifact_sha256\": \"2fd7ac90900b4039fb71765ebf53886f6ade3593eb466fed5e615d2d82e02bb0\",\n      \"size_bytes\": 363443,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"nb-5729c6688b584271718b810f\",\n      \"package\": \"nonebot_plugin_kawaii_robot\",\n      \"version\": \"4.1.5\",\n      \"artifact_sha256\": \"dc92f205b3b10091bac1ae6ea6b77be998b62ac7e20966a552a445086374d81a\",\n      \"size_bytes\": 53141,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"nb-8cfb5e4d1632a591a9b8ec7a\",\n      \"package\": \"nonebot-plugin-bilibili-image\",\n      \"version\": \"0.0.2.1\",\n      \"artifact_sha256\": \"a9c165f99d4cf41a2364141050e4646a7223fab3c152aecc2f975739938fec20\",\n      \"size_bytes\": 21341,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"nb-8f23c3f6d65d5dc2d9675316\",\n      \"package\": \"nonebot_plugin_zsmeme\",\n      \"version\": \"0.0.4\",\n      \"artifact_sha256\": \"fc32f126f7ea4e59b48ab42078e7608c6d5af7f67205cad69895cea9c13270d3\",\n      \"size_bytes\": 3971,\n      \"status\": \"verified\"\n    },\n    {\n      \"registry_entry_id\": \"nb-b03603bc7b12912220d59fa0\",\n      \"package\": \"nonebot_plugin_soup\",\n      \"version\": \"1.1.0\",\n      \"artifact_sha256\": \"5e978e4d49fda164666da94e1a15d198a54412255d8340021be605aa9b25ecbd\",\n      \"size_bytes\": 15653,\n      \"status\": \"verified\"\n    }\n  ],\n  \"verified_profile_locks\": 10,\n  \"profile_locks\": [\n    {\n      \"registry_entry_id\": \"ko-4b4932093937d2ef47f09a6c\",\n      \"package\": \"koishi-plugin-iirose-trace\",\n      \"sha256\": \"67a487d8fa466d745a0a70ec63101ecbd2484fa26d9a126bbe2e4d83a82d870d\",\n      \"size_bytes\": 78658,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"ko-68ea4b6fd60ea7b3a207c402\",\n      \"package\": \"koishi-plugin-hjm-server-query\",\n      \"sha256\": \"0899d3a484ae0c5a0f2bad7aad2e473c4e48d7ae60171065ac462483f5a47717\",\n      \"size_bytes\": 76581,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"ko-919bd13715bb892a7a8675e3\",\n      \"package\": \"@deepseaxx/koishi-plugin-subculture-id-tool\",\n      \"sha256\": \"3cf21f863db36bf52a052ce2718d9147788fb464aeefd60817dde34331933a11\",\n      \"size_bytes\": 75901,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"ko-d1c6923c1c0ddff7a16a31bf\",\n      \"package\": \"koishi-plugin-xun-jiangshanfuzhu\",\n      \"sha256\": \"9a57a8d339dc4507d8566decc93947fec16bb8272c2569ec53bfe4b5071e0988\",\n      \"size_bytes\": 75867,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"ko-fcd188bbb6d1c2f93bd5b727\",\n      \"package\": \"koishi-plugin-hjm-server-query-plus\",\n      \"sha256\": \"26cf233d1eb2758d098ad586f6ac9b48787d59bbdaedacf1952cc94c43ed41f8\",\n      \"size_bytes\": 76601,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"nb-250c92c282d77dcf502b9dbf\",\n      \"package\": \"nonebot_plugin_bilichat\",\n      \"sha256\": \"3d344292c41539b5c99007ac38d3bf200221d4cdafe7c48def9c10d6868b7a7e\",\n      \"size_bytes\": 151291,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"nb-5729c6688b584271718b810f\",\n      \"package\": \"nonebot_plugin_kawaii_robot\",\n      \"sha256\": \"f79c89bfca97ef1634035d083a1f3c6009a7e7f0db29b8dcda776fdc3975ca85\",\n      \"size_bytes\": 123135,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"nb-8cfb5e4d1632a591a9b8ec7a\",\n      \"package\": \"nonebot-plugin-bilibili-image\",\n      \"sha256\": \"d26ed6f83576665de59a315f4618a253216c8f9ffcf6cf6356e26477096431dc\",\n      \"size_bytes\": 112972,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"nb-8f23c3f6d65d5dc2d9675316\",\n      \"package\": \"nonebot_plugin_zsmeme\",\n      \"sha256\": \"729fb73ee526ecd99f9c6da84d5f03f155c5d18260c5a7dd65a2156a2d1f820d\",\n      \"size_bytes\": 127474,\n      \"status\": \"verified_source_lock\"\n    },\n    {\n      \"registry_entry_id\": \"nb-b03603bc7b12912220d59fa0\",\n      \"package\": \"nonebot_plugin_soup\",\n      \"sha256\": \"1171aee1fd6bd110177a8c43d0c4975c46672e845caf76ec32ee63aa67f73ead\",\n      \"size_bytes\": 127074,\n      \"status\": \"verified_source_lock\"\n    }\n  ]\n}\n",
+      "output_sha256": "7cfc35cce7e9485bb40af2d87dd6c17a0f8c5ac3178a19ed44c87477b35a6608"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--project",
+        "lab",
+        "--python",
+        "3.12.14",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "lab/tests",
+        "-v"
+      ],
+      "cwd": "/mnt/e/stella/Ligamina-dependabot-20261203",
+      "exit_code": 0,
+      "seconds": 479.89,
+      "output": "test_cached_tarball_size_uses_archive_bytes_not_unpacked_metadata (test_artifacts.ArtifactSelectionTests.test_cached_tarball_size_uses_archive_bytes_not_unpacked_metadata) ... ok\ntest_downloaded_tarball_size_uses_archive_bytes (test_artifacts.ArtifactSelectionTests.test_downloaded_tarball_size_uses_archive_bytes) ... ok\ntest_missing_release_is_not_misreported_as_a_network_failure (test_artifacts.ArtifactSelectionTests.test_missing_release_is_not_misreported_as_a_network_failure) ... ok\ntest_prerelease_is_terminal_and_never_silently_substituted (test_artifacts.ArtifactSelectionTests.test_prerelease_is_terminal_and_never_silently_substituted) ... ok\ntest_registry_digest_is_checked_against_archive_bytes (test_artifacts.ArtifactSelectionTests.test_registry_digest_is_checked_against_archive_bytes) ... ok\ntest_requires_python_mismatch_is_not_replaced_with_another_version (test_artifacts.ArtifactSelectionTests.test_requires_python_mismatch_is_not_replaced_with_another_version) ... ok\ntest_sdist_only_release_is_locked_as_source_build_required (test_artifacts.ArtifactSelectionTests.test_sdist_only_release_is_locked_as_source_build_required) ... ok\ntest_yanked_and_withdrawn_releases_are_distinguished (test_artifacts.ArtifactSelectionTests.test_yanked_and_withdrawn_releases_are_distinguished) ... ok\ntest_claimed_job_runs_native_twice_and_federated_then_finishes_with_fenced_comparison (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_claimed_job_runs_native_twice_and_federated_then_finishes_with_fenced_comparison) ... ok\ntest_finished_queue_result_contains_sanitized_c7_projection (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_finished_queue_result_contains_sanitized_c7_projection) ... ok\ntest_inventory_result_is_sanitized_and_followup_registration_is_restartable (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_inventory_result_is_sanitized_and_followup_registration_is_restartable) ... ok\ntest_restart_reconciles_expired_fenced_lease_before_reclaiming (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_restart_reconciles_expired_fenced_lease_before_reclaiming) ... ok\ntest_spec_factory_replays_the_frozen_scenario_batch_for_native_and_federated (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_spec_factory_replays_the_frozen_scenario_batch_for_native_and_federated) ... ok\ntest_unconfirmed_worker_cleanup_quarantines_job_until_reconciliation_confirms_cleanup (test_astrbot_campaign_execute.AstrBotCampaignExecutorTests.test_unconfirmed_worker_cleanup_quarantines_job_until_reconciliation_confirms_cleanup) ... ok\ntest_comparison_reports_bounded_per_side_error_and_silent_call_counts (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_comparison_reports_bounded_per_side_error_and_silent_call_counts) ... ok\ntest_contract_projection_evaluates_observed_mcp_calls_and_keeps_unstimulated_contracts_unknown (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_contract_projection_evaluates_observed_mcp_calls_and_keeps_unstimulated_contracts_unknown) ... ok\ntest_contract_projection_fails_c7_when_call_exceeds_deadline (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_contract_projection_fails_c7_when_call_exceeds_deadline) ... ok\ntest_contract_projection_fails_c7_when_command_is_unlisted (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_contract_projection_fails_c7_when_command_is_unlisted) ... ok\ntest_empty_command_output_stays_unknown_and_gateway_activity_is_non_equivalent (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_empty_command_output_stays_unknown_and_gateway_activity_is_non_equivalent) ... ok\ntest_equivalent_observations_store_hashes_without_raw_plugin_replies (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_equivalent_observations_store_hashes_without_raw_plugin_replies) ... ok\ntest_native_variance_and_stable_federated_mismatch_remain_distinct (test_astrbot_campaign_execute.AstrBotObservationComparisonTests.test_native_variance_and_stable_federated_mismatch_remain_distinct) ... ok\ntest_patch_run_only_follows_up_selected_commands (test_astrbot_campaign_execute.PatchRunFollowupTests.test_patch_run_only_follows_up_selected_commands) ... ok\ntest_admission_for_another_worker_image_cannot_register_campaign_work (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_admission_for_another_worker_image_cannot_register_campaign_work) ... ok\ntest_in_progress_census_cannot_be_dispatched (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_in_progress_census_cannot_be_dispatched) ... ok\ntest_job_selection_of_a_backfilled_entry_keeps_its_inventory_job (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_job_selection_of_a_backfilled_entry_keeps_its_inventory_job) ... ok\ntest_job_selection_rejects_pairs_the_plan_cannot_produce (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_job_selection_rejects_pairs_the_plan_cannot_produce) ... ok\ntest_job_selection_restricts_the_plan_and_keeps_job_inputs (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_job_selection_restricts_the_plan_and_keeps_job_inputs) ... ok\ntest_plan_fails_closed_on_duplicate_or_artifact_mismatched_census_rows (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_fails_closed_on_duplicate_or_artifact_mismatched_census_rows) ... ok\ntest_plan_identity_changes_when_admitted_docker_environment_changes (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_identity_changes_when_admitted_docker_environment_changes) ... ok\ntest_plan_identity_changes_when_campaign_worker_sources_change (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_identity_changes_when_campaign_worker_sources_change) ... ok\ntest_plan_identity_ignores_sub_gib_memory_drift_after_a_wsl_restart (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_identity_ignores_sub_gib_memory_drift_after_a_wsl_restart) ... ok\ntest_plan_key_is_incremental_for_unchanged_frozen_inputs (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_key_is_incremental_for_unchanged_frozen_inputs) ... ok\ntest_plan_preserves_census_denominator_and_only_queues_passing_observed_commands (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_plan_preserves_census_denominator_and_only_queues_passing_observed_commands) ... ok\ntest_queue_registration_is_fenced_and_idempotent (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_queue_registration_is_fenced_and_idempotent) ... ok\ntest_queue_registration_rejects_repository_local_state (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_queue_registration_rejects_repository_local_state) ... ok\ntest_stale_admission_cannot_register_campaign_work (test_astrbot_campaign_plan.AstrBotCampaignPlanTests.test_stale_admission_cannot_register_campaign_work) ... ok\ntest_archives_without_main_or_with_unsafe_paths_are_terminal (test_astrbot_catalog.AstrBotCatalogTests.test_archives_without_main_or_with_unsafe_paths_are_terminal) ... ok\ntest_metadata_requirements_and_markers_are_read_without_extraction (test_astrbot_catalog.AstrBotCatalogTests.test_metadata_requirements_and_markers_are_read_without_extraction) ... ok\ntest_simple_yaml_reads_scalars_and_lists (test_astrbot_catalog.AstrBotCatalogTests.test_simple_yaml_reads_scalars_and_lists) ... ok\ntest_full_census_cli_plan_preserves_every_frozen_astrbot_identity (test_astrbot_census.AstrBotCensusSelectionTests.test_full_census_cli_plan_preserves_every_frozen_astrbot_identity) ... ok\ntest_full_census_cli_resume_reuses_terminal_entries_and_reconciles_interrupted_attempt (test_astrbot_census.AstrBotCensusSelectionTests.test_full_census_cli_resume_reuses_terminal_entries_and_reconciles_interrupted_attempt) ... ok\ntest_full_census_does_not_retry_an_interrupted_entry_without_cleanup_confirmation (test_astrbot_census.AstrBotCensusSelectionTests.test_full_census_does_not_retry_an_interrupted_entry_without_cleanup_confirmation) ... ok\ntest_full_census_reconciles_failed_plugin_attempt_when_worker_cleanup_is_unknown (test_astrbot_census.AstrBotCensusSelectionTests.test_full_census_reconciles_failed_plugin_attempt_when_worker_cleanup_is_unknown) ... ok\ntest_full_census_report_summarizes_plugin_diagnostics_without_persisting_them (test_astrbot_census.AstrBotCensusSelectionTests.test_full_census_report_summarizes_plugin_diagnostics_without_persisting_them) ... ok\ntest_plugin_directory_follows_astrbot_metadata_name_rule (test_astrbot_census.AstrBotCensusSelectionTests.test_plugin_directory_follows_astrbot_metadata_name_rule) ... ok\ntest_requirement_names_are_normalized_and_runtime_packages_known (test_astrbot_census.AstrBotCensusSelectionTests.test_requirement_names_are_normalized_and_runtime_packages_known) ... ok\ntest_selection_is_deterministic_stratified_and_skips_unfrozen_entries (test_astrbot_census.AstrBotCensusSelectionTests.test_selection_is_deterministic_stratified_and_skips_unfrozen_entries) ... ok\ntest_completed_download_does_not_issue_a_removal (test_astrbot_download_timeout.DependencyDownloadTimeoutTests.test_completed_download_does_not_issue_a_removal) ... ok\ntest_timed_out_download_container_is_removed_before_the_error_propagates (test_astrbot_download_timeout.DependencyDownloadTimeoutTests.test_timed_out_download_container_is_removed_before_the_error_propagates) ... ok\ntest_federated_baseline_is_bound_to_ab05_cases_and_artifact_lock (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_federated_baseline_is_bound_to_ab05_cases_and_artifact_lock) ... ok\ntest_group_subcommands_are_dispatched_with_spaces_as_astrbot_matches_them (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_group_subcommands_are_dispatched_with_spaces_as_astrbot_matches_them) ... ok\ntest_native_worker_does_not_import_ligamina_host_or_bridge (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_native_worker_does_not_import_ligamina_host_or_bridge) ... ok\ntest_oracle_equivalence_accepts_distinct_actor_tokens_only_for_declared_patterns (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_oracle_equivalence_accepts_distinct_actor_tokens_only_for_declared_patterns) ... ok\ntest_reply_projection_preserves_event_step_and_call_order (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_reply_projection_preserves_event_step_and_call_order) ... ok\ntest_runtime_archive_is_bound_to_manifest_and_lock (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_runtime_archive_is_bound_to_manifest_and_lock) ... ok\ntest_runtime_manifest_binds_lock_and_complete_site_tree (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_runtime_manifest_binds_lock_and_complete_site_tree) ... ok\ntest_surrogate_escaped_emoji_in_plugin_replies_cannot_discard_the_observation (test_astrbot_native_tool_campaign.AstrBotNativeToolCampaignTests.test_surrogate_escaped_emoji_in_plugin_replies_cannot_discard_the_observation) ... ok\ntest_federated_host_sees_dependencies_without_shadowing_the_standard_library (test_astrbot_plugin_dependency_path.PluginDependencyPathTests.test_federated_host_sees_dependencies_without_shadowing_the_standard_library) ... ok\ntest_native_side_appends_installed_plugin_dependencies_after_the_standard_library (test_astrbot_plugin_dependency_path.PluginDependencyPathTests.test_native_side_appends_installed_plugin_dependencies_after_the_standard_library) ... ok\ntest_archive_requires_selected_version_metadata_and_both_profile_locks (test_astrbot_runtime_profiles.AstrBotRuntimeProfileTests.test_archive_requires_selected_version_metadata_and_both_profile_locks) ... ok\ntest_default_still_names_historical_lock_and_new_profile_is_separate (test_astrbot_runtime_profiles.AstrBotRuntimeProfileTests.test_default_still_names_historical_lock_and_new_profile_is_separate) ... ok\ntest_new_native_profile_refuses_old_federated_evidence_and_image_drift (test_astrbot_runtime_profiles.AstrBotRuntimeProfileTests.test_new_native_profile_refuses_old_federated_evidence_and_image_drift) ... ok\ntest_attempts_pass_only_on_exact_replies_patterns_and_silence (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_attempts_pass_only_on_exact_replies_patterns_and_silence) ... ok\ntest_citations_are_checked_against_the_frozen_archive (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_citations_are_checked_against_the_frozen_archive) ... ok\ntest_federated_bundle_contains_the_complete_astrbot_worker_package (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_federated_bundle_contains_the_complete_astrbot_worker_package) ... ok\ntest_oracle_drift_and_source_drift_are_rejected (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_oracle_drift_and_source_drift_are_rejected) ... ok\ntest_phase4_and_campaign_source_lists_cover_every_host_worker_import (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_phase4_and_campaign_source_lists_cover_every_host_worker_import) ... ok\ntest_tool_names_match_the_core_rule (test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_tool_names_match_the_core_rule) ... ok\ntest_federated_tool_side_reads_fenced_request_from_worker_stdin (test_astrbot_worker_stdin.AstrBotWorkerStdinTests.test_federated_tool_side_reads_fenced_request_from_worker_stdin) ... ok\ntest_native_tool_side_reads_fenced_request_from_worker_stdin (test_astrbot_worker_stdin.AstrBotWorkerStdinTests.test_native_tool_side_reads_fenced_request_from_worker_stdin) ... ok\ntest_changed_artifact_binding_is_rejected (test_automation_behavior.BehaviorSuiteTests.test_changed_artifact_binding_is_rejected) ... ok\ntest_duplicate_entry_and_removed_required_case_fail_closed (test_automation_behavior.BehaviorSuiteTests.test_duplicate_entry_and_removed_required_case_fail_closed) ... ok\ntest_frozen_suite_binds_twenty_entries_and_four_legacy_versions (test_automation_behavior.BehaviorSuiteTests.test_frozen_suite_binds_twenty_entries_and_four_legacy_versions) ... ok\ntest_missing_isolation_case_fails_schema_validation (test_automation_behavior.BehaviorSuiteTests.test_missing_isolation_case_fails_schema_validation) ... ok\ntest_clean_checkout_reuses_frozen_cache_verification_only_for_matching_lock (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_clean_checkout_reuses_frozen_cache_verification_only_for_matching_lock) ... ok\ntest_full_double_platform_denominator_and_three_attempt_slots_are_accounted (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_full_double_platform_denominator_and_three_attempt_slots_are_accounted) ... ok\ntest_present_cache_mismatch_does_not_match_frozen_verification (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_present_cache_mismatch_does_not_match_frozen_verification) ... ok\ntest_profile_lock_identities_are_stable_when_cache_is_not_present (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_profile_lock_identities_are_stable_when_cache_is_not_present) ... ok\ntest_report_keeps_behavior_compatibility_not_evaluated (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_report_keeps_behavior_compatibility_not_evaluated) ... ok\ntest_unrunnable_positions_are_blocked_and_never_claim_worker_cleanup (test_automation_behavior_campaign.BehaviorCampaignAccountingTests.test_unrunnable_positions_are_blocked_and_never_claim_worker_cleanup) ... ok\ntest_adapter_is_required_for_executable_case (test_automation_behavior_v2.BehaviorV2ContractTests.test_adapter_is_required_for_executable_case) ... ok\ntest_event_is_required_for_executable_case (test_automation_behavior_v2.BehaviorV2ContractTests.test_event_is_required_for_executable_case) ... ok\ntest_golden_suite_preserves_all_v1_identities_and_is_explicitly_blocked (test_automation_behavior_v2.BehaviorV2ContractTests.test_golden_suite_preserves_all_v1_identities_and_is_explicitly_blocked) ... ok\ntest_oracle_is_required_for_executable_case (test_automation_behavior_v2.BehaviorV2ContractTests.test_oracle_is_required_for_executable_case) ... ok\ntest_p402_four_sample_suite_preserves_identities_and_has_twelve_reviewed_cases (test_automation_behavior_v2.BehaviorV2ContractTests.test_p402_four_sample_suite_preserves_identities_and_has_twelve_reviewed_cases) ... ok\ntest_p402_help_config_is_limited_to_reviewed_values (test_automation_behavior_v2.BehaviorV2ContractTests.test_p402_help_config_is_limited_to_reviewed_values) ... ok\ntest_private_onebot_conversation_id_must_match_actor_id (test_automation_behavior_v2.BehaviorV2ContractTests.test_private_onebot_conversation_id_must_match_actor_id) ... ok\ntest_profile_hash_must_match_the_frozen_lock (test_automation_behavior_v2.BehaviorV2ContractTests.test_profile_hash_must_match_the_frozen_lock) ... ok\ntest_reviewed_roll_candidate_has_session_interleaving_oracle_and_old_candidate_stays_blocked (test_automation_behavior_v2.BehaviorV2ContractTests.test_reviewed_roll_candidate_has_session_interleaving_oracle_and_old_candidate_stays_blocked) ... ok\ntest_setup_is_required_for_executable_case (test_automation_behavior_v2.BehaviorV2ContractTests.test_setup_is_required_for_executable_case) ... ok\ntest_scope_or_timestamp_mismatch_fails_clock_probe (test_automation_behavior_v2.CapabilityProbeAggregationTests.test_scope_or_timestamp_mismatch_fails_clock_probe) ... ok\ntest_storage_and_clock_require_all_fresh_side_observations (test_automation_behavior_v2.CapabilityProbeAggregationTests.test_storage_and_clock_require_all_fresh_side_observations) ... ok\ntest_node_failure_summary_keeps_exception_without_runtime_footer (test_automation_behavior_v2.WorkerDiagnosticTests.test_node_failure_summary_keeps_exception_without_runtime_footer) ... ok\ntest_python_traceback_summary_keeps_bounded_source_frames (test_automation_behavior_v2.WorkerDiagnosticTests.test_python_traceback_summary_keeps_bounded_source_frames) ... ok\ntest_structured_federated_failure_summary_omits_event_payload (test_automation_behavior_v2.WorkerDiagnosticTests.test_structured_federated_failure_summary_omits_event_payload) ... ok\ntest_summary_keeps_failure_context_and_scrubs_values_and_worker_paths (test_automation_behavior_v2.WorkerDiagnosticTests.test_summary_keeps_failure_context_and_scrubs_values_and_worker_paths) ... ok\ntest_backend_breaker_opens_immediately_and_requires_three_sentinels (test_automation_dispatcher.AutomationDispatchTests.test_backend_breaker_opens_immediately_and_requires_three_sentinels) ... ok\ntest_dispatch_pool_interrupts_after_backend_loss_and_resumes_without_lost_leases (test_automation_dispatcher.AutomationDispatchTests.test_dispatch_pool_interrupts_after_backend_loss_and_resumes_without_lost_leases) ... ok\ntest_dispatch_pool_rejects_more_than_two_workers (test_automation_dispatcher.AutomationDispatchTests.test_dispatch_pool_rejects_more_than_two_workers) ... ok\ntest_dispatch_pool_runs_up_to_two_workers_and_drains_the_queue (test_automation_dispatcher.AutomationDispatchTests.test_dispatch_pool_runs_up_to_two_workers_and_drains_the_queue) ... ok\ntest_dispatcher_commits_with_claim_token_and_backend_result (test_automation_dispatcher.AutomationDispatchTests.test_dispatcher_commits_with_claim_token_and_backend_result) ... ok\ntest_dispatcher_renews_lease_during_a_long_running_worker (test_automation_dispatcher.AutomationDispatchTests.test_dispatcher_renews_lease_during_a_long_running_worker) ... ok\ntest_docker_reconciler_fails_closed_when_label_identity_does_not_match (test_automation_dispatcher.AutomationDispatchTests.test_docker_reconciler_fails_closed_when_label_identity_does_not_match) ... ok\ntest_docker_reconciler_removes_only_exact_generation_labels (test_automation_dispatcher.AutomationDispatchTests.test_docker_reconciler_removes_only_exact_generation_labels) ... ok\ntest_expired_fenced_lease_stays_interrupted_until_cleanup_evidence (test_automation_dispatcher.AutomationDispatchTests.test_expired_fenced_lease_stays_interrupted_until_cleanup_evidence) ... ok\ntest_host_lock_rejects_a_second_linux_controller (test_automation_dispatcher.AutomationDispatchTests.test_host_lock_rejects_a_second_linux_controller) ... ok\ntest_resume_reconciles_expired_lease_before_reopening_claims (test_automation_dispatcher.AutomationDispatchTests.test_resume_reconciles_expired_lease_before_reopening_claims) ... ok\ntest_run_reconciliation_connects_exact_queue_attempt_and_preserves_quarantine (test_automation_dispatcher.AutomationDispatchTests.test_run_reconciliation_connects_exact_queue_attempt_and_preserves_quarantine) ... ok\ntest_worker_spec_emits_generation_scoped_docker_labels (test_automation_dispatcher.AutomationDispatchTests.test_worker_spec_emits_generation_scoped_docker_labels) ... ok\ntest_crlf_checkout_matches_lf_digest (test_automation_evidence_hash.EvidenceHashTests.test_crlf_checkout_matches_lf_digest) ... ok\ntest_invalid_utf8_and_isolated_carriage_return_do_not_match (test_automation_evidence_hash.EvidenceHashTests.test_invalid_utf8_and_isolated_carriage_return_do_not_match) ... ok\ntest_lf_checkout_matches_crlf_digest (test_automation_evidence_hash.EvidenceHashTests.test_lf_checkout_matches_crlf_digest) ... ok\ntest_text_changes_do_not_match (test_automation_evidence_hash.EvidenceHashTests.test_text_changes_do_not_match) ... ok\ntest_federated_result_without_core_host_trace_fails_closed (test_automation_execution.AutomationExecutionTests.test_federated_result_without_core_host_trace_fails_closed) ... ok\ntest_fixture_context_cannot_forward_oracle_material_to_runner (test_automation_execution.AutomationExecutionTests.test_fixture_context_cannot_forward_oracle_material_to_runner) ... ok\ntest_identical_wrong_behavior_on_both_paths_fails_independent_oracle (test_automation_execution.AutomationExecutionTests.test_identical_wrong_behavior_on_both_paths_fails_independent_oracle) ... ok\ntest_missing_expected_case_fails_before_any_harness_starts (test_automation_execution.AutomationExecutionTests.test_missing_expected_case_fails_before_any_harness_starts) ... ok\ntest_pair_checks_binding_oracle_cleanup_independent_workspaces_and_core_host_trace (test_automation_execution.AutomationExecutionTests.test_pair_checks_binding_oracle_cleanup_independent_workspaces_and_core_host_trace) ... ok\ntest_v2_fixture_forwards_dispatch_contract_but_not_oracle_and_checks_both_sides (test_automation_execution.AutomationExecutionTests.test_v2_fixture_forwards_dispatch_contract_but_not_oracle_and_checks_both_sides) ... ok\ntest_wrong_binding_and_unconfirmed_cleanup_fail (test_automation_execution.AutomationExecutionTests.test_wrong_binding_and_unconfirmed_cleanup_fail) ... ok\ntest_denominators_are_independently_reconciled (test_automation_gate_audit.GateAuditTests.test_denominators_are_independently_reconciled) ... ok\ntest_evidence_manifest_records_hashes_for_all_sources (test_automation_gate_audit.GateAuditTests.test_evidence_manifest_records_hashes_for_all_sources) ... ok\ntest_five_gates_are_separately_ruled_and_do_not_expand_support (test_automation_gate_audit.GateAuditTests.test_five_gates_are_separately_ruled_and_do_not_expand_support) ... ok\ntest_matrix_has_every_unique_affected_unit_and_terminal_status (test_automation_gate_audit.GateAuditTests.test_matrix_has_every_unique_affected_unit_and_terminal_status) ... ok\ntest_admission_fingerprint_must_match_current_environment (test_automation_health.LinuxAdmissionTests.test_admission_fingerprint_must_match_current_environment) ... ok\ntest_benign_probe_worker_overrides_application_entrypoint (test_automation_health.LinuxAdmissionTests.test_benign_probe_worker_overrides_application_entrypoint) ... ok\ntest_missing_docker_backend_blocks_claims (test_automation_health.LinuxAdmissionTests.test_missing_docker_backend_blocks_claims) ... ok\ntest_missing_meminfo_is_reported_as_unavailable (test_automation_health.LinuxAdmissionTests.test_missing_meminfo_is_reported_as_unavailable) ... ok\ntest_pinned_image_override_binds_probe_and_local_image_identity (test_automation_health.LinuxAdmissionTests.test_pinned_image_override_binds_probe_and_local_image_identity) ... ok\ntest_preflight_cli_passes_explicit_worker_image_to_admission (test_automation_health.LinuxAdmissionTests.test_preflight_cli_passes_explicit_worker_image_to_admission) ... {\"status\": \"admitted\", \"output\": \"/tmp/p3-cli-override-p4fet5ps/admission.json\", \"reason_codes\": [], \"environment_fingerprint\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"}\nok\ntest_probe_report_does_not_pass_when_cleanup_is_unconfirmed (test_automation_health.LinuxAdmissionTests.test_probe_report_does_not_pass_when_cleanup_is_unconfirmed) ... ok\ntest_worker_image_override_must_be_digest_pinned (test_automation_health.LinuxAdmissionTests.test_worker_image_override_must_be_digest_pinned) ... ok\ntest_attempt_slot_ids_are_stable_and_distinct (test_automation_phase4_p402.Phase4P402CampaignTests.test_attempt_slot_ids_are_stable_and_distinct) ... ok\ntest_behavior_runtime_image_is_digest_pinned_separately_from_worker_admission (test_automation_phase4_p402.Phase4P402CampaignTests.test_behavior_runtime_image_is_digest_pinned_separately_from_worker_admission) ... ok\ntest_behavior_runtime_image_rejects_mutable_tags (test_automation_phase4_p402.Phase4P402CampaignTests.test_behavior_runtime_image_rejects_mutable_tags) ... ok\ntest_cleanup_uncertainty_is_unknown_and_not_a_behavior_failure (test_automation_phase4_p402.Phase4P402CampaignTests.test_cleanup_uncertainty_is_unknown_and_not_a_behavior_failure) ... ok\ntest_failure_domain_rollup_keeps_plugin_compatibility_distinct (test_automation_phase4_p402.Phase4P402CampaignTests.test_failure_domain_rollup_keeps_plugin_compatibility_distinct) ... ok\ntest_pair_oracle_mismatch_with_confirmed_cleanup_is_failed (test_automation_phase4_p402.Phase4P402CampaignTests.test_pair_oracle_mismatch_with_confirmed_cleanup_is_failed) ... ok\ntest_plugin_load_failure_is_attributed_to_plugin_compatibility (test_automation_phase4_p402.Phase4P402CampaignTests.test_plugin_load_failure_is_attributed_to_plugin_compatibility) ... ok\ntest_executor_inherits_images_from_the_verified_p3_linux_run (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_executor_inherits_images_from_the_verified_p3_linux_run) ... ok\ntest_executor_rejects_archive_size_override_not_bound_to_p3_evidence (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_executor_rejects_archive_size_override_not_bound_to_p3_evidence) ... ok\ntest_executor_rejects_stale_worker_image_digest (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_executor_rejects_stale_worker_image_digest) ... ok\ntest_frozen_manifest_covers_exact_53_parent_unknowns_and_77_linux_attempts (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_frozen_manifest_covers_exact_53_parent_unknowns_and_77_linux_attempts) ... ok\ntest_linux_recovery_requires_exactly_one_bounded_new_attempt (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_linux_recovery_requires_exactly_one_bounded_new_attempt) ... ok\ntest_missing_parent_unknown_cannot_be_rebalanced (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_missing_parent_unknown_cannot_be_rebalanced) ... ok\ntest_outer_reconciliation_is_not_applicable_without_a_claimed_queue (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_outer_reconciliation_is_not_applicable_without_a_claimed_queue) ... ok\ntest_parent_attempt_digest_cannot_be_replaced (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_parent_attempt_digest_cannot_be_replaced) ... ok\ntest_remaining_executor_can_continue_a_later_interrupted_selection (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_remaining_executor_can_continue_a_later_interrupted_selection) ... ok\ntest_remaining_executor_rejects_previous_not_run_set_replacement (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_remaining_executor_rejects_previous_not_run_set_replacement) ... ok\ntest_remaining_executor_selects_only_prior_not_run_identities (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_remaining_executor_selects_only_prior_not_run_identities) ... ok\ntest_retry_budget_is_bounded_to_one_new_attempt (test_automation_phase4_p403.Phase4P403RecoveryManifestTests.test_retry_budget_is_bounded_to_one_new_attempt) ... ok\ntest_parent_text_hash_accepts_line_ending_conversion_but_rejects_content_changes (test_automation_phase4_p403.Phase4P403TextHashTests.test_parent_text_hash_accepts_line_ending_conversion_but_rejects_content_changes) ... ok\ntest_recovery_report_seal_excludes_a_stale_embedded_digest (test_automation_phase4_p403.Phase4P403TextHashTests.test_recovery_report_seal_excludes_a_stale_embedded_digest) ... ok\ntest_affected_linux_manifest_covers_the_full_locked_p301_selection (test_automation_recovery.RecoveryPilotManifestTests.test_affected_linux_manifest_covers_the_full_locked_p301_selection) ... ok\ntest_archive_size_overrides_are_bound_to_a_new_pilot_identity (test_automation_recovery.RecoveryPilotManifestTests.test_archive_size_overrides_are_bound_to_a_new_pilot_identity) ... ok\ntest_cleanup_reconciliation_confirmation_is_retained_separately_from_stage_status (test_automation_recovery.RecoveryPilotManifestTests.test_cleanup_reconciliation_confirmation_is_retained_separately_from_stage_status) ... ok\ntest_cleanup_stage_requires_worker_cleanup_evidence (test_automation_recovery.RecoveryPilotManifestTests.test_cleanup_stage_requires_worker_cleanup_evidence) ... ok\ntest_cleanup_stage_uses_confirmed_reconciliation_when_worker_probe_is_missing (test_automation_recovery.RecoveryPilotManifestTests.test_cleanup_stage_uses_confirmed_reconciliation_when_worker_probe_is_missing) ... ok\ntest_linux_recovery_pilot_is_frozen_per_ecosystem_with_failed_controls (test_automation_recovery.RecoveryPilotManifestTests.test_linux_recovery_pilot_is_frozen_per_ecosystem_with_failed_controls) ... ok\ntest_malformed_worker_probe_remains_unknown_instead_of_aborting_projection (test_automation_recovery.RecoveryPilotManifestTests.test_malformed_worker_probe_remains_unknown_instead_of_aborting_projection) ... ok\ntest_manifest_rejects_tampered_identity_and_rebalanced_denominator (test_automation_recovery.RecoveryPilotManifestTests.test_manifest_rejects_tampered_identity_and_rebalanced_denominator) ... ok\ntest_missing_frozen_cache_inputs_are_reported_as_blockers (test_automation_recovery.RecoveryPilotManifestTests.test_missing_frozen_cache_inputs_are_reported_as_blockers) ... ok\ntest_missing_pilot_worker_image_fails_before_dispatch (test_automation_recovery.RecoveryPilotManifestTests.test_missing_pilot_worker_image_fails_before_dispatch) ... ok\ntest_non_cleanup_stage_does_not_report_cleanup_as_unconfirmed (test_automation_recovery.RecoveryPilotManifestTests.test_non_cleanup_stage_does_not_report_cleanup_as_unconfirmed) ... ok\ntest_pilot_worker_image_preflight_checks_exact_digest_ids (test_automation_recovery.RecoveryPilotManifestTests.test_pilot_worker_image_preflight_checks_exact_digest_ids) ... ok\ntest_probe_semantics_version_is_part_of_the_campaign_identity (test_automation_recovery.RecoveryPilotManifestTests.test_probe_semantics_version_is_part_of_the_campaign_identity) ... ok\ntest_v3_manifest_freezes_core_only_host_service_profiles_per_koishi_entry (test_automation_recovery.RecoveryPilotManifestTests.test_v3_manifest_freezes_core_only_host_service_profiles_per_koishi_entry) ... ok\ntest_v3_manifest_rejects_modified_host_service_profile (test_automation_recovery.RecoveryPilotManifestTests.test_v3_manifest_rejects_modified_host_service_profile) ... ok\ntest_worker_timeout_is_part_of_the_campaign_identity (test_automation_recovery.RecoveryPilotManifestTests.test_worker_timeout_is_part_of_the_campaign_identity) ... ok\ntest_minimal_fixture_is_schema_valid (test_automation_selection.AutomationManifestTests.test_minimal_fixture_is_schema_valid) ... ok\ntest_old_and_new_snapshot_identity_cannot_be_merged (test_automation_selection.AutomationManifestTests.test_old_and_new_snapshot_identity_cannot_be_merged) ... ok\ntest_s211_full_source_recomputes_stage_selection (test_automation_selection.AutomationManifestTests.test_s211_full_source_recomputes_stage_selection) ... ok\ntest_validator_rejects_duplicate_missing_tampered_and_cross_identity_rows (test_automation_selection.AutomationManifestTests.test_validator_rejects_duplicate_missing_tampered_and_cross_identity_rows) ... ok\ntest_both_native_host_profiles_are_present (test_baselines.StockBaselineSourceTests.test_both_native_host_profiles_are_present) ... ok\ntest_koishi_artifact_fingerprint_supports_sha256_and_sri (test_baselines.StockBaselineSourceTests.test_koishi_artifact_fingerprint_supports_sha256_and_sri) ... ok\ntest_linux_profile_cleanup_removes_host_owned_staging_without_docker (test_baselines.StockBaselineSourceTests.test_linux_profile_cleanup_removes_host_owned_staging_without_docker) ... ok\ntest_native_baseline_sources_do_not_import_ligamina_bridge (test_baselines.StockBaselineSourceTests.test_native_baseline_sources_do_not_import_ligamina_bridge) ... ok\ntest_recipe_helpers_import_without_lab_schema_dependencies (test_baselines.StockBaselineSourceTests.test_recipe_helpers_import_without_lab_schema_dependencies) ... ok\ntest_registry_proxy_is_scoped_to_host_resolver_environment (test_baselines.StockBaselineSourceTests.test_registry_proxy_is_scoped_to_host_resolver_environment) ... ok\ntest_s205_node_install_only_allows_root_declared_remote_artifacts (test_baselines.StockBaselineSourceTests.test_s205_node_install_only_allows_root_declared_remote_artifacts) ... ok\ntest_s205_profile_copy_excludes_temporary_installer_caches (test_baselines.StockBaselineSourceTests.test_s205_profile_copy_excludes_temporary_installer_caches) ... ok\ntest_s205_worker_closure_includes_recipe_helpers (test_baselines.StockBaselineSourceTests.test_s205_worker_closure_includes_recipe_helpers) ... ok\ntest_worker_bootstrap_uses_read_only_input_and_writable_workspace (test_baselines.StockBaselineSourceTests.test_worker_bootstrap_uses_read_only_input_and_writable_workspace) ... ok\ntest_positive_fixture_is_valid_and_negative_fixture_is_rejected (test_capability_inventory.CapabilityInventoryTests.test_positive_fixture_is_valid_and_negative_fixture_is_rejected) ... ok\ntest_scan_refuses_a_mismatched_artifact_hash (test_capability_inventory.CapabilityInventoryTests.test_scan_refuses_a_mismatched_artifact_hash) ... ok\ntest_static_scan_finds_python_and_javascript_literals_without_importing (test_capability_inventory.CapabilityInventoryTests.test_static_scan_finds_python_and_javascript_literals_without_importing) ... ok\ntest_empty_and_malformed_official_sources_are_rejected (test_catalog.CatalogSnapshotTests.test_empty_and_malformed_official_sources_are_rejected) ... ok\ntest_empty_http_200_is_not_treated_as_an_empty_catalog (test_catalog.CatalogSnapshotTests.test_empty_http_200_is_not_treated_as_an_empty_catalog) ... ok\ntest_http_429_honors_retry_after_and_retries_without_empty_success (test_catalog.CatalogSnapshotTests.test_http_429_honors_retry_after_and_retries_without_empty_success) ... ok\ntest_koishi_official_membership_comes_from_page_not_verified_flag (test_catalog.CatalogSnapshotTests.test_koishi_official_membership_comes_from_page_not_verified_flag) ... ok\ntest_koishi_total_mismatch_rejects_a_missing_page_or_partial_snapshot (test_catalog.CatalogSnapshotTests.test_koishi_total_mismatch_rejects_a_missing_page_or_partial_snapshot) ... ok\ntest_nonebot_duplicates_are_preserved_and_official_subset_is_explicit (test_catalog.CatalogSnapshotTests.test_nonebot_duplicates_are_preserved_and_official_subset_is_explicit) ... ok\ntest_raw_tampering_fails_integrity_verification (test_catalog.CatalogSnapshotTests.test_raw_tampering_fails_integrity_verification) ... ok\ntest_snapshot_change_and_source_switch_are_recorded_without_collapsing_entries (test_catalog.CatalogSnapshotTests.test_snapshot_change_and_source_switch_are_recorded_without_collapsing_entries) ... ok\ntest_snapshot_preserves_raw_bytes_and_offline_verification_recomputes_denominator (test_catalog.CatalogSnapshotTests.test_snapshot_preserves_raw_bytes_and_offline_verification_recomputes_denominator) ... ok\ntest_catalog_plan_persists_expected_stage_graph_and_resumes_idempotently (test_catalog_run.CatalogRunPlanTests.test_catalog_plan_persists_expected_stage_graph_and_resumes_idempotently) ... ok\ntest_existing_run_identity_cannot_reuse_different_profile_cache_inputs (test_catalog_run.CatalogRunPlanTests.test_existing_run_identity_cannot_reuse_different_profile_cache_inputs) ... ok\ntest_fast_snapshot_preflight_checks_raw_and_frozen_hashes_and_denominator (test_catalog_run.CatalogRunPlanTests.test_fast_snapshot_preflight_checks_raw_and_frozen_hashes_and_denominator) ... ok\ntest_load_catalog_units_binds_both_os_locks_and_unmapped_labels (test_catalog_run.CatalogRunPlanTests.test_load_catalog_units_binds_both_os_locks_and_unmapped_labels) ... ok\ntest_load_catalog_units_can_bind_a_separate_profile_lock_without_mutating_snapshot (test_catalog_run.CatalogRunPlanTests.test_load_catalog_units_can_bind_a_separate_profile_lock_without_mutating_snapshot) ... ok\ntest_platform_independent_koishi_tarball_is_bound_to_both_os_units (test_catalog_run.CatalogRunPlanTests.test_platform_independent_koishi_tarball_is_bound_to_both_os_units) ... ok\ntest_shard_syntax_rejects_out_of_range_and_non_integer_values (test_catalog_run.CatalogRunPlanTests.test_shard_syntax_rejects_out_of_range_and_non_integer_values) ... ok\ntest_snapshot_lock_mismatch_and_resume_of_missing_run_fail_closed (test_catalog_run.CatalogRunPlanTests.test_snapshot_lock_mismatch_and_resume_of_missing_run_fail_closed) ... ok\ntest_aggregate_closes_both_os_and_keeps_per_plugin_report (test_census.CensusAggregateTests.test_aggregate_closes_both_os_and_keeps_per_plugin_report) ... ok\ntest_census_stores_native_install_and_cleanup_separately (test_census.CensusQueueTests.test_census_stores_native_install_and_cleanup_separately) ... ok\ntest_windows_nonebot_app_control_is_unknown_and_does_not_claim_cleanup (test_census.CensusQueueTests.test_windows_nonebot_app_control_is_unknown_and_does_not_claim_cleanup) ... ok\ntest_worker_cleanup_confirmation_closes_cleanup_without_plugin_protocol (test_census.CensusQueueTests.test_worker_cleanup_confirmation_closes_cleanup_without_plugin_protocol) ... ok\ntest_worker_cleanup_confirmation_false_stays_unknown_without_protocol (test_census.CensusQueueTests.test_worker_cleanup_confirmation_false_stays_unknown_without_protocol) ... ok\ntest_both_paths_producing_the_same_wrong_recipient_still_fail (test_compare.CompareTest.test_both_paths_producing_the_same_wrong_recipient_still_fail) ... ok\ntest_duplicate_reply_and_lost_message_segment_are_detected (test_compare.CompareTest.test_duplicate_reply_and_lost_message_segment_are_detected) ... ok\ntest_environment_mismatch_and_residual_host_state_fail (test_compare.CompareTest.test_environment_mismatch_and_residual_host_state_fail) ... ok\ntest_extended_environment_fingerprints_are_checked (test_compare.CompareTest.test_extended_environment_fingerprints_are_checked) ... ok\ntest_matching_expected_results_pass_even_when_trace_ids_differ (test_compare.CompareTest.test_matching_expected_results_pass_even_when_trace_ids_differ) ... ok\ntest_wrong_recipient_on_one_side_fails_expectation_and_equivalence (test_compare.CompareTest.test_wrong_recipient_on_one_side_fails_expectation_and_equivalence) ... ok\ntest_build_is_deterministic_and_valid (test_compat_matrix.CompatibilityMatrixTests.test_build_is_deterministic_and_valid) ... ok\ntest_committed_matrix_is_current (test_compat_matrix.CompatibilityMatrixTests.test_committed_matrix_is_current) ... {\"check\": \"ok\", \"entries\": 8961, \"sources\": 539}\nok\ntest_every_catalog_entry_is_present_once (test_compat_matrix.CompatibilityMatrixTests.test_every_catalog_entry_is_present_once) ... ok\ntest_every_decided_claim_cites_hashed_evidence (test_compat_matrix.CompatibilityMatrixTests.test_every_decided_claim_cites_hashed_evidence) ... ok\ntest_known_claims_match_their_acceptance_reports (test_compat_matrix.CompatibilityMatrixTests.test_known_claims_match_their_acceptance_reports) ... ok\ntest_load_has_exactly_one_result_per_platform_for_censused_ecosystems (test_compat_matrix.CompatibilityMatrixTests.test_load_has_exactly_one_result_per_platform_for_censused_ecosystems) ... ok\ntest_p403_recoveries_annotate_without_changing_the_p3_verdict (test_compat_matrix.CompatibilityMatrixTests.test_p403_recoveries_annotate_without_changing_the_p3_verdict) ... ok\ntest_tampered_evidence_hash_and_invalid_values_are_rejected (test_compat_matrix.CompatibilityMatrixTests.test_tampered_evidence_hash_and_invalid_values_are_rejected) ... ok\ntest_astrbot_denominator_covers_every_frozen_entry_and_every_job (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_astrbot_denominator_covers_every_frozen_entry_and_every_job) ... ok\ntest_build_is_deterministic_and_valid (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_build_is_deterministic_and_valid) ... ok\ntest_changed_evidence_or_outcomes_fail_validation (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_changed_evidence_or_outcomes_fail_validation) ... ok\ntest_check_fails_when_any_evidence_file_changes (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_check_fails_when_any_evidence_file_changes) ... compatibility matrix v2 is stale: outputs/compat/compatibility-matrix-v2.json (run python -m lab.compat_matrix_v2 build)\nok\ntest_committed_matrix_is_current (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_committed_matrix_is_current) ... {\"check\": \"ok\", \"entries\": 3383, \"sources\": 11}\nok\ntest_every_claim_cites_hashed_evidence_and_a_scope (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_every_claim_cites_hashed_evidence_and_a_scope) ... ok\ntest_markdown_is_an_evidence_index_not_a_support_list (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_markdown_is_an_evidence_index_not_a_support_list) ... ok\ntest_pilot_cohort_matches_the_accepted_p7_04_summary (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_pilot_cohort_matches_the_accepted_p7_04_summary) ... ok\ntest_unknown_and_nondeterministic_are_never_promoted (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_unknown_and_nondeterministic_are_never_promoted) ... ok\ntest_v1_is_bound_by_hash_and_left_unchanged (test_compat_matrix_v2.CompatibilityMatrixV2Tests.test_v1_is_bound_by_hash_and_left_unchanged) ... {\"check\": \"ok\", \"entries\": 8961, \"sources\": 539}\nok\ntest_legacy_observation_keeps_its_text_projection (test_federated_baseline.FederatedOperationObservationTests.test_legacy_observation_keeps_its_text_projection) ... ok\ntest_source_bound_observation_preserves_forward_nodes_and_nested_segments (test_federated_baseline.FederatedOperationObservationTests.test_source_bound_observation_preserves_forward_nodes_and_nested_segments) ... ok\ntest_missing_sample_annotation_fails_closed (test_inventory_quality.InventoryQualityTests.test_missing_sample_annotation_fails_closed) ... ok\ntest_report_binds_annotations_and_computes_plugin_presence_metrics (test_inventory_quality.InventoryQualityTests.test_report_binds_annotations_and_computes_plugin_presence_metrics) ... ok\ntest_hash_rank_is_stable_for_the_same_registry_identity (test_inventory_samples.InventorySampleSelectionTests.test_hash_rank_is_stable_for_the_same_registry_identity) ... ok\ntest_hash_ranked_selection_is_order_independent_and_seed_bound (test_inventory_samples.InventorySampleSelectionTests.test_hash_ranked_selection_is_order_independent_and_seed_bound) ... ok\ntest_group_forward_api_projects_native_message_segments (test_native_runner.NativeOneBotApiRecorderTests.test_group_forward_api_projects_native_message_segments) ... ok\ntest_group_forward_api_records_ordered_typed_nodes (test_native_runner.NativeOneBotApiRecorderTests.test_group_forward_api_records_ordered_typed_nodes) ... ok\ntest_invalid_forward_inputs_fail_without_recording_operations (test_native_runner.NativeOneBotApiRecorderTests.test_invalid_forward_inputs_fail_without_recording_operations) ... ok\ntest_context_is_passed_but_caller_secrets_are_not_inherited (test_native_runner.NativeRunnerTests.test_context_is_passed_but_caller_secrets_are_not_inherited) ... ok\ntest_harness_environment_includes_only_source_bound_fixture_ca (test_native_runner.NativeRunnerTests.test_harness_environment_includes_only_source_bound_fixture_ca) ... ok\ntest_harness_gets_only_stimulus_and_logs_stay_out_of_json_stdout (test_native_runner.NativeRunnerTests.test_harness_gets_only_stimulus_and_logs_stay_out_of_json_stdout) ... ok\ntest_missing_harness_is_reported_as_environment_missing (test_native_runner.NativeRunnerTests.test_missing_harness_is_reported_as_environment_missing) ... ok\ntest_probe_observation_returns_bound_source_events (test_native_runner.NativeRunnerTests.test_probe_observation_returns_bound_source_events) ... ok\ntest_runner_executes_two_isolated_modes_and_accepts_the_fixture_case (test_native_runner.NativeRunnerTests.test_runner_executes_two_isolated_modes_and_accepts_the_fixture_case) ... ok\ntest_runner_rejects_identical_wrong_behavior_and_single_side_mutations (test_native_runner.NativeRunnerTests.test_runner_rejects_identical_wrong_behavior_and_single_side_mutations) ... ok\ntest_timeout_preserves_bounded_stderr_for_worker_diagnostics (test_native_runner.NativeRunnerTests.test_timeout_preserves_bounded_stderr_for_worker_diagnostics) ... ok\ntest_fixed_clock_preserves_explicit_dates_and_controls_current_time (test_node_determinism.NodeDeterminismTests.test_fixed_clock_preserves_explicit_dates_and_controls_current_time) ... ok\ntest_harness_environment_binds_the_scenario_fixed_clock (test_node_determinism.NodeDeterminismTests.test_harness_environment_binds_the_scenario_fixed_clock) ... ok\ntest_invalid_fixed_clock_fails_closed (test_node_determinism.NodeDeterminismTests.test_invalid_fixed_clock_fails_closed) ... ok\ntest_docker_side_maps_only_profile_hosts_and_sets_fixture_ca (test_p7_bilibili_image_diagnostic.P7BilibiliImageDiagnosticTests.test_docker_side_maps_only_profile_hosts_and_sets_fixture_ca) ... ok\ntest_https_fixture_serves_bound_json_and_image_without_retaining_payloads (test_p7_bilibili_image_diagnostic.P7BilibiliImageDiagnosticTests.test_https_fixture_serves_bound_json_and_image_without_retaining_payloads) ... ok\ntest_native_and_federated_requests_share_the_same_hash_bound_fixture_profile (test_p7_bilibili_image_diagnostic.P7BilibiliImageDiagnosticTests.test_native_and_federated_requests_share_the_same_hash_bound_fixture_profile) ... ok\ntest_native_recorder_rejects_inline_image_bytes_without_serializing_payload (test_p7_bilibili_image_diagnostic.P7BilibiliImageDiagnosticTests.test_native_recorder_rejects_inline_image_bytes_without_serializing_payload) ... ok\ntest_selection_and_profile_bind_exact_entry_sources_and_three_command_cycles (test_p7_bilibili_image_diagnostic.P7BilibiliImageDiagnosticTests.test_selection_and_profile_bind_exact_entry_sources_and_three_command_cycles) ... ok\ntest_idle_call_at_the_end_of_a_drained_queue_is_not_a_job (test_p7_campaign_checkpoint.CheckpointBatchEntryTests.test_idle_call_at_the_end_of_a_drained_queue_is_not_a_job) ... ok\ntest_projection_keeps_identities_and_labels_but_no_plugin_output (test_p7_campaign_export.CampaignExportTests.test_projection_keeps_identities_and_labels_but_no_plugin_output) ... ok\ntest_undrained_queue_is_refused (test_p7_campaign_export.CampaignExportTests.test_undrained_queue_is_refused) ... ok\ntest_any_pre_dispatch_failure_halts_and_is_listed_for_the_patch_run (test_p7_campaign_gate.CampaignGateTests.test_any_pre_dispatch_failure_halts_and_is_listed_for_the_patch_run) ... ok\ntest_clean_batch_passes (test_p7_campaign_gate.CampaignGateTests.test_clean_batch_passes) ... ok\ntest_job_requeued_for_a_pending_retry_is_not_a_stuck_row (test_p7_campaign_gate.CampaignGateTests.test_job_requeued_for_a_pending_retry_is_not_a_stuck_row) ... ok\ntest_native_errors_on_every_call_halt_above_five_percent (test_p7_campaign_gate.CampaignGateTests.test_native_errors_on_every_call_halt_above_five_percent) ... ok\ntest_native_observation_failure_is_a_hard_anomaly_once_the_harness_is_fixed (test_p7_campaign_gate.CampaignGateTests.test_native_observation_failure_is_a_hard_anomaly_once_the_harness_is_fixed) ... ok\ntest_passed_worker_without_signals_is_still_a_harness_anomaly (test_p7_campaign_gate.CampaignGateTests.test_passed_worker_without_signals_is_still_a_harness_anomaly) ... ok\ntest_silent_native_side_and_missing_signals_are_anomalies (test_p7_campaign_gate.CampaignGateTests.test_silent_native_side_and_missing_signals_are_anomalies) ... ok\ntest_stale_core_signature_halts_the_campaign (test_p7_campaign_gate.CampaignGateTests.test_stale_core_signature_halts_the_campaign) ... ok\ntest_timed_out_worker_without_signals_is_a_rate_not_a_harness_anomaly (test_p7_campaign_gate.CampaignGateTests.test_timed_out_worker_without_signals_is_a_rate_not_a_harness_anomaly) ... ok\ntest_diagnostic_selection_is_the_exact_profile_bound_subset (test_p7_context_profiles.P7ContextProfileTests.test_diagnostic_selection_is_the_exact_profile_bound_subset) ... ok\ntest_hjm_profile_shares_rcon_config_and_synthetic_authority_across_paths (test_p7_context_profiles.P7ContextProfileTests.test_hjm_profile_shares_rcon_config_and_synthetic_authority_across_paths) ... ok\ntest_koishi_admin_profile_binds_same_synthetic_config_to_native_and_federated (test_p7_context_profiles.P7ContextProfileTests.test_koishi_admin_profile_binds_same_synthetic_config_to_native_and_federated) ... ok\ntest_nonebot_private_and_superuser_profiles_match_the_declared_commands (test_p7_context_profiles.P7ContextProfileTests.test_nonebot_private_and_superuser_profiles_match_the_declared_commands) ... ok\ntest_profile_document_is_schema_valid_and_bound_to_exact_artifacts (test_p7_context_profiles.P7ContextProfileTests.test_profile_document_is_schema_valid_and_bound_to_exact_artifacts) ... ok\ntest_profile_drives_event_context_and_same_superuser_config_on_both_paths (test_p7_context_profiles.P7ContextProfileTests.test_profile_drives_event_context_and_same_superuser_config_on_both_paths) ... ok\ntest_source_context_selection_and_candidate_gate_are_exact (test_p7_context_profiles.P7ContextProfileTests.test_source_context_selection_and_candidate_gate_are_exact) ... ok\ntest_synthetic_superuser_setting_is_forwarded_to_host_as_validated_json (test_p7_context_profiles.P7ContextProfileTests.test_synthetic_superuser_setting_is_forwarded_to_host_as_validated_json) ... ok\ntest_unmatched_package_has_no_authority_or_context_overrides (test_p7_context_profiles.P7ContextProfileTests.test_unmatched_package_has_no_authority_or_context_overrides) ... ok\ntest_unprofiled_koishi_context_keeps_native_fingerprint_contract (test_p7_context_profiles.P7ContextProfileTests.test_unprofiled_koishi_context_keeps_native_fingerprint_contract) ... ok\ntest_each_contract_oracle_detects_positive_and_negative_synthetic_fixtures (test_p7_contracts.P7ContractTests.test_each_contract_oracle_detects_positive_and_negative_synthetic_fixtures) ... ok\ntest_missing_evidence_is_unknown_and_never_passes (test_p7_contracts.P7ContractTests.test_missing_evidence_is_unknown_and_never_passes) ... ok\ntest_pilot_adjudication_has_all_contracts_and_keeps_unobserved_checks_unknown (test_p7_contracts.P7ContractTests.test_pilot_adjudication_has_all_contracts_and_keeps_unobserved_checks_unknown) ... ok\ntest_report_writes_sidecar_and_refuses_overwrite (test_p7_contracts.P7ContractTests.test_report_writes_sidecar_and_refuses_overwrite) ... ok\ntest_clean_discovery_failure_is_a_skipped_terminal_state (test_p7_differential_campaign.DifferentialCampaignTests.test_clean_discovery_failure_is_a_skipped_terminal_state) ... ok\ntest_command_consistency_requires_three_fresh_reruns (test_p7_differential_campaign.DifferentialCampaignTests.test_command_consistency_requires_three_fresh_reruns) ... ok\ntest_completed_discovery_is_not_a_failure_state (test_p7_differential_campaign.DifferentialCampaignTests.test_completed_discovery_is_not_a_failure_state) ... ok\ntest_database_migration_prerequisite_is_attributed_to_profile (test_p7_differential_campaign.DifferentialCampaignTests.test_database_migration_prerequisite_is_attributed_to_profile) ... ok\ntest_discovery_failure_without_confirmed_cleanup_stops_campaign (test_p7_differential_campaign.DifferentialCampaignTests.test_discovery_failure_without_confirmed_cleanup_stops_campaign) ... ok\ntest_empty_optional_typed_input_is_a_nontrivial_boundary (test_p7_differential_campaign.DifferentialCampaignTests.test_empty_optional_typed_input_is_a_nontrivial_boundary) ... ok\ntest_final_report_sidecar_hash_matches_written_bytes (test_p7_differential_campaign.DifferentialCampaignTests.test_final_report_sidecar_hash_matches_written_bytes) ... ok\ntest_generated_group_conversation_is_preserved_in_pilot_event (test_p7_differential_campaign.DifferentialCampaignTests.test_generated_group_conversation_is_preserved_in_pilot_event) ... ok\ntest_koishi_scenario_generates_message_id_when_native_extension_is_absent (test_p7_differential_campaign.DifferentialCampaignTests.test_koishi_scenario_generates_message_id_when_native_extension_is_absent) ... ok\ntest_koishi_scenario_maps_stable_message_id_to_platform_extension (test_p7_differential_campaign.DifferentialCampaignTests.test_koishi_scenario_maps_stable_message_id_to_platform_extension) ... ok\ntest_native_variation_is_nondeterministic_but_federated_difference_is_non_equivalent (test_p7_differential_campaign.DifferentialCampaignTests.test_native_variation_is_nondeterministic_but_federated_difference_is_non_equivalent) ... ok\ntest_no_gateway_operation_is_unknown_instead_of_nondeterministic (test_p7_differential_campaign.DifferentialCampaignTests.test_no_gateway_operation_is_unknown_instead_of_nondeterministic) ... ok\ntest_nonebot_group_scenario_keeps_group_and_uses_numeric_group_id (test_p7_differential_campaign.DifferentialCampaignTests.test_nonebot_group_scenario_keeps_group_and_uses_numeric_group_id) ... ok\ntest_nonebot_private_scenario_conversation_matches_actor_id (test_p7_differential_campaign.DifferentialCampaignTests.test_nonebot_private_scenario_conversation_matches_actor_id) ... ok\ntest_nontrivial_requires_stable_observed_normal_and_edge_outputs (test_p7_differential_campaign.DifferentialCampaignTests.test_nontrivial_requires_stable_observed_normal_and_edge_outputs) ... ok\ntest_other_native_load_errors_remain_host_scoped (test_p7_differential_campaign.DifferentialCampaignTests.test_other_native_load_errors_remain_host_scoped) ... ok\ntest_p7_source_bundle_includes_required_runner_and_loopback_sources (test_p7_differential_campaign.DifferentialCampaignTests.test_p7_source_bundle_includes_required_runner_and_loopback_sources) ... ok\ntest_raw_diagnostic_is_replaced_with_scrubbed_summary_and_hash (test_p7_differential_campaign.DifferentialCampaignTests.test_raw_diagnostic_is_replaced_with_scrubbed_summary_and_hash) ... ok\ntest_warframe_loopback_profile_is_identical_for_native_and_federated (test_p7_differential_campaign.DifferentialCampaignTests.test_warframe_loopback_profile_is_identical_for_native_and_federated) ... ok\ntest_worker_summary_preserves_bilibili_fixture_route_counts_without_payloads (test_p7_differential_campaign.DifferentialCampaignTests.test_worker_summary_preserves_bilibili_fixture_route_counts_without_payloads) ... ok\ntest_worker_summary_preserves_only_loopback_route_count_evidence (test_p7_differential_campaign.DifferentialCampaignTests.test_worker_summary_preserves_only_loopback_route_count_evidence) ... ok\ntest_diagnostic_selection_keeps_only_the_two_hashed_hjm_entries (test_p7_hjm_rcon_fixture.P7HjmRconFixtureTests.test_diagnostic_selection_keeps_only_the_two_hashed_hjm_entries) ... ok\ntest_profiles_bind_only_the_two_exact_locked_hjm_artifacts (test_p7_hjm_rcon_fixture.P7HjmRconFixtureTests.test_profiles_bind_only_the_two_exact_locked_hjm_artifacts) ... ok\ntest_rcon_fixture_authenticates_and_records_categories_without_payloads (test_p7_hjm_rcon_fixture.P7HjmRconFixtureTests.test_rcon_fixture_authenticates_and_records_categories_without_payloads) ... ok\ntest_rcon_fixture_rejects_invalid_listener_addresses (test_p7_hjm_rcon_fixture.P7HjmRconFixtureTests.test_rcon_fixture_rejects_invalid_listener_addresses) ... ok\ntest_bilichat_unsub_uses_the_bound_superuser_and_group_context (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_bilichat_unsub_uses_the_bound_superuser_and_group_context) ... ok\ntest_campaign_rejects_local_selection_without_the_explicit_gate (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_campaign_rejects_local_selection_without_the_explicit_gate) ... ok\ntest_campaign_requires_explicit_local_candidate_mode (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_campaign_requires_explicit_local_candidate_mode) ... ok\ntest_hash_bound_json_accepts_git_normalized_line_endings (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_hash_bound_json_accepts_git_normalized_line_endings) ... ok\ntest_scenario_batch_applies_only_explicit_source_bound_inputs (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_scenario_batch_applies_only_explicit_source_bound_inputs) ... ok\ntest_selection_binds_only_the_two_exact_candidates_and_stimulus_manifest (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_selection_binds_only_the_two_exact_candidates_and_stimulus_manifest) ... ok\ntest_selection_rejects_a_tampered_locked_candidate (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_selection_rejects_a_tampered_locked_candidate) ... ok\ntest_source_bound_input_delta_is_reported_without_changing_cohort_gate (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_source_bound_input_delta_is_reported_without_changing_cohort_gate) ... ok\ntest_source_bound_input_without_operations_remains_unknown (test_p7_local_candidate_diagnostic.P7LocalCandidateDiagnosticTests.test_source_bound_input_without_operations_remains_unknown) ... ok\ntest_loopback_fixture_serves_only_bound_prefixes_and_redacts_requests (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_loopback_fixture_serves_only_bound_prefixes_and_redacts_requests) ... ok\ntest_manifest_matches_its_committed_schema (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_manifest_matches_its_committed_schema) ... ok\ntest_manifest_rejects_a_changed_wheel_source_hash (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_manifest_rejects_a_changed_wheel_source_hash) ... ok\ntest_profile_does_not_apply_to_an_unbound_candidate (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_profile_does_not_apply_to_an_unbound_candidate) ... ok\ntest_profile_is_bound_to_the_exact_frozen_artifact (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_profile_is_bound_to_the_exact_frozen_artifact) ... ok\ntest_worker_profile_module_loads_without_jsonschema (test_p7_loopback_services.P7LoopbackServiceProfileTests.test_worker_profile_module_loads_without_jsonschema) ... ok\ntest_mutation_campaign_declares_observation_only_scope (test_p7_mutations.P7MutationTests.test_mutation_campaign_declares_observation_only_scope) ... ok\ntest_small_mutation_regression_detects_every_self_owned_mutant (test_p7_mutations.P7MutationTests.test_small_mutation_regression_detects_every_self_owned_mutant) ... ok\ntest_candidate_collector_rejects_unknown_count_drift (test_p7_nontrivial_unknown_source_audit.P7NontrivialUnknownSourceAuditTests.test_candidate_collector_rejects_unknown_count_drift) ... ok\ntest_candidate_collector_requires_unknown_or_nondeterministic_not_assessed_commands (test_p7_nontrivial_unknown_source_audit.P7NontrivialUnknownSourceAuditTests.test_candidate_collector_requires_unknown_or_nondeterministic_not_assessed_commands) ... ok\ntest_source_reference_hashes_exact_archive_bytes_and_validates_line_range (test_p7_nontrivial_unknown_source_audit.P7NontrivialUnknownSourceAuditTests.test_source_reference_hashes_exact_archive_bytes_and_validates_line_range) ... ok\ntest_node_stack_summary_uses_the_error_line_not_the_source_line (test_p7_service_profiles.P7OfflineServiceProfileTests.test_node_stack_summary_uses_the_error_line_not_the_source_line) ... ok\ntest_nonebot_profile_lock_contains_hash_locked_provider_wheels (test_p7_service_profiles.P7OfflineServiceProfileTests.test_nonebot_profile_lock_contains_hash_locked_provider_wheels) ... ok\ntest_profile_providers_are_bound_to_frozen_catalog_artifacts (test_p7_service_profiles.P7OfflineServiceProfileTests.test_profile_providers_are_bound_to_frozen_catalog_artifacts) ... ok\ntest_service_context_fingerprint_includes_variant_profile (test_p7_service_profiles.P7OfflineServiceProfileTests.test_service_context_fingerprint_includes_variant_profile) ... ok\ntest_structured_koishi_database_provider_resolves_to_its_locked_package (test_p7_service_profiles.P7OfflineServiceProfileTests.test_structured_koishi_database_provider_resolves_to_its_locked_package) ... ok\ntest_prepare_copies_verified_profile_locks_to_external_cache (test_p7_source_audit_cache.P7SourceAuditCacheTests.test_prepare_copies_verified_profile_locks_to_external_cache) ... ok\ntest_prepare_fails_closed_when_locked_download_cannot_be_verified (test_p7_source_audit_cache.P7SourceAuditCacheTests.test_prepare_fails_closed_when_locked_download_cannot_be_verified) ... ok\ntest_prepare_uses_locked_registries_and_returns_verified_artifact_hashes (test_p7_source_audit_cache.P7SourceAuditCacheTests.test_prepare_uses_locked_registries_and_returns_verified_artifact_hashes) ... ok\ntest_required_artifacts_are_derived_from_bound_source_reports_and_catalog_lock (test_p7_source_audit_cache.P7SourceAuditCacheTests.test_required_artifacts_are_derived_from_bound_source_reports_and_catalog_lock) ... ok\ntest_required_profile_locks_are_hash_bound_to_source_audit_entries (test_p7_source_audit_cache.P7SourceAuditCacheTests.test_required_profile_locks_are_hash_bound_to_source_audit_entries) ... ok\ntest_actor_session_grid_is_fixed_and_sequences_are_bounded_and_repeatable (test_p7_stateful.P7StatefulTests.test_actor_session_grid_is_fixed_and_sequences_are_bounded_and_repeatable) ... ok\ntest_hypothesis_shrinks_a_failing_sequence_to_a_failing_subsequence (test_p7_stateful.P7StatefulTests.test_hypothesis_shrinks_a_failing_sequence_to_a_failing_subsequence) ... ok\ntest_metamorphic_relation_is_gated_by_native_observation (test_p7_stateful.P7StatefulTests.test_metamorphic_relation_is_gated_by_native_observation) ... ok\ntest_native_first_metamorphic_oracle_detects_cross_conversation_state (test_p7_stateful.P7StatefulTests.test_native_first_metamorphic_oracle_detects_cross_conversation_state) ... ok\ntest_pairwise_probes_infer_only_effectful_command_dependencies (test_p7_stateful.P7StatefulTests.test_pairwise_probes_infer_only_effectful_command_dependencies) ... ok\ntest_pilot_adjudication_marks_unrun_and_skipped_entries_without_inference (test_p7_stateful.P7StatefulTests.test_pilot_adjudication_marks_unrun_and_skipped_entries_without_inference) ... ok\ntest_teamup_plugin_infers_membership_dependencies_and_replays_them (test_p7_stateful.P7StatefulTests.test_teamup_plugin_infers_membership_dependencies_and_replays_them) ... ok\nrunTest (hypothesis.stateful._BoundedSequenceMachine.TestCase.runTest) ... ok\ntest_cancellation_without_probe_start_or_confirmed_cleanup_does_not_pass (test_phase4_p403_runner_reports.Phase4P403RunnerCancellationReportTests.test_cancellation_without_probe_start_or_confirmed_cleanup_does_not_pass) ... ok\ntest_cancelled_workflow_synthesizes_terminal_report_when_runner_trap_was_killed (test_phase4_p403_runner_reports.Phase4P403RunnerCancellationReportTests.test_cancelled_workflow_synthesizes_terminal_report_when_runner_trap_was_killed) ... ok\ntest_existing_nonterminal_self_test_report_is_closed_as_interrupted (test_phase4_p403_runner_reports.Phase4P403RunnerCancellationReportTests.test_existing_nonterminal_self_test_report_is_closed_as_interrupted) ... ok\ntest_module_entrypoint_matches_the_runner_finalizer_invocation (test_phase4_p403_runner_reports.Phase4P403RunnerCancellationReportTests.test_module_entrypoint_matches_the_runner_finalizer_invocation) ... ok\ntest_non_cancelled_finalizer_does_not_rewrite_runner_reports (test_phase4_p403_runner_reports.Phase4P403RunnerCancellationReportTests.test_non_cancelled_finalizer_does_not_rewrite_runner_reports) ... ok\ntest_legacy_request_json_argument_remains_supported (test_phase4_worker_stdin.Phase4WorkerRequestInputTests.test_legacy_request_json_argument_remains_supported) ... ok\ntest_worker_request_can_be_read_from_stdin (test_phase4_worker_stdin.Phase4WorkerRequestInputTests.test_worker_request_can_be_read_from_stdin) ... ok\ntest_cohort_size_below_minimum_fails_closed (test_pilot.StratifiedPilotSelectionTests.test_cohort_size_below_minimum_fails_closed) ... ok\ntest_selection_is_deterministic_and_covers_required_strata (test_pilot.StratifiedPilotSelectionTests.test_selection_is_deterministic_and_covers_required_strata) ... ok\ntest_profile_requirements_are_exact_and_hash_locked (test_pilot_nonebot.NoneBotPilotLockTests.test_profile_requirements_are_exact_and_hash_locked) ... ok\ntest_release_metadata_accepts_pep440_equivalent_version_spelling (test_pilot_nonebot.NoneBotPilotLockTests.test_release_metadata_accepts_pep440_equivalent_version_spelling) ... ok\ntest_release_wheel_must_match_profile_hash_and_linux_tags (test_pilot_nonebot.NoneBotPilotLockTests.test_release_wheel_must_match_profile_hash_and_linux_tags) ... ok\ntest_release_wheel_selects_windows_artifact_for_admitted_patch_runtime (test_pilot_nonebot.NoneBotPilotLockTests.test_release_wheel_selects_windows_artifact_for_admitted_patch_runtime) ... ok\ntest_windows_extension_load_without_policy_evidence_is_unattributed_unknown (test_pilot_nonebot.NoneBotPilotLockTests.test_windows_extension_load_without_policy_evidence_is_unattributed_unknown) ... ok\ntest_windows_extension_policy_block_is_unknown_not_plugin_failure (test_pilot_nonebot.NoneBotPilotLockTests.test_windows_extension_policy_block_is_unknown_not_plugin_failure) ... ok\ntest_windows_runtime_extractor_rejects_zip_path_traversal_and_cleans_partial_tree (test_pilot_nonebot.NoneBotPilotLockTests.test_windows_runtime_extractor_rejects_zip_path_traversal_and_cleans_partial_tree) ... ok\ntest_worker_runner_is_offline_hash_only_and_collects_scratch (test_pilot_nonebot.NoneBotPilotLockTests.test_worker_runner_is_offline_hash_only_and_collects_scratch) ... ok\ntest_resume_marks_inflight_worker_unknown_then_retries_with_new_attempt (test_pilot_nonebot.NoneBotPilotResumeTests.test_resume_marks_inflight_worker_unknown_then_retries_with_new_attempt) ... ok\ntest_selected_batch_checkpoint_resumes_without_redispatch (test_pilot_nonebot.NoneBotPilotResumeTests.test_selected_batch_checkpoint_resumes_without_redispatch) ... ok\ntest_integrity_parser_accepts_locked_sha512_and_rejects_bad_data (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_integrity_parser_accepts_locked_sha512_and_rejects_bad_data) ... ok\ntest_npm_archive_url_must_stay_on_registry_host (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_npm_archive_url_must_stay_on_registry_host) ... ok\ntest_probe_exits_after_report_when_plugin_leaves_an_open_handle (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_probe_exits_after_report_when_plugin_leaves_an_open_handle) ... ok\ntest_probe_installs_offline_with_scripts_disabled_before_import (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_probe_installs_offline_with_scripts_disabled_before_import) ... ok\ntest_probe_reports_plugin_process_exit_as_native_load_failure (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_probe_reports_plugin_process_exit_as_native_load_failure) ... ok\ntest_profile_lock_is_localized_to_verified_file_tarballs (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_profile_lock_is_localized_to_verified_file_tarballs) ... ok\ntest_selected_windows_batch_routes_to_windows_sandbox_probe (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_selected_windows_batch_routes_to_windows_sandbox_probe) ... ok\ntest_v3_probe_preserves_commonjs_inject_and_skips_missing_services (test_pilot_workers.KoishiPilotWorkerPreparationTests.test_v3_probe_preserves_commonjs_inject_and_skips_missing_services) ... ok\ntest_admitted_signed_windows_runtime_is_bound_to_its_report_hash (test_profiles.ProfileResolutionTests.test_admitted_signed_windows_runtime_is_bound_to_its_report_hash) ... ok\ntest_every_python_lock_entry_must_have_a_sha256_hash (test_profiles.ProfileResolutionTests.test_every_python_lock_entry_must_have_a_sha256_hash) ... ok\ntest_npm_lock_integrity_must_match_frozen_registry_digest (test_profiles.ProfileResolutionTests.test_npm_lock_integrity_must_match_frozen_registry_digest) ... ok\ntest_partial_windows_resolution_preserves_base_runtime_overrides (test_profiles.ProfileResolutionTests.test_partial_windows_resolution_preserves_base_runtime_overrides) ... ok\ntest_profile_failures_keep_peer_conflict_and_source_build_distinct (test_profiles.ProfileResolutionTests.test_profile_failures_keep_peer_conflict_and_source_build_distinct) ... ok\ntest_python_lock_direct_package_must_carry_the_selected_artifact_hash (test_profiles.ProfileResolutionTests.test_python_lock_direct_package_must_carry_the_selected_artifact_hash) ... ok\ntest_python_profile_identity_encodes_the_selected_patch_runtime (test_profiles.ProfileResolutionTests.test_python_profile_identity_encodes_the_selected_patch_runtime) ... ok\ntest_resume_reuses_only_closed_terminal_profiles (test_profiles.ProfileResolutionTests.test_resume_reuses_only_closed_terminal_profiles) ... ok\ntest_windows_runtime_admission_rejects_an_unadmitted_or_tampered_identity (test_profiles.ProfileResolutionTests.test_windows_runtime_admission_rejects_an_unadmitted_or_tampered_identity) ... ok\ntest_enqueue_is_idempotent_but_conflicting_identity_is_rejected (test_queue.StageQueueTests.test_enqueue_is_idempotent_but_conflicting_identity_is_rejected) ... ok\ntest_expired_final_attempt_becomes_unknown_and_is_not_retried (test_queue.StageQueueTests.test_expired_final_attempt_becomes_unknown_and_is_not_retried) ... ok\ntest_failed_stage_skips_dependents_but_always_runs_cleanup (test_queue.StageQueueTests.test_failed_stage_skips_dependents_but_always_runs_cleanup) ... ok\ntest_fenced_cleanup_unknown_is_quarantined_without_retry (test_queue.StageQueueTests.test_fenced_cleanup_unknown_is_quarantined_without_retry) ... ok\ntest_fenced_run_requires_reconciliation_and_rejects_stale_same_owner_token (test_queue.StageQueueTests.test_fenced_run_requires_reconciliation_and_rejects_stale_same_owner_token) ... ok\ntest_interruption_and_worker_loss_preserve_unknown_attempt_before_retry (test_queue.StageQueueTests.test_interruption_and_worker_loss_preserve_unknown_attempt_before_retry) ... ok\ntest_interruption_at_each_stage_reopens_with_unknown_attempt_and_retryable_job (test_queue.StageQueueTests.test_interruption_at_each_stage_reopens_with_unknown_attempt_and_retryable_job) ... ok\ntest_large_independent_queue_drains_with_two_concurrent_workers (test_queue.StageQueueTests.test_large_independent_queue_drains_with_two_concurrent_workers) ... ok\ntest_queue_claim_is_atomic_across_concurrent_workers (test_queue.StageQueueTests.test_queue_claim_is_atomic_across_concurrent_workers) ... ok\ntest_shards_are_a_stable_disjoint_partition_and_reject_duplicate_units (test_queue.StageQueueTests.test_shards_are_a_stable_disjoint_partition_and_reject_duplicate_units) ... ok\ntest_stage_dependencies_gate_claims_and_survive_reopen (test_queue.StageQueueTests.test_stage_dependencies_gate_claims_and_survive_reopen) ... ok\ntest_stage_graph_installs_once_runs_both_paths_then_compares_and_cleans (test_queue.StageQueueTests.test_stage_graph_installs_once_runs_both_paths_then_compares_and_cleans) ... ok\ntest_unknown_attempt_is_retained_when_retry_succeeds (test_queue.StageQueueTests.test_unknown_attempt_is_retained_when_retry_succeeds) ... ok\ntest_binding_fingerprints_entry_artifact_profile_config_services_and_fixture (test_recipes.RecipeTests.test_binding_fingerprints_entry_artifact_profile_config_services_and_fixture) ... ok\ntest_both_ecosystems_have_all_ten_schema_validated_recipes (test_recipes.RecipeTests.test_both_ecosystems_have_all_ten_schema_validated_recipes) ... ok\ntest_category_mapping_keeps_unknown_metadata_visible (test_recipes.RecipeTests.test_category_mapping_keeps_unknown_metadata_visible) ... ok\ntest_explicit_empty_response_can_pass_and_binding_mismatch_cannot (test_recipes.RecipeTests.test_explicit_empty_response_can_pass_and_binding_mismatch_cannot) ... ok\ntest_incomplete_or_secret_fixture_fails_closed (test_recipes.RecipeTests.test_incomplete_or_secret_fixture_fails_closed) ... ok\ntest_missing_behavior_configuration_and_service_fixtures_are_explicit_skips (test_recipes.RecipeTests.test_missing_behavior_configuration_and_service_fixtures_are_explicit_skips) ... ok\ntest_missing_random_time_or_external_credentials_are_skipped (test_recipes.RecipeTests.test_missing_random_time_or_external_credentials_are_skipped) ... ok\ntest_pair_oracle_rejects_both_sides_with_the_same_wrong_output (test_recipes.RecipeTests.test_pair_oracle_rejects_both_sides_with_the_same_wrong_output) ... ok\ntest_invalid_status_is_retained_as_unknown (test_report.ReportSummaryTests.test_invalid_status_is_retained_as_unknown) ... ok\ntest_missing_and_unexpected_cases_are_reported (test_report.ReportSummaryTests.test_missing_and_unexpected_cases_are_reported) ... ok\ntest_report_projection_uses_the_same_case_summary (test_report.ReportSummaryTests.test_report_projection_uses_the_same_case_summary) ... ok\ntest_skips_are_not_counted_as_executed_passes_and_unknowns_stay_visible (test_report.ReportSummaryTests.test_skips_are_not_counted_as_executed_passes_and_unknowns_stay_visible) ... ok\ntest_all_three_gates_are_explicit_and_selectable (test_report.UnifiedReportTests.test_all_three_gates_are_explicit_and_selectable) ... ok\ntest_catalog_plan_formats_keep_queued_jobs_out_of_compatibility_claims (test_report.UnifiedReportTests.test_catalog_plan_formats_keep_queued_jobs_out_of_compatibility_claims) ... ok\ntest_cli_exit_codes_and_stdout_contract (test_report.UnifiedReportTests.test_cli_exit_codes_and_stdout_contract) ... ok\ntest_gate_semantics_include_unknown_and_infrastructure_failures (test_report.UnifiedReportTests.test_gate_semantics_include_unknown_and_infrastructure_failures) ... ok\ntest_json_text_and_ndjson_are_parseable_and_privacy_safe (test_report.UnifiedReportTests.test_json_text_and_ndjson_are_parseable_and_privacy_safe) ... ok\ntest_partial_run_keeps_denominator_and_completion_is_not_compatibility (test_report.UnifiedReportTests.test_partial_run_keeps_denominator_and_completion_is_not_compatibility) ... ok\ntest_redaction_masks_fields_inline_secrets_and_bounds_strings (test_report.UnifiedReportTests.test_redaction_masks_fields_inline_secrets_and_bounds_strings) ... ok\ntest_schema_and_recomputed_summary_are_both_required (test_report.UnifiedReportTests.test_schema_and_recomputed_summary_are_both_required) ... ok\ntest_unknown_status_cli_input_is_a_schema_error_and_run_summary_formats (test_report.UnifiedReportTests.test_unknown_status_cli_input_is_a_schema_error_and_run_summary_formats) ... ok\ntest_completed_run_state_does_not_turn_case_into_passed (test_result_contract.LabResultContractTests.test_completed_run_state_does_not_turn_case_into_passed) ... ok\ntest_legacy_status_mapping_is_evidence_bounded (test_result_contract.LabResultContractTests.test_legacy_status_mapping_is_evidence_bounded) ... ok\ntest_shared_golden_vectors_validate_in_python (test_result_contract.LabResultContractTests.test_shared_golden_vectors_validate_in_python) ... ok\ntest_summary_reports_missing_duplicate_unexpected_and_each_denominator (test_result_contract.LabResultContractTests.test_summary_reports_missing_duplicate_unexpected_and_each_denominator) ... ok\ntest_zero_denominators_are_null_and_unknown_status_is_rejected (test_result_contract.LabResultContractTests.test_zero_denominators_are_null_and_unknown_status_is_rejected) ... ok\ntest_alias_uses_event_input_with_fixed_actor_and_offline_controls (test_scenario_generator.ScenarioGeneratorTests.test_alias_uses_event_input_with_fixed_actor_and_offline_controls) ... ok\ntest_generation_is_stable_for_same_inputs_and_changes_for_new_seed (test_scenario_generator.ScenarioGeneratorTests.test_generation_is_stable_for_same_inputs_and_changes_for_new_seed) ... ok\ntest_group_profile_context_is_bound_to_generated_scenarios (test_scenario_generator.ScenarioGeneratorTests.test_group_profile_context_is_bound_to_generated_scenarios) ... ok\ntest_invalid_conversation_kind_is_rejected (test_scenario_generator.ScenarioGeneratorTests.test_invalid_conversation_kind_is_rejected) ... ok\ntest_invalid_hash_seed_budget_and_framework_are_rejected (test_scenario_generator.ScenarioGeneratorTests.test_invalid_hash_seed_budget_and_framework_are_rejected) ... ok\ntest_nonebot_untyped_command_uses_raw_text_and_fixed_controls (test_scenario_generator.ScenarioGeneratorTests.test_nonebot_untyped_command_uses_raw_text_and_fixed_controls) ... ok\ntest_pairwise_coverage_and_bounded_incomplete_report (test_scenario_generator.ScenarioGeneratorTests.test_pairwise_coverage_and_bounded_incomplete_report) ... ok\ntest_positive_fixture_and_generated_batch_validate_negative_fixture_rejected (test_scenario_generator.ScenarioGeneratorTests.test_positive_fixture_and_generated_batch_validate_negative_fixture_rejected) ... ok\ntest_raw_text_empty_boundary_is_reserved_before_scenario_cap (test_scenario_generator.ScenarioGeneratorTests.test_raw_text_empty_boundary_is_reserved_before_scenario_cap) ... ok\ntest_shrinking_finds_smallest_failing_integer_deterministically (test_scenario_generator.ScenarioGeneratorTests.test_shrinking_finds_smallest_failing_integer_deterministically) ... ok\ntest_type_domains_include_boolean_integer_and_text_boundaries (test_scenario_generator.ScenarioGeneratorTests.test_type_domains_include_boolean_integer_and_text_boundaries) ... ok\ntest_typed_command_gets_empty_input_when_budget_allows (test_scenario_generator.ScenarioGeneratorTests.test_typed_command_gets_empty_input_when_budget_allows) ... ok\ntest_volatile_only_repetitions_are_unknown_and_stable_payload_compares (test_scenario_generator.ScenarioGeneratorTests.test_volatile_only_repetitions_are_unknown_and_stable_payload_compares) ... ok\ntest_missing_samples_do_not_become_a_pass (test_stability.ResourceBudgetTests.test_missing_samples_do_not_become_a_pass) ... ok\ntest_required_windows_pass_when_rss_growth_stays_within_budget (test_stability.ResourceBudgetTests.test_required_windows_pass_when_rss_growth_stays_within_budget) ... ok\ntest_rss_growth_over_limit_fails (test_stability.ResourceBudgetTests.test_rss_growth_over_limit_fails) ... ok\ntest_short_run_is_skipped_instead_of_claiming_resource_acceptance (test_stability.ResourceBudgetTests.test_short_run_is_skipped_instead_of_claiming_resource_acceptance) ... ok\ntest_cases_bind_to_frozen_parent_oracles (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_cases_bind_to_frozen_parent_oracles) ... ok\ntest_drifted_expected_text_is_rejected (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_drifted_expected_text_is_rejected) ... ok\ntest_failed_side_stops_evaluation_with_its_reason (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_failed_side_stops_evaluation_with_its_reason) ... ok\ntest_forbidden_text_and_refusals_are_caught_in_isolation (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_forbidden_text_and_refusals_are_caught_in_isolation) ... ok\ntest_passing_attempt_has_no_issues (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_passing_attempt_has_no_issues) ... ok\ntest_tool_errors_and_missing_tools_fail_the_attempt (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_tool_errors_and_missing_tools_fail_the_attempt) ... ok\ntest_wrong_reply_gateway_use_and_unconfirmed_cleanup_are_reported (test_tool_surface_campaign.ToolSurfaceCampaignTests.test_wrong_reply_gateway_use_and_unconfirmed_cleanup_are_reported) ... ok\ntest_docker_backend_rejects_unpinned_image_and_repository_input (test_workers.WorkerPolicyTests.test_docker_backend_rejects_unpinned_image_and_repository_input) ... ok\ntest_docker_command_is_digest_pinned_and_has_closed_boundaries (test_workers.WorkerPolicyTests.test_docker_command_is_digest_pinned_and_has_closed_boundaries) ... ok\ntest_docker_worker_can_only_map_declared_hosts_to_container_loopback (test_workers.WorkerPolicyTests.test_docker_worker_can_only_map_declared_hosts_to_container_loopback) ... ok\ntest_docker_worker_parses_peak_memory_sample (test_workers.WorkerPolicyTests.test_docker_worker_parses_peak_memory_sample) ... ok\ntest_docker_worker_stdin_is_bounded_and_never_becomes_an_argv_value (test_workers.WorkerPolicyTests.test_docker_worker_stdin_is_bounded_and_never_becomes_an_argv_value) ... ok\ntest_limits_reject_non_positive_and_unbounded_values (test_workers.WorkerPolicyTests.test_limits_reject_non_positive_and_unbounded_values) ... ok\ntest_windows_cli_keeps_system_drive_and_drops_unlisted_environment (test_workers.WorkerPolicyTests.test_windows_cli_keeps_system_drive_and_drops_unlisted_environment) ... ok\ntest_windows_sandbox_disables_host_channels_and_limits_memory (test_workers.WorkerPolicyTests.test_windows_sandbox_disables_host_channels_and_limits_memory) ... ok\ntest_windows_worker_marks_existing_workspace_children_low_integrity (test_workers.WorkerPolicyTests.test_windows_worker_marks_existing_workspace_children_low_integrity) ... ok\ntest_windows_worker_rejects_loopback_host_aliases (test_workers.WorkerPolicyTests.test_windows_worker_rejects_loopback_host_aliases) ... ok\ntest_windows_worker_rejects_unsupported_stdin_payload (test_workers.WorkerPolicyTests.test_windows_worker_rejects_unsupported_stdin_payload) ... ok\ntest_windows_worker_result_preserves_job_peak_memory (test_workers.WorkerPolicyTests.test_windows_worker_result_preserves_job_peak_memory) ... ok\n\n----------------------------------------------------------------------\nRan 457 tests in 474.645s\n\nOK\n",
+      "output_sha256": "9f3655c139d594e15084a16d69d81f2bee5f2df26ad203c718d3c62e06468518"
+    }
+  ],
+  "supplemental_outputs": {
+    "baseline-docs.log": "{\n  \"status\": \"failed\",\n  \"documents\": 37,\n  \"local_links\": 1011,\n  \"indexed_historical_markdown\": 17,\n  \"features\": 82,\n  \"failures\": [\n    \"Invalid status feat-083\"\n  ]\n}\n",
+    "active-docs.log": "{\n  \"status\": \"passed\",\n  \"documents\": 37,\n  \"local_links\": 1011,\n  \"indexed_historical_markdown\": 17,\n  \"features\": 82,\n  \"failures\": []\n}\n",
+    "hypothesis-focused.log": "test_alias_uses_event_input_with_fixed_actor_and_offline_controls (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_alias_uses_event_input_with_fixed_actor_and_offline_controls) ... ok\ntest_generation_is_stable_for_same_inputs_and_changes_for_new_seed (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_generation_is_stable_for_same_inputs_and_changes_for_new_seed) ... ok\ntest_group_profile_context_is_bound_to_generated_scenarios (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_group_profile_context_is_bound_to_generated_scenarios) ... ok\ntest_invalid_conversation_kind_is_rejected (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_invalid_conversation_kind_is_rejected) ... ok\ntest_invalid_hash_seed_budget_and_framework_are_rejected (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_invalid_hash_seed_budget_and_framework_are_rejected) ... ok\ntest_nonebot_untyped_command_uses_raw_text_and_fixed_controls (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_nonebot_untyped_command_uses_raw_text_and_fixed_controls) ... ok\ntest_pairwise_coverage_and_bounded_incomplete_report (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_pairwise_coverage_and_bounded_incomplete_report) ... ok\ntest_positive_fixture_and_generated_batch_validate_negative_fixture_rejected (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_positive_fixture_and_generated_batch_validate_negative_fixture_rejected) ... ok\ntest_raw_text_empty_boundary_is_reserved_before_scenario_cap (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_raw_text_empty_boundary_is_reserved_before_scenario_cap) ... ok\ntest_shrinking_finds_smallest_failing_integer_deterministically (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_shrinking_finds_smallest_failing_integer_deterministically) ... ok\ntest_type_domains_include_boolean_integer_and_text_boundaries (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_type_domains_include_boolean_integer_and_text_boundaries) ... ok\ntest_typed_command_gets_empty_input_when_budget_allows (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_typed_command_gets_empty_input_when_budget_allows) ... ok\ntest_volatile_only_repetitions_are_unknown_and_stable_payload_compares (lab.tests.test_scenario_generator.ScenarioGeneratorTests.test_volatile_only_repetitions_are_unknown_and_stable_payload_compares) ... ok\ntest_actor_session_grid_is_fixed_and_sequences_are_bounded_and_repeatable (lab.tests.test_p7_stateful.P7StatefulTests.test_actor_session_grid_is_fixed_and_sequences_are_bounded_and_repeatable) ... ok\ntest_hypothesis_shrinks_a_failing_sequence_to_a_failing_subsequence (lab.tests.test_p7_stateful.P7StatefulTests.test_hypothesis_shrinks_a_failing_sequence_to_a_failing_subsequence) ... ok\ntest_metamorphic_relation_is_gated_by_native_observation (lab.tests.test_p7_stateful.P7StatefulTests.test_metamorphic_relation_is_gated_by_native_observation) ... ok\ntest_native_first_metamorphic_oracle_detects_cross_conversation_state (lab.tests.test_p7_stateful.P7StatefulTests.test_native_first_metamorphic_oracle_detects_cross_conversation_state) ... ok\ntest_pairwise_probes_infer_only_effectful_command_dependencies (lab.tests.test_p7_stateful.P7StatefulTests.test_pairwise_probes_infer_only_effectful_command_dependencies) ... ok\ntest_pilot_adjudication_marks_unrun_and_skipped_entries_without_inference (lab.tests.test_p7_stateful.P7StatefulTests.test_pilot_adjudication_marks_unrun_and_skipped_entries_without_inference) ... ok\ntest_teamup_plugin_infers_membership_dependencies_and_replays_them (lab.tests.test_p7_stateful.P7StatefulTests.test_teamup_plugin_infers_membership_dependencies_and_replays_them) ... ok\nrunTest (hypothesis.stateful._BoundedSequenceMachine.TestCase.runTest) ... ok\ntest_clean_discovery_failure_is_a_skipped_terminal_state (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_clean_discovery_failure_is_a_skipped_terminal_state) ... ok\ntest_command_consistency_requires_three_fresh_reruns (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_command_consistency_requires_three_fresh_reruns) ... ok\ntest_completed_discovery_is_not_a_failure_state (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_completed_discovery_is_not_a_failure_state) ... ok\ntest_database_migration_prerequisite_is_attributed_to_profile (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_database_migration_prerequisite_is_attributed_to_profile) ... ok\ntest_discovery_failure_without_confirmed_cleanup_stops_campaign (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_discovery_failure_without_confirmed_cleanup_stops_campaign) ... ok\ntest_empty_optional_typed_input_is_a_nontrivial_boundary (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_empty_optional_typed_input_is_a_nontrivial_boundary) ... ok\ntest_final_report_sidecar_hash_matches_written_bytes (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_final_report_sidecar_hash_matches_written_bytes) ... ok\ntest_generated_group_conversation_is_preserved_in_pilot_event (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_generated_group_conversation_is_preserved_in_pilot_event) ... ok\ntest_koishi_scenario_generates_message_id_when_native_extension_is_absent (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_koishi_scenario_generates_message_id_when_native_extension_is_absent) ... ok\ntest_koishi_scenario_maps_stable_message_id_to_platform_extension (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_koishi_scenario_maps_stable_message_id_to_platform_extension) ... ok\ntest_native_variation_is_nondeterministic_but_federated_difference_is_non_equivalent (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_native_variation_is_nondeterministic_but_federated_difference_is_non_equivalent) ... ok\ntest_no_gateway_operation_is_unknown_instead_of_nondeterministic (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_no_gateway_operation_is_unknown_instead_of_nondeterministic) ... ok\ntest_nonebot_group_scenario_keeps_group_and_uses_numeric_group_id (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_nonebot_group_scenario_keeps_group_and_uses_numeric_group_id) ... ok\ntest_nonebot_private_scenario_conversation_matches_actor_id (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_nonebot_private_scenario_conversation_matches_actor_id) ... ok\ntest_nontrivial_requires_stable_observed_normal_and_edge_outputs (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_nontrivial_requires_stable_observed_normal_and_edge_outputs) ... ok\ntest_other_native_load_errors_remain_host_scoped (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_other_native_load_errors_remain_host_scoped) ... ok\ntest_p7_source_bundle_includes_required_runner_and_loopback_sources (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_p7_source_bundle_includes_required_runner_and_loopback_sources) ... ok\ntest_raw_diagnostic_is_replaced_with_scrubbed_summary_and_hash (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_raw_diagnostic_is_replaced_with_scrubbed_summary_and_hash) ... ok\ntest_warframe_loopback_profile_is_identical_for_native_and_federated (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_warframe_loopback_profile_is_identical_for_native_and_federated) ... ok\ntest_worker_summary_preserves_bilibili_fixture_route_counts_without_payloads (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_worker_summary_preserves_bilibili_fixture_route_counts_without_payloads) ... ok\ntest_worker_summary_preserves_only_loopback_route_count_evidence (lab.tests.test_p7_differential_campaign.DifferentialCampaignTests.test_worker_summary_preserves_only_loopback_route_count_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 42 tests in 9.719s\n\nOK\n",
+    "windows-spawn-baseline.log": "{\"platform\":\"win32\",\"node\":\"v24.22.1\",\"version\":\"7.0.6\",\"normal_arguments\":\"passed\",\"marker_created\":true,\"status\":1,\"stdout\":\"[\\\"\\\\\\\" \\\"]\\n\",\"stderr\":\"'\\\\\\\"\\\"' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\\r\\n���������ļ���\\r\\n\"}\n",
+    "windows-spawn-koishi.log": "{\"platform\":\"win32\",\"node\":\"v24.22.1\",\"version\":\"7.1.2\",\"normal_arguments\":\"passed\",\"marker_created\":false,\"status\":0,\"stdout\":\"[\\\"\\\\\\\" & echo INJECTED>marker.txt & \\\\\\\"\\\"]\\n\",\"stderr\":\"\"}\n",
+    "windows-spawn-reference.log": "{\"platform\":\"win32\",\"node\":\"v24.22.1\",\"version\":\"7.1.2\",\"normal_arguments\":\"passed\",\"marker_created\":false,\"status\":0,\"stdout\":\"[\\\"\\\\\\\" & echo INJECTED>marker.txt & \\\\\\\"\\\"]\\n\",\"stderr\":\"\"}\n",
+    "ws-limit.log": "{\"version\":\"8.23.1\",\"pings\":3,\"pong_sends\":2,\"terminated_at_limit\":true,\"bounded_backpressure_simulation\":true}\n",
+    "koa-body-lock.log": "\nup to date, audited 237 packages in 10s\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+    "koa-body-ci.log": "npm warn deprecated @koa/router@10.1.1: **IMPORTANT 10x+ PERFORMANCE UPGRADE**: Please upgrade to v12.0.1+ as we have fixed an issue with debuglog causing 10x slower router benchmark performance, see https://github.com/koajs/router/pull/173\n\nadded 236 packages, and audited 237 packages in 1m\n\n53 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+    "koa-body-tests.log": "\n> @ligamina/koishi-host@0.1.1 test\n> npm run build && node --test tests/contracts.test.mjs tests/native-smoke.test.mjs tests/native-bridge.test.mjs tests/command-tools.test.mjs tests/worker-smoke.test.mjs tests/plugin-export.test.mjs tests/frames.test.mjs\n\n\n> @ligamina/koishi-host@0.1.1 build\n> tsc --project tsconfig.json\n\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi commands are described with the v0.2 contract and run in a virtual private session (190.511293ms)\n✔ all language-neutral event schema vectors agree (106.369158ms)\n✔ all language-neutral operation and collision vectors agree (61.861555ms)\n✔ all language-neutral capability descriptor vectors agree (43.847628ms)\n✔ all language-neutral lab v1 vectors validate in the TypeScript consumer (171.1411ms)\n✔ lone surrogates become U+FFFD and paired ones stay real characters (5.013316ms)\n✔ ordinary frames are byte-identical to JSON.stringify (0.667919ms)\n✔ the worker sends every frame through encodeFrame (7.029607ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi Session dispatch preserves quote/direct identity, authority, and SQLite persistence (265.000981ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ HostLifecycle resolves a CommonJS Koishi plugin object through its apply export (56.93552ms)\n✔ HostLifecycle can load a pinned database provider instead of the default SQLite driver (24.891259ms)\n✔ the locked Koishi core starts and shuts down without a server (44.15436ms)\n✔ unwraps a default plugin nested in a CommonJS namespace default (0.752921ms)\n✔ retains object plugins that expose an apply method (0.139165ms)\n✔ accepts a callable named export for service providers (0.115851ms)\n✔ Koishi stdio worker initializes, dispatches natively, calls the gateway, and shuts down (4405.52543ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4611.271072\n",
+    "koa-body-mcp.log": "\n> @ligamina/koishi-host@0.1.1 test:mcp\n> node --test tests/mcp-interoperability.test.mjs tests/daemon-command-tools.test.mjs\n\n✔ daemon exposes Koishi commands over Streamable HTTP MCP only when command_tools is enabled (23540.829353ms)\n✔ rmcp 3.5.1 and TypeScript SDK 1.32.1 negotiate 2025-11-25 over stdio (18302.671243ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 28373.486153\n",
+    "koa-body-tree.log": "@ligamina/koishi-host@0.1.1 /mnt/e/stella/Ligamina-dependabot-20261203/hosts/koishi\n├─┬ @koishijs/core@4.18.11\n│ └─┬ @satorijs/core@4.6.0\n│   └─┬ @cordisjs/plugin-http@0.6.3\n│     └── ws@8.23.1\n├─┬ @koishijs/plugin-mock@2.6.6\n│ └─┬ koishi@4.18.11\n│   └─┬ @koishijs/plugin-server@3.2.9\n│     └─┬ @cordisjs/plugin-server@0.2.9\n│       ├─┬ koa-body@8.0.1 overridden\n│       │ └── zod@4.6.7 deduped\n│       └── ws@8.23.1 deduped\n└─┬ @modelcontextprotocol/sdk@1.32.2\n  ├── cross-spawn@7.1.2\n  ├─┬ zod-to-json-schema@3.25.2\n  │ └── zod@4.6.7 deduped\n  └── zod@4.6.7\n\n",
+    "koa-body-server.log": "✔ the Koishi server parses request bodies with the maintained koa-body override (554.90747ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 17713.547852\n",
+    "koa-body-final-tests.log": "\n> @ligamina/koishi-host@0.1.1 test\n> npm run build && node --test tests/contracts.test.mjs tests/native-smoke.test.mjs tests/native-bridge.test.mjs tests/command-tools.test.mjs tests/worker-smoke.test.mjs tests/plugin-export.test.mjs tests/frames.test.mjs tests/server-body.test.mjs\n\n\n> @ligamina/koishi-host@0.1.1 build\n> tsc --project tsconfig.json\n\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi commands are described with the v0.2 contract and run in a virtual private session (127.422647ms)\n✔ all language-neutral event schema vectors agree (27.63606ms)\n✔ all language-neutral operation and collision vectors agree (24.494747ms)\n✔ all language-neutral capability descriptor vectors agree (11.397581ms)\n✔ all language-neutral lab v1 vectors validate in the TypeScript consumer (45.696808ms)\n✔ lone surrogates become U+FFFD and paired ones stay real characters (1.61499ms)\n✔ ordinary frames are byte-identical to JSON.stringify (0.334268ms)\n✔ the worker sends every frame through encodeFrame (3.881352ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ native Koishi Session dispatch preserves quote/direct identity, authority, and SQLite persistence (157.408535ms)\n[I] sqlite auto creating table user\n[I] sqlite auto creating table binding\n[I] sqlite auto creating table channel\n✔ HostLifecycle resolves a CommonJS Koishi plugin object through its apply export (37.304201ms)\n✔ HostLifecycle can load a pinned database provider instead of the default SQLite driver (12.223225ms)\n✔ the locked Koishi core starts and shuts down without a server (32.802754ms)\n✔ unwraps a default plugin nested in a CommonJS namespace default (0.83826ms)\n✔ retains object plugins that expose an apply method (0.094771ms)\n✔ accepts a callable named export for service providers (0.130397ms)\n✔ the Koishi server parses request bodies with the maintained koa-body override (211.780258ms)\n✔ Koishi stdio worker initializes, dispatches natively, calls the gateway, and shuts down (3111.59036ms)\nℹ tests 17\nℹ suites 0\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5749.967176\n",
+    "windows-koa-body-server.log": "✔ the Koishi server parses request bodies with the maintained koa-body override (54.4397ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 327.2187\n",
+    "evidence-hash.log": "✔ accepts the recorded S2-07 report hash from an LF checkout (18.57183ms)\n✔ still rejects text changes beyond line endings (0.340881ms)\n✔ accepts an LF digest from a CRLF checkout (0.20231ms)\n✔ does not normalize invalid UTF-8 bytes (0.160768ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 110.560456\n",
+    "validation-docs.log": "{\n  \"status\": \"passed\",\n  \"documents\": 37,\n  \"local_links\": 1013,\n  \"indexed_historical_markdown\": 17,\n  \"features\": 82,\n  \"failures\": []\n}\n"
+  },
+  "probe_sources": {
+    "cross-spawn.cjs": "const fs = require('node:fs');\nconst path = require('node:path');\nconst assert = require('node:assert/strict');\nconst root=path.resolve(__dirname,'../..');\nconst directory=process.argv[2];\nconst spawn = require(path.join(directory,'node_modules/cross-spawn'));\nconst version = require(path.join(directory,'node_modules/cross-spawn/package.json')).version;\nconst work = fs.mkdtempSync(path.join(__dirname,'spawn-'));\nconst forward=path.join(work,'forward.cmd');\nfs.writeFileSync(forward,`@echo off\\r\\n\"${process.execPath}\" \"${path.join(__dirname,'echo-args.cjs')}\" %*\\r\\n`);\ntry {\n const normal=spawn.sync(forward,['hello world','normal'],{cwd:work,encoding:'utf8',timeout:5000});\n assert.equal(normal.status,0,normal.stderr);assert.deepEqual(JSON.parse(normal.stdout.trim()),['hello world','normal']);\n const input='\" & echo INJECTED>marker.txt & \"';\n const result=spawn.sync(forward,[input],{cwd:work,encoding:'utf8',timeout:5000});\n const injected=fs.existsSync(path.join(work,'marker.txt'));\n const observation={platform:process.platform,node:process.version,version,normal_arguments:'passed',marker_created:injected,status:result.status,stdout:result.stdout,stderr:result.stderr};\n console.log(JSON.stringify(observation));\n if(process.argv[3]==='baseline')assert.equal(injected,true,'baseline must demonstrate the regression');\n else {assert.equal(injected,false,'command injection');assert.equal(result.status,0,result.stderr);assert.deepEqual(JSON.parse(result.stdout.trim()),[input]);assert.throws(()=>spawn.sync(forward,['line\\nbreak'],{cwd:work}),TypeError);}\n} finally {fs.rmSync(work,{recursive:true,force:true});}\n",
+    "echo-args.cjs": "console.log(JSON.stringify(process.argv.slice(2)));\n",
+    "ws.cjs": "const assert=require('node:assert/strict');\nconst path=require('node:path');\nconst root=path.resolve(__dirname,'../..');\nconst {WebSocket,WebSocketServer}=require(path.join(root,'hosts/koishi/node_modules/ws'));\nconst timer=setTimeout(()=>{console.error('probe timeout');process.exit(1)},5000);\nconst wss=new WebSocketServer({host:'127.0.0.1',port:0,maxPendingAutoPongs:2});\nwss.on('listening',()=>{const client=new WebSocket(`ws://127.0.0.1:${wss.address().port}`);client.on('error',()=>{});});\nwss.on('connection',server=>{\n assert.equal(server._maxPendingAutoPongs,2);\n let sends=0,terminated=false;\n // Withhold completion callbacks to model an unread peer with bounded memory.\n server.pong=()=>{sends++;};\n const terminate=server.terminate.bind(server);\n server.terminate=()=>{terminated=true;terminate();};\n server._receiver.emit('ping',Buffer.alloc(1));\n server._receiver.emit('ping',Buffer.alloc(1));\n server._receiver.emit('ping',Buffer.alloc(1));\n assert.equal(sends,2);assert.equal(terminated,true);\n server.on('close',()=>wss.close(()=>{clearTimeout(timer);console.log(JSON.stringify({version:require(path.join(root,'hosts/koishi/node_modules/ws/package.json')).version,pings:3,pong_sends:sends,terminated_at_limit:terminated,bounded_backpressure_simulation:true}));}));\n});\n"
+  },
+  "limitations": [
+    "Windows security and parser probes ran on Node 24.22.1; the locked Linux local suites ran on Node 24.20.0. Hosted Windows/Linux checks are tracked separately.",
+    "The ws probe withholds completion callbacks on a real loopback connection to simulate backpressure deterministically: only three one-byte ping events are injected; it is not an unbounded resource-exhaustion load test.",
+    "The full Lab run used the combined four Dependabot changes. After the koa-body override, the affected Koishi suite/MCP and server-parser regression were rerun.",
+    "No frozen plugin artifact, catalog/matrix, historical report, release tag or published release binary is changed. Existing release assets were not rebuilt.",
+    "The initial feature status used an invalid underscore spelling; docs rejected it. It was corrected to in-progress and active_feature was set, after which docs passed."
+  ],
+  "lock_sha256": {
+    "hosts/koishi/package-lock.json": "933a778432da0821ffebe2694c1bc33685ec2fb786aa3701e490f40564d9809b",
+    "clients/reference/package-lock.json": "8c9e4f9ea62eca5774f3b379ca086bafefe0419ea8c869bbfd097a1e7385da5a",
+    "lab/uv.lock": "b68a9f24e918195cfb8cff64c0340cc76dc8f1c7f591f1d3a8ca6706cd03cb1f"
+  },
+  "final_readback": {
+    "captured_at": "2026-12-03T09:33:49.112334+00:00",
+    "canonical_main": "fadcf53e8654b231f7b4eaa42046b1aaf7ffef7e",
+    "open_alerts": [],
+    "open_dependabot_prs": [],
+    "open_prs": [],
+    "main_lock_sha256": {
+      "hosts/koishi/package-lock.json": "933a778432da0821ffebe2694c1bc33685ec2fb786aa3701e490f40564d9809b",
+      "clients/reference/package-lock.json": "8c9e4f9ea62eca5774f3b379ca086bafefe0419ea8c869bbfd097a1e7385da5a",
+      "lab/uv.lock": "b68a9f24e918195cfb8cff64c0340cc76dc8f1c7f591f1d3a8ca6706cd03cb1f"
+    }
+  },
+  "supplemental_commands": [
+    {
+      "argv": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "koa-body-lock.log"
+    },
+    {
+      "argv": [
+        "npm",
+        "ci"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "koa-body-ci.log"
+    },
+    {
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "koa-body-final-tests.log"
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "test:mcp"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "koa-body-mcp.log"
+    },
+    {
+      "argv": [
+        "npm",
+        "ls",
+        "koa-body",
+        "zod",
+        "cross-spawn",
+        "ws",
+        "--all"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "koa-body-tree.log"
+    },
+    {
+      "argv": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "cwd": "hosts/koishi",
+      "exit_code": 0,
+      "output_key": "additional_fix.after.audit"
+    },
+    {
+      "argv": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "cwd": "clients/reference",
+      "exit_code": 0,
+      "output_key": "reference_audit"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "--project",
+        "lab",
+        "--python",
+        "3.12.14",
+        "python",
+        "-m",
+        "unittest",
+        "lab.tests.test_scenario_generator",
+        "lab.tests.test_p7_stateful",
+        "lab.tests.test_p7_differential_campaign",
+        "-v"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "hypothesis-focused.log"
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "hosts/koishi/tests/server-body.test.mjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "koa-body-server.log"
+    },
+    {
+      "argv": [
+        "/mnt/c/Program Files/nodejs/node.exe",
+        "--test",
+        "hosts/koishi/tests/server-body.test.mjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "windows-koa-body-server.log"
+    },
+    {
+      "argv": [
+        "node",
+        ".work/dependabot-probes/ws.cjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "ws-limit.log"
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "scripts/evidence-hash.test.mjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "evidence-hash.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "init.sh",
+        "docs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "validation-docs.log"
+    },
+    {
+      "argv": [
+        "/mnt/c/Program Files/nodejs/node.exe",
+        ".work/dependabot-probes/cross-spawn.cjs",
+        "E:\\stella\\Ligamina\\hosts\\koishi",
+        "baseline"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "windows-spawn-baseline.log"
+    },
+    {
+      "argv": [
+        "/mnt/c/Program Files/nodejs/node.exe",
+        ".work/dependabot-probes/cross-spawn.cjs",
+        "E:\\stella\\Ligamina-dependabot-20261203\\hosts\\koishi"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "windows-spawn-koishi.log"
+    },
+    {
+      "argv": [
+        "/mnt/c/Program Files/nodejs/node.exe",
+        ".work/dependabot-probes/cross-spawn.cjs",
+        "E:\\stella\\Ligamina-dependabot-20261203\\clients\\reference"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "output_key": "windows-spawn-reference.log"
+    }
+  ]
+}

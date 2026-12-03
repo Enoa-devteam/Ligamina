@@ -5914,6 +5914,23 @@
         "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt"
       ],
       "plan_path": "docs/plans/2026-12-03-issue-126-astrbot-4.29.4.md"
+    },
+    {
+      "id": "feat-083",
+      "task_id": "DEPENDABOT-20261203",
+      "name": "审查剩余 Dependabot PR 并修复安全告警",
+      "description": "统一跟踪 #128、#130、#131、#132 的依赖维护；修复 cross-spawn 与 ws 告警，保留冻结插件与历史证据。 审计发现默认 Koishi 的 koa-body 6.0.1→zod 3.25.76（GHSA-mrhx-c7xc-m3w5）；先记录 scope 扩展，另行覆写 koa-body 到安装样例已验证的 8.0.1，避免 zod 跨主版本直接覆写。",
+      "dependencies": [
+        "feat-078"
+      ],
+      "status": "done",
+      "done_when": "四个 PR diff 与上游修复版本经审查；锁定安装、受影响 Node/MCP 和 Lab 测试通过；必需 CI 通过后合入，三条基线告警逐项 fixed，开放 Dependabot PR 与告警复核为零；证据与交接完整。",
+      "evidence": "2026-12-03 complete: Dependabot #128/#130/#131/#132 and supplemental fix #138 merged to main@fadcf53e; all five PRs passed six hosted checks. #1416/#1417/#1418 individually fixed, final open Dependabot alerts/PRs zero; main lock bytes match verified local locks. Local Lab 457 OK, Hypothesis 42 OK, Koishi 17/MCP 2/reference 25 OK; both npm audits zero. Windows old cross-spawn injection reproduced with a harmless marker; both 7.1.2 copies prevent it. Bounded ws auto-Pong and Linux/Windows actual Koishi JSON/form/multipart parser checks passed. Historical artifacts/reports/releases unchanged. Full commands, outputs, heads, merge records and hashes are in the report.",
+      "evidence_paths": [
+        "outputs/acceptance/dependabot-security-20261203.json",
+        "outputs/acceptance/dependabot-security-20261203.json.sha256",
+        "hosts/koishi/tests/server-body.test.mjs"
+      ]
     }
   ]
 }
