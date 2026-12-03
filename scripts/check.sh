@@ -35,6 +35,7 @@ uv run --locked --project hosts/nonebot --python 3.12.14 python hosts/nonebot/te
 uv run --locked --project hosts/astrbot --python 3.12.14 python hosts/astrbot/tests/bridge_smoke.py
 uv run --locked --project hosts/astrbot --python 3.12.14 python hosts/astrbot/tests/event_parity.py
 uv run --locked --project hosts/astrbot --python 3.12.14 python hosts/astrbot/tests/frame_encoding.py
+uv run --locked --project hosts/astrbot/profiles/4.29.4 --python 3.12.14 python -m lab.astrbot_profile_smoke --profile 4.29.4 --output outputs/acceptance/ci-astrbot-4.29.4-linux.json --overwrite
 uv run --locked --project hosts/nonebot --python 3.12.14 python hosts/nonebot/tests/worker_smoke.py
 
 (

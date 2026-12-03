@@ -51,6 +51,7 @@ jobs:
           cache-dependency-glob: |
             hosts/nonebot/uv.lock
             hosts/astrbot/uv.lock
+            hosts/astrbot/profiles/4.29.4/uv.lock
             lab/uv.lock
           github-token: ${{ github.token }}
 
@@ -76,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-evidence-${{ matrix.platform }}
-          path: outputs/acceptance/ci-smoke-${{ matrix.platform }}.json
+          path: |
+            outputs/acceptance/ci-smoke-${{ matrix.platform }}.json
+            outputs/acceptance/ci-astrbot-4.29.4-${{ matrix.platform }}.json*
           if-no-files-found: warn
           retention-days: 30
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "active_feature": null,
   "next_feature": null,
   "features": [
@@ -5894,6 +5894,26 @@
         "outputs/acceptance/release-0.1.1-20261202.json.sha256"
       ],
       "plan_path": "docs/plans/2026-12-02-release-0.1.1.md"
+    },
+    {
+      "id": "feat-082",
+      "task_id": "ISSUE-126",
+      "name": "AstrBot 4.29.4 独立运行验收",
+      "description": "为 issue #126 新增独立 Host/native profiles；保留 4.29.1 默认与历史工件。",
+      "dependencies": [
+        "feat-078"
+      ],
+      "status": "done",
+      "done_when": "4.29.4 Host/native 清单绑定 wheel、依赖锁和镜像摘要；Windows Host smoke 与 Linux 隔离 Worker 原生/联邦冻结工具用例通过；4.29.1 原件不改写，验证与交接完整。",
+      "evidence": "2026-12-03: independent AstrBot 4.29.4 Host/native profiles preserve the default and historical 4.29.1 identities. Local Windows 11 and Linux/WSL2 Host probes 3/3 each; hosted Windows/Linux candidate probes 3/3 each. New digest-pinned runtime/tool images passed 10 boundary probes and current Worker admission. Eight frozen AB-05 cases × three fresh attempts passed on both Federated and stock-native paths (24+24), with equivalent Oracles, matching extra wheel hashes, zero Gateway leaks and all Worker cleanup confirmed. Full Lab 456/456 and affected negative tests 19/19 passed. Implementation 3df3c08 passed all six hosted CI checks. Reports bind original framework wheel/source, both locks, full native tree/archive, images and plugin artifact hashes. Initial missing-cache failure preceded dispatch; all three original ZIPs were restored and verified. No historical report/matrix or default release profile was rewritten. See outputs/acceptance/issue-126-astrbot-4.29.4-acceptance-20261203.json.",
+      "evidence_paths": [
+        "docs/plans/2026-12-03-issue-126-astrbot-4.29.4.md",
+        "outputs/acceptance/issue-126-astrbot-4.29.4-acceptance-20261203.json",
+        "outputs/acceptance/issue-126-astrbot-4.29.4-acceptance-20261203.json.sha256",
+        "hosts/astrbot/profiles/4.29.4/uv.lock",
+        "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt"
+      ],
+      "plan_path": "docs/plans/2026-12-03-issue-126-astrbot-4.29.4.md"
     }
   ]
 }

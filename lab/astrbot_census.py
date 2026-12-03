@@ -172,13 +172,13 @@ def _requirement_name(line: str) -> str:
     return re.split(r"[\s<>=!~;\[(@]", line.strip(), maxsplit=1)[0].lower().replace("_", "-").replace(".", "-")
 
 
-def locked_names() -> set[str]:
-    return {_requirement_name(line) for line in constraints_text().splitlines() if line}
+def locked_names(lock_file: Path = LOCK_FILE) -> set[str]:
+    return {_requirement_name(line) for line in constraints_text(lock_file).splitlines() if line}
 
 
-def constraints_text() -> str:
+def constraints_text(lock_file: Path = LOCK_FILE) -> str:
     lines = []
-    for line in LOCK_FILE.read_text(encoding="utf-8").splitlines():
+    for line in lock_file.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith(("#", "--hash")) or line.startswith("--"):
             continue
@@ -281,14 +281,14 @@ def _run_download(container: str, bundle: Path, proxy_env: list[str], resource_l
     )
 
 
-def prepare_bundle(bundle: Path, entry: dict[str, Any], cache_root: Path) -> dict[str, Any]:
+def prepare_bundle(bundle: Path, entry: dict[str, Any], cache_root: Path, *, lock_file: Path = LOCK_FILE) -> dict[str, Any]:
     bundle.mkdir(parents=True)
     (bundle / "wheelhouse").mkdir()
     artifact = cache_root / entry["artifact"]["cache_path"]
     if _sha256(artifact) != entry["artifact"]["computed_digests"]["sha256"]:
         raise ValueError(f"cached archive differs from the frozen digest: {entry['registry_entry_id']}")
     plugin_name, name_source = extract_plugin(artifact, entry["inspection"]["plugin_root"], bundle / "plugin")
-    locked = locked_names()
+    locked = locked_names(lock_file)
     requirements, satisfied = [], []
     for line in entry["inspection"].get("requirements") or []:
         if line.startswith(("-", "git+", "http:", "https:")):
@@ -296,7 +296,7 @@ def prepare_bundle(bundle: Path, entry: dict[str, Any], cache_root: Path) -> dic
             continue
         (satisfied if _requirement_name(line) in locked else requirements).append(line)
     (bundle / "requirements.txt").write_text("\n".join(requirements) + ("\n" if requirements else ""), encoding="utf-8")
-    (bundle / "constraints.txt").write_text(constraints_text(), encoding="utf-8")
+    (bundle / "constraints.txt").write_text(constraints_text(lock_file), encoding="utf-8")
     host = bundle / "project" / "hosts" / "astrbot" / "ligamina_astrbot"
     host.mkdir(parents=True)
     for name in HOST_FILES:

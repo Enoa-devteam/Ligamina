@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "astrbot_host_profile_smoke",
+  "collected_at_utc": "2026-12-03T07:54:25.259358+00:00",
+  "runtime_profile": {
+    "id": "astrbot-4.29.4",
+    "astrbot_version": "4.29.4",
+    "python_version": "3.12.14",
+    "host_project_path": "hosts/astrbot/profiles/4.29.4",
+    "host_pyproject_sha256": "6fb9e95969133fd5409cae97dc9a67375adac94e24e07d196e90d780ce0d1b40",
+    "host_lock_sha256": "4617201998260fe99d402318246f4d8bbd7f8e883fd0554a804089a3c16e6cd1",
+    "requirements_lock_path": "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt",
+    "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+    "framework_wheels": [
+      {
+        "url": "https://files.pythonhosted.org/packages/b2/82/e7834f2b0f3347c2f7bef532ee7ecfea780a79df143016efd9442ab65075/astrbot-4.29.4-py3-none-any.whl",
+        "hash": "sha256:189e9b07bff6fb91fe0ebaa3e9273af6b028f190023dcc43cbbbe4d3ec00a5b5",
+        "size": 7273523,
+        "upload-time": "2026-10-31T12:00:02.467Z"
+      }
+    ],
+    "framework_sdist": {
+      "url": "https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz",
+      "hash": "sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698",
+      "size": 12420983,
+      "upload-time": "2026-10-31T12:00:05.665Z"
+    }
+  },
+  "environment": {
+    "os": "Linux",
+    "release": "7.0.0-1018-aws",
+    "architecture": "x86_64",
+    "python_version": "3.12.14",
+    "astrbot_version": "4.29.4"
+  },
+  "scope": "self-authored Host fixtures only; no Windows Sandbox or third-party plugin admission claim",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "hosts/astrbot/tests/bridge_smoke.py"
+      ],
+      "output": [
+        "AstrBot bridge smoke passed"
+      ],
+      "script": "hosts/astrbot/tests/bridge_smoke.py",
+      "script_sha256": "1f94cb923eafbaf9bd8606477a914ffb727bfdfe3ed31d0908363c1841d5425c",
+      "exit_code": 0,
+      "stdout_sha256": "aacd38604cd7f85aa388cd9f20c7db37123d44701f54ee091b5394f2bd3d73b4",
+      "stderr_sha256": "c135452ff2b99289eccd083b574fa2412264627a9f5b7266effac30859f54361"
+    },
+    {
+      "command": [
+        "python",
+        "hosts/astrbot/tests/event_parity.py"
+      ],
+      "output": [
+        "AstrBot event parity passed"
+      ],
+      "script": "hosts/astrbot/tests/event_parity.py",
+      "script_sha256": "abcd0e040e4246f79a5503c35b7be4279f73e6612a098dbcf71d19bafb7caebc",
+      "exit_code": 0,
+      "stdout_sha256": "0b37e6f57d2f15222582c8f15a86686b7b0efa1e533bc6b7058e3ce1c82db92d",
+      "stderr_sha256": "51aab86ebd1e377a260138439dd465a7fb7d5faf2086bfaf48a2d998e817633d"
+    },
+    {
+      "command": [
+        "python",
+        "hosts/astrbot/tests/frame_encoding.py"
+      ],
+      "output": [
+        "astrbot frame encoding checks passed"
+      ],
+      "script": "hosts/astrbot/tests/frame_encoding.py",
+      "script_sha256": "93bf229b51a88c484df1e9396d5a923b210bcab3f926a27912d6decc7636cd93",
+      "exit_code": 0,
+      "stdout_sha256": "c6ca8444f58ff77591f291a4fe00e912b52e62b25364387abf5245075458f2fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "passed"
+}

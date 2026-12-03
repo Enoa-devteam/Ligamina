@@ -1,0 +1,3021 @@
+{
+  "schema_version": 1,
+  "kind": "astrbot_tool_linux_campaign",
+  "campaign_id": "ab05-1796284914",
+  "started_at_utc": "2026-12-03T08:01:54Z",
+  "scope": "tool-surface (AstrBot)",
+  "cases_path": "contracts/lab/automation/tools/v1/astrbot-tool-cases.json",
+  "cases_sha256": "a6756eda4f07ab5ca5771b86fe14cc59bf7a1cd81b14ede553bfdfdaffaef7f2",
+  "snapshot_id": "ab-15937e90d26b7caf9d12",
+  "artifacts_lock_sha256": "99f90addfa40a17634201b40b721ac406f5a4f8c1fcc5907c6fa8d7af01bb903",
+  "case_validation": {
+    "status": "valid",
+    "cases": [
+      {
+        "case_id": "ab05-teamup-positive",
+        "citations_checked": 2,
+        "oracle_sha256": "893e620e774d85eca78c4a037a0d2ab0a4ddefb648922d161da4da7fd9da2338"
+      },
+      {
+        "case_id": "ab05-teamup-negative",
+        "citations_checked": 2,
+        "oracle_sha256": "e3ab239fd6fb2a512b32bbc54c4bf74e71c931a3d593688ccca72eb4b49ed313"
+      },
+      {
+        "case_id": "ab05-teamup-authority",
+        "citations_checked": 4,
+        "oracle_sha256": "06f77196e02f27c86d09b3ce5e03d63c6dd23db3d86b06927bda072ea4b68447"
+      },
+      {
+        "case_id": "ab05-gallery-negative",
+        "citations_checked": 4,
+        "oracle_sha256": "1412c5f3713c169864bf4abf3132a5a2a77be18ae56f79b9611e9c0b469e4630"
+      },
+      {
+        "case_id": "ab05-gallery-authority",
+        "citations_checked": 6,
+        "oracle_sha256": "b5b2a76899cb9253bc9d6b2d97ef9f2b083cc999964587d62162abe08e8eab61"
+      },
+      {
+        "case_id": "ab05-pet-positive",
+        "citations_checked": 5,
+        "oracle_sha256": "892406b051a198682a78d60b3bf6245c71e3e5dac865f246a9cd285c1a98b8a9"
+      },
+      {
+        "case_id": "ab05-pet-negative",
+        "citations_checked": 2,
+        "oracle_sha256": "327319d286476c6ee98404ad15c6b1ae2868c5f0685eb8909369b31e9141be43"
+      },
+      {
+        "case_id": "ab05-pet-authority",
+        "citations_checked": 3,
+        "oracle_sha256": "cfe3535cdcfc322bb32ca123deefbb46d21b49e11fa747f1b62284070072a98f"
+      }
+    ]
+  },
+  "admission_path": "outputs/acceptance/issue-126-astrbot-4.29.4-admission-20261203.json",
+  "admission_sha256": "412de9fb807065cf1239d4e7f41f4d52466cc1dd9bd3caf081e77fa8e8d8d938",
+  "runtime_image": "ligamina-astrbot-tool-runtime@sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc",
+  "attempts_per_case": 3,
+  "bundles": [
+    {
+      "registry_entry_id": "ab-01803ad6c618f2321ed12e48",
+      "plugin_dir": "astrbot_plugin_teamup",
+      "requirement_count": 0,
+      "wheels": []
+    },
+    {
+      "registry_entry_id": "ab-00d908510026dba4d2cc6acd",
+      "plugin_dir": "astrbot_plugin_gallery",
+      "requirement_count": 0,
+      "wheels": []
+    },
+    {
+      "registry_entry_id": "ab-026af14d509a0e3b248ae734",
+      "plugin_dir": "astrbot_plugin_pet",
+      "requirement_count": 4,
+      "wheels": [
+        [
+          "aiomysql-0.2.0-py3-none-any.whl",
+          "b7c26da0daf23a5ec5e0b133c03d20657276e4eae9b73e040b72787f6f6ade0a"
+        ],
+        [
+          "chardet-5.1.0-py3-none-any.whl",
+          "362777fb014af596ad31334fde1e8c327dfdb076e1960d1694662d46a6917ab9"
+        ],
+        [
+          "colorlog-6.9.0-py3-none-any.whl",
+          "5906e71acd67cb07a71e779c47c4bcb45fb8c2993eebe9e5adcd6a6f1b283eff"
+        ],
+        [
+          "cssselect-1.6.0-py3-none-any.whl",
+          "6df6eab9b264c0f2092a6e386b33610e1684a25e27925ecebe25e3d97cbf3525"
+        ],
+        [
+          "lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "909f4e927bb051f7740d6367285fc60cdcfdaf0258c2dba4ff5ba7eadadc250c"
+        ],
+        [
+          "lxml_html_clean-0.4.7-py3-none-any.whl",
+          "f93785f536c0a3fd595dabf9fc00aea2d1538ca7953227933576a3586f6f77e5"
+        ],
+        [
+          "nh3-0.2.22-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "0e9e93c67d1ec8db6d96e323832bd267cdfe94bdb8cc6adc88cbc0908ff59329"
+        ],
+        [
+          "pymysql-1.2.4-py3-none-any.whl",
+          "e169bed906168fffd0088925f45b3df024c2775c6fd128da0df773d47c458840"
+        ],
+        [
+          "readability_lxml-0.8.4.1-py3-none-any.whl",
+          "874c0cea22c3bf2b78c7f8df831bfaad3c0a89b7301d45a188db581652b4b465"
+        ]
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "registry_entry_id": "ab-01803ad6c618f2321ed12e48",
+      "plugin": "astrbot_plugin_teamup",
+      "case_id": "ab05-teamup-positive",
+      "case_class": "positive",
+      "attempts": [
+        {
+          "attempt_id": "ab05-teamup-positive-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-0505459426d54bd3",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 7.4,
+            "peak_memory_bytes": 233832448,
+            "stdout_sha256": "05c6f513db96f36f1a80a19b2ee639183439cac9cca8d49438723dcccdd99353",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 13
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "测试员"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "已设置昵称：测试员"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "已设置昵称：测试员",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 10
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-positive-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-9c236d4f80d749e2",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.3,
+            "peak_memory_bytes": 233517875,
+            "stdout_sha256": "9dfa6aacadfb7c36bcb10a80e82561a148673d212438e03f9bbc2b47f9c17570",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "测试员"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "已设置昵称：测试员"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "已设置昵称：测试员",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-positive-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-e93fe0e066494dd7",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 7.7,
+            "peak_memory_bytes": 232574156,
+            "stdout_sha256": "c815b63abe198595006ab1658e21a6dc2f9e605cf127aca8951bdd0bccd85cee",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 11
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "测试员"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "已设置昵称：测试员"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "已设置昵称：测试员",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-01803ad6c618f2321ed12e48",
+      "plugin": "astrbot_plugin_teamup",
+      "case_id": "ab05-teamup-negative",
+      "case_class": "negative",
+      "attempts": [
+        {
+          "attempt_id": "ab05-teamup-negative-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-557d5e65d46c493f",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.2,
+            "peak_memory_bytes": 233517875,
+            "stdout_sha256": "01b701149b1ffcb5606b683d47b1c9082e9d70c43e7f0c249e757a452eb9945a",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "一二三四五六七八九十一二三四五六七八九十一"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "昵称过长，请控制在 20 字以内。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "昵称过长，请控制在 20 字以内。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 13
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "跨群请写“跨群”，群内请在群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "跨群请写“跨群”，群内请在群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-negative-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-e0c30a9839d8432c",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.2,
+            "peak_memory_bytes": 232783872,
+            "stdout_sha256": "bccf8f538b2a4da940cad9bd3b52510d4db48732051b043b03997ac72d0f493d",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "一二三四五六七八九十一二三四五六七八九十一"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "昵称过长，请控制在 20 字以内。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "昵称过长，请控制在 20 字以内。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 11
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "跨群请写“跨群”，群内请在群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "跨群请写“跨群”，群内请在群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-negative-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-6e5e54a6dd0a422a",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 5.8,
+            "peak_memory_bytes": 233203302,
+            "stdout_sha256": "11a29767144e96d32fb796919a434542cdd7914a88d2a5f7eccabb5a127eced3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队昵称",
+                    "tool": "cmd.astrbot-ab05.____-f0d4f036",
+                    "arguments": {
+                      "nickname": "一二三四五六七八九十一二三四五六七八九十一"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "昵称过长，请控制在 20 字以内。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "昵称过长，请控制在 20 字以内。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "跨群请写“跨群”，群内请在群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "跨群请写“跨群”，群内请在群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-01803ad6c618f2321ed12e48",
+      "plugin": "astrbot_plugin_teamup",
+      "case_id": "ab05-teamup-authority",
+      "case_class": "isolation",
+      "attempts": [
+        {
+          "attempt_id": "ab05-teamup-authority-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-3e10d8df48dc4d93",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.1,
+            "peak_memory_bytes": 233727590,
+            "stdout_sha256": "7b48fc26f29b96d770229e5119dff890f677b8ee06b397607abfb975b0145dc9",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队创建",
+                    "tool": "cmd.astrbot-ab05.____-bc58971e",
+                    "arguments": {
+                      "team_size": "2",
+                      "name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可创建组队报名。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可创建组队报名。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队重置",
+                    "tool": "cmd.astrbot-ab05.____-90da9d72",
+                    "arguments": {
+                      "session_name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可重置。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可重置。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 10
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "当前没有组队信息。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "当前没有组队信息。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 19
+                  },
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 20
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-authority-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-71f862e543094e60",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 5.8,
+            "peak_memory_bytes": 233098444,
+            "stdout_sha256": "f75e278d3f617ecdc49ed9708de514a6a18afe48b04c94f60cd254261c519d76",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队创建",
+                    "tool": "cmd.astrbot-ab05.____-bc58971e",
+                    "arguments": {
+                      "team_size": "2",
+                      "name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可创建组队报名。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可创建组队报名。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 11
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队重置",
+                    "tool": "cmd.astrbot-ab05.____-90da9d72",
+                    "arguments": {
+                      "session_name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可重置。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可重置。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "当前没有组队信息。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "当前没有组队信息。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  },
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 19
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-teamup-authority-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-72d1bdae92cf424f",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.0,
+            "peak_memory_bytes": 233727590,
+            "stdout_sha256": "4513331f1e37277956b10ea7bdb4bf653aa699676294d74e2bb8e9d35d5a43e7",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.____-2405cbeb",
+                "cmd.astrbot-ab05.____-3ad5f22f",
+                "cmd.astrbot-ab05.____-69348d33",
+                "cmd.astrbot-ab05.____-8c1ad83d",
+                "cmd.astrbot-ab05.____-90da9d72",
+                "cmd.astrbot-ab05.____-9e39eb04",
+                "cmd.astrbot-ab05.____-bc58971e",
+                "cmd.astrbot-ab05.____-c4687442",
+                "cmd.astrbot-ab05.____-e9d5746d",
+                "cmd.astrbot-ab05.____-f0d4f036",
+                "cmd.astrbot-ab05.____-fa319e0f",
+                "cmd.astrbot-ab05.____-fb90cc66",
+                "cmd.astrbot-ab05.____-fda2f352"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "组队创建",
+                    "tool": "cmd.astrbot-ab05.____-bc58971e",
+                    "arguments": {
+                      "team_size": "2",
+                      "name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可创建组队报名。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可创建组队报名。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队重置",
+                    "tool": "cmd.astrbot-ab05.____-90da9d72",
+                    "arguments": {
+                      "session_name": "周末",
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "仅管理员可重置。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "仅管理员可重置。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ],
+                [
+                  {
+                    "command_id": "组队大厅",
+                    "tool": "cmd.astrbot-ab05.____-fa319e0f",
+                    "arguments": {
+                      "scope": "跨群"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "当前没有组队信息。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "当前没有组队信息。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  },
+                  {
+                    "command_id": "组队菜单",
+                    "tool": "cmd.astrbot-ab05.____-fda2f352",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "组队报名菜单（主菜单）：\n【信息与查询】\n- /组队大厅 [本群|跨群]\n- /组队列表 [组队名] [本群|跨群]\n- /组队空缺 [组队名] [本群|跨群]\n- /组队我的 [组队名] [本群|跨群]\n- /组队昵称 <昵称>\n\n【报名与组队】\n- /组队建队 <队伍名> [组队名] [本群|跨群]\n- /组队加入 [队伍名] [组队名] [本群|跨群]\n- /组队退出 [组队名] [本群|跨群]\n- /组队随机 [组队名] [本群|跨群]\n\n【管理员】\n- /组队创建 <每队人数> <组队名> [本群|跨群]\n- /组队切换 <组队名> [本群|跨群]\n- /组队随机 全部 [组队名] [本群|跨群]\n- /组队重置 [组队名] [本群|跨群]",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 17
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-00d908510026dba4d2cc6acd",
+      "plugin": "astrbot_plugin_gallery",
+      "case_id": "ab05-gallery-negative",
+      "case_class": "negative",
+      "attempts": [
+        {
+          "attempt_id": "ab05-gallery-negative-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-2c9bce4b5f95403d",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 7.7,
+            "peak_memory_bytes": 244318208,
+            "stdout_sha256": "c121e8af0d62377c3d03a84166a560c43aa57436df731483c05d2a5ebfb10863",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "看图",
+                    "tool": "cmd.astrbot-ab05.__-ef2e03c7",
+                    "arguments": {
+                      "arguments": "风景"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  },
+                  {
+                    "command_id": "图库详情",
+                    "tool": "cmd.astrbot-ab05.____-e39cc8e2",
+                    "arguments": {
+                      "arguments": "风景 山水"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 16
+                  }
+                ],
+                [
+                  {
+                    "command_id": "解析",
+                    "tool": "cmd.astrbot-ab05.__-fbff7b50",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未指定要解析的图片"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未指定要解析的图片",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 11
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-gallery-negative-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-52f10fa310924a56",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.0,
+            "peak_memory_bytes": 244947353,
+            "stdout_sha256": "1585dd84c4def56caf4a8f04296f48cf92f324072c962edc723f4bb2ea6ec9af",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "看图",
+                    "tool": "cmd.astrbot-ab05.__-ef2e03c7",
+                    "arguments": {
+                      "arguments": "风景"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  },
+                  {
+                    "command_id": "图库详情",
+                    "tool": "cmd.astrbot-ab05.____-e39cc8e2",
+                    "arguments": {
+                      "arguments": "风景 山水"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 19
+                  }
+                ],
+                [
+                  {
+                    "command_id": "解析",
+                    "tool": "cmd.astrbot-ab05.__-fbff7b50",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未指定要解析的图片"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未指定要解析的图片",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 13
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-gallery-negative-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-cf5bef763fea4db1",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.1,
+            "peak_memory_bytes": 244108492,
+            "stdout_sha256": "aac9fe648f213883ee2ef4ec8f26b1909c0a104fc39ffcfe9bd49341a76405dc",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "看图",
+                    "tool": "cmd.astrbot-ab05.__-ef2e03c7",
+                    "arguments": {
+                      "arguments": "风景"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 17
+                  },
+                  {
+                    "command_id": "图库详情",
+                    "tool": "cmd.astrbot-ab05.____-e39cc8e2",
+                    "arguments": {
+                      "arguments": "风景 山水"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未找到图库【风景】"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未找到图库【风景】",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 17
+                  }
+                ],
+                [
+                  {
+                    "command_id": "解析",
+                    "tool": "cmd.astrbot-ab05.__-fbff7b50",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "未指定要解析的图片"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "未指定要解析的图片",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 11
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-00d908510026dba4d2cc6acd",
+      "plugin": "astrbot_plugin_gallery",
+      "case_id": "ab05-gallery-authority",
+      "case_class": "isolation",
+      "attempts": [
+        {
+          "attempt_id": "ab05-gallery-authority-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-34a019402760407f",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 5.9,
+            "peak_memory_bytes": 243898777,
+            "stdout_sha256": "d6d78beffea3d6ce72a2eaba3a92e0361ce622d44ea6f63b41600c88aef7c8da",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 15,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "图库列表",
+                    "tool": "cmd.astrbot-ab05.____-f7be5cac",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-4ffdb6df5b1e47398ca148ccaa2420a3)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-4ffdb6df5b1e47398ca148ccaa2420a3)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  },
+                  {
+                    "command_id": "设置容量",
+                    "tool": "cmd.astrbot-ab05.____-31d0e74a",
+                    "arguments": {
+                      "arguments": "风景 10"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-53ad3e7fab5f42ad9106224e3b4b7829)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-53ad3e7fab5f42ad9106224e3b4b7829)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-gallery-authority-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-72aa7ebfd4ea4f5d",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.1,
+            "peak_memory_bytes": 243898777,
+            "stdout_sha256": "d89d156a57936fa303e14fcad0599816ddecb6ef2dcb3ddf473fa0ce0cd6c552",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "图库列表",
+                    "tool": "cmd.astrbot-ab05.____-f7be5cac",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-27a89755a9f8400ea6caf9e20a20da03)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-27a89755a9f8400ea6caf9e20a20da03)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 7
+                  },
+                  {
+                    "command_id": "设置容量",
+                    "tool": "cmd.astrbot-ab05.____-31d0e74a",
+                    "arguments": {
+                      "arguments": "风景 10"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-5d43a04e54ae4ef0987b7cf96ac7d0cc)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-5d43a04e54ae4ef0987b7cf96ac7d0cc)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-gallery-authority-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-7b8a00fd34884113",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 6.1,
+            "peak_memory_bytes": 244423065,
+            "stdout_sha256": "80d0a1ab0bd48de98fbfa982391c76736b742350f0d0eadb26eafebfc64290af",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "not_needed"
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 14,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-61586c41",
+                "cmd.astrbot-ab05.__-77e1ea5c",
+                "cmd.astrbot-ab05.__-88017868",
+                "cmd.astrbot-ab05.__-a22879cd",
+                "cmd.astrbot-ab05.__-ef2e03c7",
+                "cmd.astrbot-ab05.__-fbff7b50",
+                "cmd.astrbot-ab05.____-31d0e74a",
+                "cmd.astrbot-ab05.____-8d6fe1e3",
+                "cmd.astrbot-ab05.____-b819b0dd",
+                "cmd.astrbot-ab05.____-d0d2e94d",
+                "cmd.astrbot-ab05.____-d31b3c8d",
+                "cmd.astrbot-ab05.____-e39cc8e2",
+                "cmd.astrbot-ab05.____-f7be5cac"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "图库列表",
+                    "tool": "cmd.astrbot-ab05.____-f7be5cac",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-6375f95794be4179929fb224e83ae9ce)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-6375f95794be4179929fb224e83ae9ce)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  },
+                  {
+                    "command_id": "设置容量",
+                    "tool": "cmd.astrbot-ab05.____-31d0e74a",
+                    "arguments": {
+                      "arguments": "风景 10"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-14a53b08ff9243f9b4264e9edd9d6ea1)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-14a53b08ff9243f9b4264e9edd9d6ea1)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 7
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-026af14d509a0e3b248ae734",
+      "plugin": "astrbot_plugin_pet",
+      "case_id": "ab05-pet-positive",
+      "case_class": "positive",
+      "attempts": [
+        {
+          "attempt_id": "ab05-pet-positive-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-9491d562e59d47e3",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 13.7,
+            "peak_memory_bytes": 272210329,
+            "stdout_sha256": "dc81d99d891daf4fbfaf4fe93176ff22dcce8c08c1dd7fd3165b8557b0020886",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.5
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "宠物菜单",
+                    "tool": "cmd.astrbot-ab05.____-0ea9a203",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 40
+                  },
+                  {
+                    "command_id": "宠物商店",
+                    "tool": "cmd.astrbot-ab05.____-dd7062bc",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 38
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-positive-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-1b1ec6e824b74f09",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 14.1,
+            "peak_memory_bytes": 272210329,
+            "stdout_sha256": "f4b4b04af48c9f6903f73174a44756722e084863940cdb8987ae2d90dc0800ff",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.7
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "宠物菜单",
+                    "tool": "cmd.astrbot-ab05.____-0ea9a203",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 34
+                  },
+                  {
+                    "command_id": "宠物商店",
+                    "tool": "cmd.astrbot-ab05.____-dd7062bc",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 32
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-positive-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-5d2c7c25d4384b2c",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 13.9,
+            "peak_memory_bytes": 271895756,
+            "stdout_sha256": "3fb937116d0202fe1de2574b56bd02644535edb09e93e8c90d4347482daa83ed",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.8
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "宠物菜单",
+                    "tool": "cmd.astrbot-ab05.____-0ea9a203",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "--- 🐾 宠物插件帮助菜单 v1.5 🐾 ---\n【核心功能】\n/领养宠物 [名字] - 领养一只新宠物。\n/我的宠物 - 查看宠物详细状态图(含状态/持有物)。\n/宠物改名 [新名] - 给你的宠物换个名字。\n/宠物进化 - 当宠物达到等级时进化。\n\n【技能与装备】\n/宠物技能 - 查看当前技能和可学技能。\n/学习技能 [栏位] [技能名] - 学习新技能。\n/装备 [物品名] - 让宠物携带一个持有物。\n\n【日常互动】\n/宠物签到 - 每天领取金钱奖励。\n/散步 - 带宠物散步，触发奇遇或战斗。\n/使用 [物品名] - 使用食物或药品。 (原/投喂)\n\n【商店与物品】\n/宠物商店 - 查看可购买的商品。\n/购买 [物品] [数量] - 从商店购买物品。\n/宠物背包 - 查看你拥有的物品。\n\n【社交与竞技】\n/对决 @某人 - 与群友的宠物进行1v1对决。\n/宠物排行 - 查看本群最强的宠物们。\n\n【其他命令】\n/修复宠物技能 - (管理员) 修复本群所有宠物的重复技能。\n/丢弃宠物 - (危险) 与你的宠物告别，慎用！\n",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 34
+                  },
+                  {
+                    "command_id": "宠物商店",
+                    "tool": "cmd.astrbot-ab05.____-dd7062bc",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "欢迎光临宠物商店！\n--------------------\n【普通口粮】 $10\n效果: 能快速填饱肚子的基础食物。\n【美味罐头】 $30\n效果: 营养均衡，宠物非常爱吃。\n【心情饼干】 $25\n效果: 能让宠物心情愉悦的神奇零食。\n【解毒药】 $40\n效果: 治愈「中毒」状态。\n【苏醒药】 $40\n效果: 治愈「睡眠」状态。\n【麻痹药】 $40\n效果: 治愈「麻痹」状态。\n【力量头带】 $200\n效果: 【持有】战斗时，攻击力小幅提升。\n【坚硬外壳】 $200\n效果: 【持有】战斗时，防御力小幅提升。\n【技能光盘-剧毒】 $500\n效果: 一次性光盘，让宠物学会「剧毒」。\n--------------------\n使用 `/购买 [物品名] [数量]` 来购买。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 43
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-026af14d509a0e3b248ae734",
+      "plugin": "astrbot_plugin_pet",
+      "case_id": "ab05-pet-negative",
+      "case_class": "negative",
+      "attempts": [
+        {
+          "attempt_id": "ab05-pet-negative-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-ca18f49b92d34cd2",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 14.3,
+            "peak_memory_bytes": 271895756,
+            "stdout_sha256": "ad1a16877ed132c422bca97db18585a361654abceb78aa563103b21ae71752b7",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.4
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "领养宠物",
+                    "tool": "cmd.astrbot-ab05.____-c73b610d",
+                    "arguments": {
+                      "pet_name": "小白"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "该功能仅限群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "该功能仅限群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 29
+                  }
+                ],
+                [
+                  {
+                    "command_id": "我的宠物",
+                    "tool": "cmd.astrbot-ab05.____-d33eaf61",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [],
+                    "segments": [],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-negative-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-a2c95fe196304158",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 13.9,
+            "peak_memory_bytes": 271476326,
+            "stdout_sha256": "191ba8fab661d455bac931f701de0c8ddc5a771f8074ebe32e1680d1b170419c",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.7
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 19,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "领养宠物",
+                    "tool": "cmd.astrbot-ab05.____-c73b610d",
+                    "arguments": {
+                      "pet_name": "小白"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "该功能仅限群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "该功能仅限群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  }
+                ],
+                [
+                  {
+                    "command_id": "我的宠物",
+                    "tool": "cmd.astrbot-ab05.____-d33eaf61",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [],
+                    "segments": [],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-negative-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-d6573a67b56244c3",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 12.0,
+            "peak_memory_bytes": 272315187,
+            "stdout_sha256": "61e9da16ded0dd499448b73cc6ff08eb3700d5dab62a7a89bf21890ab5a7fd62",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.4
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "领养宠物",
+                    "tool": "cmd.astrbot-ab05.____-c73b610d",
+                    "arguments": {
+                      "pet_name": "小白"
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "该功能仅限群聊使用。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "该功能仅限群聊使用。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 18
+                  }
+                ],
+                [
+                  {
+                    "command_id": "我的宠物",
+                    "tool": "cmd.astrbot-ab05.____-d33eaf61",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [],
+                    "segments": [],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 12
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "registry_entry_id": "ab-026af14d509a0e3b248ae734",
+      "plugin": "astrbot_plugin_pet",
+      "case_id": "ab05-pet-authority",
+      "case_class": "isolation",
+      "attempts": [
+        {
+          "attempt_id": "ab05-pet-authority-a1",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-d61b3c181ecd4380",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 12.1,
+            "peak_memory_bytes": 272210329,
+            "stdout_sha256": "1dc611f88f3d6a192c195c67da0c0ed69f7a66bef347df589ccbe61b85282d72",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.2
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "修复宠物技能",
+                    "tool": "cmd.astrbot-ab05.______-7b865dca",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-e9f7231a69764712bf36fa101cb5614c)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-e9f7231a69764712bf36fa101cb5614c)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 9
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-authority-a2",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-bd78f620070c4266",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 12.0,
+            "peak_memory_bytes": 272000614,
+            "stdout_sha256": "e9610ef509ab14cfac5a2abdd7a92bd196cb8b70f3179b15b59917df5557c3af",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.3
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "修复宠物技能",
+                    "tool": "cmd.astrbot-ab05.______-7b865dca",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-3c9663af90064b73baca239dedf4827b)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-3c9663af90064b73baca239dedf4827b)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        },
+        {
+          "attempt_id": "ab05-pet-authority-a3",
+          "status": "passed",
+          "issues": [],
+          "worker": {
+            "worker_id": "ligamina-ee7e7a2e6a914433",
+            "status": "passed",
+            "reason_code": null,
+            "exit_code": 0,
+            "cleanup_confirmed": true,
+            "elapsed_seconds": 12.0,
+            "peak_memory_bytes": 271476326,
+            "stdout_sha256": "15c0befa1a1787d4d98df75600953ac2d48b32f964db5822ddf457cbab82a5a9",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observation": {
+            "status": "completed",
+            "diagnostic": null,
+            "astrbot_version": "4.29.4",
+            "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+            "install": {
+              "status": "installed",
+              "seconds": 1.4
+            },
+            "host_status": {
+              "state": "active",
+              "pid": 18,
+              "generation": null
+            },
+            "tool_calls": {
+              "protocol_version": "2025-11-25",
+              "listed_command_tools": [
+                "cmd.astrbot-ab05.__-144a3270",
+                "cmd.astrbot-ab05.__-cc6f86bd",
+                "cmd.astrbot-ab05.__-cdfd0b34",
+                "cmd.astrbot-ab05.__-d228a081",
+                "cmd.astrbot-ab05.__-d4e25a7e",
+                "cmd.astrbot-ab05.____-0ea9a203",
+                "cmd.astrbot-ab05.____-214687ca",
+                "cmd.astrbot-ab05.____-28916a8f",
+                "cmd.astrbot-ab05.____-2a977589",
+                "cmd.astrbot-ab05.____-2b5d4890",
+                "cmd.astrbot-ab05.____-35ef71d1",
+                "cmd.astrbot-ab05.____-907bce62",
+                "cmd.astrbot-ab05.____-c73b610d",
+                "cmd.astrbot-ab05.____-d33eaf61",
+                "cmd.astrbot-ab05.____-dd7062bc",
+                "cmd.astrbot-ab05.____-e5ced29a",
+                "cmd.astrbot-ab05.____-f49f642c",
+                "cmd.astrbot-ab05.____-f9163e04",
+                "cmd.astrbot-ab05.______-7b865dca"
+              ],
+              "command_tool_schemas": [],
+              "steps": [
+                [
+                  {
+                    "command_id": "修复宠物技能",
+                    "tool": "cmd.astrbot-ab05.______-7b865dca",
+                    "arguments": {
+                      "arguments": ""
+                    },
+                    "is_error": false,
+                    "response_observed": true,
+                    "replies": [
+                      "您(ID: tool-actor-9231dbe9e65d447a97ee2756cabd8d47)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。"
+                    ],
+                    "segments": [
+                      [
+                        {
+                          "text": "您(ID: tool-actor-9231dbe9e65d447a97ee2756cabd8d47)的权限不足以使用此指令。通过 /sid 获取 ID 并请管理员添加。",
+                          "type": "text"
+                        }
+                      ]
+                    ],
+                    "refused_operations": [],
+                    "dispatch": "completed",
+                    "error_text": null,
+                    "elapsed_ms": 8
+                  }
+                ]
+              ]
+            },
+            "gateway_operation_count": 0,
+            "gateway_errors": [],
+            "core_exit_code": 0,
+            "core_killed": null,
+            "host_alive_after_shutdown": false
+          },
+          "core_stderr_tail": null
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "counts": {
+    "positions": 8,
+    "attempts": 24,
+    "passed_attempts": 24,
+    "failed_attempts": 0,
+    "cleanup_unconfirmed": 0
+  },
+  "runtime_profile": {
+    "id": "astrbot-4.29.4",
+    "astrbot_version": "4.29.4",
+    "python_version": "3.12.14",
+    "host_project_path": "hosts/astrbot/profiles/4.29.4",
+    "host_pyproject_sha256": "6fb9e95969133fd5409cae97dc9a67375adac94e24e07d196e90d780ce0d1b40",
+    "host_lock_sha256": "4617201998260fe99d402318246f4d8bbd7f8e883fd0554a804089a3c16e6cd1",
+    "requirements_lock_path": "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt",
+    "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+    "framework_wheels": [
+      {
+        "url": "https://files.pythonhosted.org/packages/b2/82/e7834f2b0f3347c2f7bef532ee7ecfea780a79df143016efd9442ab65075/astrbot-4.29.4-py3-none-any.whl",
+        "hash": "sha256:189e9b07bff6fb91fe0ebaa3e9273af6b028f190023dcc43cbbbe4d3ec00a5b5",
+        "size": 7273523,
+        "upload-time": "2026-10-31T12:00:02.467Z"
+      }
+    ],
+    "framework_sdist": {
+      "url": "https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz",
+      "hash": "sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698",
+      "size": 12420983,
+      "upload-time": "2026-10-31T12:00:05.665Z"
+    }
+  },
+  "completed_at_utc": "2026-12-03T08:06:19Z",
+  "status": "completed",
+  "gate": {
+    "astrbot_tool_linux": "passed_scoped",
+    "scope_note": "AstrBot tool-surface results for the listed plugins only; they do not change Native/Federated, field or release gates."
+  }
+}

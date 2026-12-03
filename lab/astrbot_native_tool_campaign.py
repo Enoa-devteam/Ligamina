@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from lab.astrbot_runtime_profiles import VERSIONS, profile_identity, runtime_lock  # noqa: E402
+
 from lab.astrbot_tool_campaign import (  # noqa: E402
     CASES_PATH,
     DEFAULT_CACHE,
@@ -75,22 +77,24 @@ def _tree_sha256(root: Path) -> str:
     return digest.hexdigest()
 
 
-def _runtime_manifest(runtime_site: Path) -> dict[str, Any]:
+def _runtime_manifest(runtime_site: Path, profile: str = "4.29.1") -> dict[str, Any]:
     manifest_path = runtime_site / "runtime-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected_lock_sha256 = _sha256(ASTRBOT_LOCK_FILE.read_bytes())
+    expected_lock_sha256 = _sha256(runtime_lock(profile).read_bytes())
     if (manifest.get("schema_version") != 1
             or manifest.get("kind") != "astrbot_native_test_runtime"
             or manifest.get("python_version") != "3.12.14"
-            or manifest.get("astrbot_version") != "4.29.1"
+            or manifest.get("astrbot_version") != profile
             or manifest.get("requirements_lock_sha256") != expected_lock_sha256
             or manifest.get("site_packages_sha256") != _tree_sha256(runtime_site)
             or manifest.get("plugin_code_executed") is not False):
         raise ValueError("AstrBot native runtime manifest is invalid, stale, or not hash-locked")
+    if profile != "4.29.1" and manifest.get("runtime_profile") != profile_identity(profile):
+        raise ValueError("AstrBot runtime profile differs from the selected Host/native locks")
     return manifest
 
 
-def _runtime_archive_manifest(runtime_archive: Path) -> tuple[dict[str, Any], str, str]:
+def _runtime_archive_manifest(runtime_archive: Path, profile: str = "4.29.1") -> tuple[dict[str, Any], str, str]:
     """Validate the compressed runtime bundle without expanding it onto the mounted drive."""
     entries: dict[str, tarfile.TarInfo] = {}
     metadata_versions: dict[str, str] = {}
@@ -136,18 +140,20 @@ def _runtime_archive_manifest(runtime_archive: Path) -> tuple[dict[str, Any], st
                 metadata_versions[dist_name.casefold().replace("-", "_")] = version
     if manifest is None:
         raise ValueError("AstrBot runtime archive has no runtime-manifest.json")
-    expected_lock_sha256 = _sha256(ASTRBOT_LOCK_FILE.read_bytes())
+    expected_lock_sha256 = _sha256(runtime_lock(profile).read_bytes())
     if (manifest.get("schema_version") != 1
             or manifest.get("kind") != "astrbot_native_test_runtime"
             or manifest.get("python_version") != "3.12.14"
-            or manifest.get("astrbot_version") != "4.29.1"
-            or manifest.get("requirements_lock_path") != ASTRBOT_LOCK_FILE.relative_to(ROOT).as_posix()
+            or manifest.get("astrbot_version") != profile
+            or manifest.get("requirements_lock_path") != runtime_lock(profile).relative_to(ROOT).as_posix()
             or manifest.get("requirements_lock_sha256") != expected_lock_sha256
             or manifest.get("site_packages_sha256") != tree.hexdigest()
             or manifest.get("distribution_count") != len(metadata_versions)
-            or metadata_versions.get("astrbot") != "4.29.1"
+            or metadata_versions.get("astrbot") != profile
             or manifest.get("plugin_code_executed") is not False):
         raise ValueError("AstrBot runtime archive manifest, package metadata, or site digest is invalid")
+    if profile != "4.29.1" and manifest.get("runtime_profile") != profile_identity(profile):
+        raise ValueError("AstrBot runtime profile differs from the selected Host/native locks")
     return manifest, _sha256_file(runtime_archive), _sha256(manifest_bytes)
 
 
@@ -189,9 +195,17 @@ def _oracle_equivalent(case: dict[str, Any], native: list[list[list[str]]],
     return True
 
 
-def _validate_federated_report(path: Path, cases: dict[str, Any], lock: dict[str, Any], lock_path: Path) -> tuple[dict, str]:
+def _validate_federated_report(path: Path, cases: dict[str, Any], lock: dict[str, Any], lock_path: Path, *, profile: str = "4.29.1", image: str | None = None) -> tuple[dict, str]:
     report_bytes = path.read_bytes()
     report = json.loads(report_bytes)
+    if profile != "4.29.1":
+        identity = profile_identity(profile)
+        if report.get("runtime_profile") != identity or image is None or report.get("runtime_image") != image:
+            raise ValueError("Federated report belongs to a different AstrBot Host/native profile or image")
+        if any(attempt.get("observation", {}).get("astrbot_version") != profile
+               or attempt.get("observation", {}).get("requirements_lock_sha256") != identity["requirements_lock_sha256"]
+               for position in report.get("positions", []) for attempt in position.get("attempts", [])):
+            raise ValueError("Federated observations differ from the selected AstrBot version/lock")
     expected_cases = sum(len(entry["cases"]) for entry in cases["entries"])
     expected_attempts = expected_cases * ATTEMPTS
     if report.get("kind") != "astrbot_tool_linux_campaign" or report.get("status") != "completed":
@@ -251,13 +265,13 @@ def _federated_by_case(report: dict) -> dict[str, dict]:
 
 
 def _prepare_native_bundle(entry: dict[str, Any], lock_entry: dict[str, Any], bundle: Path,
-                           cache_root: Path) -> dict[str, Any]:
+                           cache_root: Path, *, lock_file: Path = ASTRBOT_LOCK_FILE) -> dict[str, Any]:
     """Bundle only the frozen plugin, its extra wheels and native runner inputs."""
     bundle.mkdir(parents=True)
     (bundle / "wheelhouse").mkdir()
     artifact = cache_root / lock_entry["artifact"]["cache_path"]
     plugin_name, name_source = extract_plugin(artifact, lock_entry["inspection"]["plugin_root"], bundle / "plugin")
-    runtime_locked = locked_names()
+    runtime_locked = locked_names(lock_file)
     requirements, satisfied = [], []
     for line in lock_entry["inspection"].get("requirements") or []:
         if line.startswith(("-", "git+", "http:", "https:")):
@@ -265,13 +279,14 @@ def _prepare_native_bundle(entry: dict[str, Any], lock_entry: dict[str, Any], bu
             continue
         (satisfied if _requirement_name(line) in runtime_locked else requirements).append(line)
     (bundle / "requirements.txt").write_text("\n".join(requirements) + ("\n" if requirements else ""), encoding="utf-8")
-    (bundle / "constraints.txt").write_text(constraints_text(), encoding="utf-8")
+    (bundle / "constraints.txt").write_text(constraints_text(lock_file), encoding="utf-8")
     (bundle / "side").mkdir()
     return {"plugin_dir": plugin_name, "plugin_dir_source": name_source, "requirement_count": len(requirements),
             "satisfied_by_runtime": satisfied}
 
 
 def run(options: argparse.Namespace) -> dict[str, Any]:
+    profile = getattr(options, "profile", "4.29.1")
     output = options.output.expanduser().absolute()
     if output.exists():
         raise FileExistsError(f"refusing to overwrite an existing P7-03 report: {output}")
@@ -280,7 +295,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
     if "@sha256:" not in options.image or options.image != admitted_image:
         raise ValueError("the Worker image must exactly match the sha256-pinned admitted image")
     runtime_archive = options.runtime_archive.expanduser().absolute()
-    runtime_manifest, runtime_archive_sha256, runtime_manifest_sha256 = _runtime_archive_manifest(runtime_archive)
+    runtime_manifest, runtime_archive_sha256, runtime_manifest_sha256 = _runtime_archive_manifest(runtime_archive, profile)
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     lock_path = options.snapshot / "artifacts.lock.json"
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
@@ -297,7 +312,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
             selected_entries.append({**entry, "cases": selected_cases})
     if requested_case_id is not None and sum(len(entry["cases"]) for entry in selected_entries) != 1:
         raise ValueError(f"requested P7-03 case does not resolve uniquely: {requested_case_id}")
-    federated, federated_sha256 = _validate_federated_report(options.federated_report, cases, lock, lock_path)
+    federated, federated_sha256 = _validate_federated_report(options.federated_report, cases, lock, lock_path, profile=profile, image=options.image)
     federated_positions = _federated_by_case(federated)
     output_bundle = options.bundle_root.expanduser().absolute()
     if output_bundle.exists():
@@ -312,7 +327,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
         "campaign_id": campaign_id,
         "started_at_utc": _now(),
         "status": "running",
-        "scope": "stock AstrBot 4.29.1 native command pipeline via private test platform; AB-05 frozen teamup/gallery/pet cases",
+        "scope": f"stock AstrBot {profile} native command pipeline via private test platform; AB-05 frozen teamup/gallery/pet cases",
         "native_side_sha256": _sha256((ROOT / "lab/astrbot_native_tool_side.py").read_bytes()),
         "bridge_imported": False,
         "cases_path": CASES_PATH.relative_to(ROOT).as_posix(),
@@ -336,10 +351,12 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
         "positions": [],
         "counts": {"positions": 0, "attempts": 0, "passed_attempts": 0, "failed_attempts": 0, "cleanup_unconfirmed": 0},
     }
+    if profile != "4.29.1":
+        report["runtime_profile"] = profile_identity(profile)
     stop = False
     for entry in selected_entries:
         bundle = output_bundle / entry["registry_entry_id"]
-        bundle_info = _prepare_native_bundle(entry, frozen[entry["registry_entry_id"]], bundle, options.cache_root)
+        bundle_info = _prepare_native_bundle(entry, frozen[entry["registry_entry_id"]], bundle, options.cache_root, lock_file=runtime_lock(profile))
         shutil.copy2(runtime_archive, bundle / "runtime-site.tar.gz")
         shutil.copy2(ROOT / "lab/astrbot_native_tool_side.py", bundle / "side" / "astrbot_native_tool_side.py")
         if bundle_info["requirement_count"]:
@@ -362,7 +379,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
                 raise RuntimeError(f"AB-05 Federated position missing: {case['case_id']}")
             for attempt_number in range(1, ATTEMPTS + 1):
                 attempt_id = f"{case['case_id']}-native-a{attempt_number}"
-                request = {"case_id": case["case_id"], "tool_calls": case["stimulus"]["tool_calls"],
+                request = {"astrbot_version": profile, "case_id": case["case_id"], "tool_calls": case["stimulus"]["tool_calls"],
                            "runtime_archive_sha256": runtime_archive_sha256,
                            "runtime_manifest_sha256": runtime_manifest_sha256,
                            "runtime_site_packages_sha256": runtime_manifest["site_packages_sha256"],
@@ -402,7 +419,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
                                       "exit_code": outcome.exit_code, "cleanup_confirmed": outcome.cleanup_confirmed,
                                       "elapsed_seconds": round(outcome.elapsed_seconds, 1), "peak_memory_bytes": outcome.peak_memory_bytes,
                                       "stdout_sha256": outcome.stdout_sha256, "stderr_sha256": outcome.stderr_sha256},
-                    "native_observation": {key: result.get(key) for key in ("status", "diagnostic", "install", "native_adapter", "bridge_imported", "tool_calls", "gateway_operation_count", "gateway_errors", "host_alive_after_shutdown")},
+                    "native_observation": {key: result.get(key) for key in ("status", "diagnostic", "astrbot_version", "install", "native_adapter", "bridge_imported", "tool_calls", "gateway_operation_count", "gateway_errors", "host_alive_after_shutdown")},
                 })
                 report["counts"]["attempts"] += 1
                 report["counts"]["passed_attempts" if not issues else "failed_attempts"] += 1
@@ -452,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bundle-root", type=Path, required=True)
     parser.add_argument("--federated-report", type=Path, default=DEFAULT_FEDERATED_REPORT)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", choices=VERSIONS, default="4.29.1")
     options = parser.parse_args(argv)
     report = run(options)
     print(json.dumps({"status": report["status"], "full_scope": report["full_scope"], "gate": report["gate"], "counts": report["counts"]}, ensure_ascii=False))
