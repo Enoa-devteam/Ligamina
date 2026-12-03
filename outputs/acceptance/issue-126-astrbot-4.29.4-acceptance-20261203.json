@@ -546,5 +546,39 @@
       "command": "git diff --check",
       "exit_code": 0
     }
+  },
+  "restartability_followup": {
+    "reason": "The full-check entrypoints reuse a disposable CI report path; explicitly allow replacement there while acceptance reports remain append-only by default.",
+    "runner_sha256": "7f42cc94f153b2510f8d9ff5a53b071d052198293136ad914ea17dbe4c5ef8de",
+    "first_smoke_output": [
+      "bridge_smoke.py: exit 0",
+      "event_parity.py: exit 0",
+      "frame_encoding.py: exit 0"
+    ],
+    "repeat_smoke_output": [
+      "bridge_smoke.py: exit 0",
+      "event_parity.py: exit 0",
+      "frame_encoding.py: exit 0"
+    ],
+    "repeat_command": "uv run --locked --project hosts/astrbot/profiles/4.29.4 --python 3.12.14 python -m lab.astrbot_profile_smoke --profile 4.29.4 --output /tmp/issue126-disposable-smoke.json --overwrite",
+    "repeat_status": "passed",
+    "report_without_overwrite": {
+      "exit_code": 1,
+      "diagnostic": "FileExistsError; existing report preserved"
+    },
+    "note": "Only the smoke CLI output policy and CI callsites changed after the original acceptance; the runtime, locks and Worker/native/Federated sources are unchanged.",
+    "guard_report_sha256_before_and_after": "6ba6b83ce2f736bff129b4c47e110b413d376ecd5b961c74412edf69d31926e3",
+    "documentation_check": {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "output": {
+        "status": "passed",
+        "documents": 37,
+        "local_links": 1011,
+        "indexed_historical_markdown": 17,
+        "features": 81,
+        "failures": []
+      }
+    }
   }
 }

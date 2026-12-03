@@ -18,8 +18,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=VERSIONS, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--overwrite", action="store_true", help="replace a disposable check report on repeated CI/local full checks")
     options = parser.parse_args()
-    if options.output.exists():
+    if options.output.exists() and not options.overwrite:
         raise FileExistsError(f"refusing to overwrite Host smoke evidence: {options.output}")
     observed = importlib.metadata.version("astrbot")
     if observed != options.profile or platform.python_version() != "3.12.14":
