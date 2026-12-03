@@ -17,6 +17,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from lab.astrbot_runtime_profiles import VERSIONS, profile_identity, runtime_lock  # noqa: E402
+
 LOCK = ROOT / "deploy/lab/linux/astrbot/requirements.lock.txt"
 EXPECTED_PYTHON = "3.12.14"
 EXPECTED_ASTRBOT = "4.29.1"
@@ -45,7 +50,8 @@ def _metadata_version(site: Path, distribution: str) -> str | None:
     return None
 
 
-def prepare_runtime(output: Path, *, python: str = sys.executable) -> dict[str, Any]:
+def prepare_runtime(output: Path, *, python: str = sys.executable, profile: str = EXPECTED_ASTRBOT) -> dict[str, Any]:
+    lock = runtime_lock(profile)
     output = output.expanduser().absolute()
     if output.exists():
         raise FileExistsError(f"refusing to reuse an AstrBot runtime target: {output}")
@@ -56,7 +62,7 @@ def prepare_runtime(output: Path, *, python: str = sys.executable) -> dict[str, 
     output.mkdir(parents=True)
     completed = subprocess.run(
         [python, "-m", "pip", "install", "--require-hashes", "--no-deps", "--disable-pip-version-check",
-         "--no-compile", "--target", str(output), "-r", str(LOCK)],
+         "--no-compile", "--target", str(output), "-r", str(lock)],
         capture_output=True,
         text=True,
         timeout=1800,
@@ -65,19 +71,21 @@ def prepare_runtime(output: Path, *, python: str = sys.executable) -> dict[str, 
     if completed.returncode:
         raise RuntimeError(f"hash-locked AstrBot runtime install failed: {(completed.stderr or completed.stdout)[-3000:]}")
     astrbot_version = _metadata_version(output, "astrbot")
-    if astrbot_version != EXPECTED_ASTRBOT:
-        raise RuntimeError(f"expected AstrBot {EXPECTED_ASTRBOT}, observed {astrbot_version!r}")
+    if astrbot_version != profile:
+        raise RuntimeError(f"expected AstrBot {profile}, observed {astrbot_version!r}")
     manifest = {
         "schema_version": 1,
         "kind": "astrbot_native_test_runtime",
         "python_version": EXPECTED_PYTHON,
-        "astrbot_version": EXPECTED_ASTRBOT,
-        "requirements_lock_path": LOCK.relative_to(ROOT).as_posix(),
-        "requirements_lock_sha256": hashlib.sha256(LOCK.read_bytes()).hexdigest(),
+        "astrbot_version": profile,
+        "requirements_lock_path": lock.relative_to(ROOT).as_posix(),
+        "requirements_lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
         "site_packages_sha256": _tree_sha256(output),
         "distribution_count": len(list(output.glob("*.dist-info/METADATA"))),
         "plugin_code_executed": False,
     }
+    if profile != EXPECTED_ASTRBOT:
+        manifest["runtime_profile"] = profile_identity(profile)
     (output / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -116,8 +124,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="new site-packages directory; must not already exist")
     parser.add_argument("--archive", type=Path, help="optional deterministic tar.gz output for efficient Worker bundling")
     parser.add_argument("--python", default=sys.executable, help="Python 3.12.14 executable")
+    parser.add_argument("--profile", choices=VERSIONS, default=EXPECTED_ASTRBOT)
     options = parser.parse_args(argv)
-    manifest = prepare_runtime(options.output, python=options.python)
+    manifest = prepare_runtime(options.output, python=options.python, profile=options.profile)
     if options.archive:
         manifest["archive_path"] = str(options.archive.expanduser().absolute())
         manifest["archive_sha256"] = write_runtime_archive(options.output, options.archive)

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import importlib.metadata
 import json
 import os
 import subprocess
@@ -187,12 +188,16 @@ def _extract_runtime(request: dict[str, Any]) -> Path:
     if (manifest.get("schema_version") != 1
             or manifest.get("kind") != "astrbot_native_test_runtime"
             or manifest.get("python_version") != "3.12.14"
-            or manifest.get("astrbot_version") != "4.29.1"
+            or manifest.get("astrbot_version") != request.get("astrbot_version", "4.29.1")
             or manifest.get("requirements_lock_sha256") != request.get("requirements_lock_sha256")
             or manifest.get("site_packages_sha256") != request.get("runtime_site_packages_sha256")
             or manifest.get("site_packages_sha256") != _runtime_tree_sha256(runtime_site)
             or manifest.get("plugin_code_executed") is not False):
         raise RuntimeError("AstrBot runtime manifest or site-packages digest is invalid")
+    from importlib.metadata import distributions
+    versions = {dist.metadata["Name"].lower(): dist.version for dist in distributions(path=[str(runtime_site)])}
+    if versions.get("astrbot") != request.get("astrbot_version", "4.29.1"):
+        raise RuntimeError("AstrBot package metadata differs from the requested runtime")
     return runtime_site
 
 
@@ -340,7 +345,7 @@ async def run(request: dict[str, Any], plugin_dir: Path) -> dict[str, Any]:
         "gateway_errors": [],
         "core_exit_code": 0,
         "host_alive_after_shutdown": False,
-        "astrbot_version": "4.29.1",
+        "astrbot_version": importlib.metadata.version("astrbot"),
         "elapsed_seconds": round(time.monotonic() - started, 3),
     }
 

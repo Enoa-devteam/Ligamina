@@ -34,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from lab.astrbot_runtime_profiles import VERSIONS, profile_identity, runtime_lock  # noqa: E402
+
 from lab.astrbot_census import DEFAULT_CACHE, download_wheels, prepare_bundle  # noqa: E402
 from lab.workers import DockerWorker, WorkerLimits, WorkerSpec  # noqa: E402
 
@@ -180,8 +182,8 @@ def evaluate(case: dict[str, Any], host_id: str, result: dict[str, Any], global_
     return issues
 
 
-def prepare(entry: dict[str, Any], lock_entry: dict[str, Any], bundle: Path, cache_root: Path) -> dict[str, Any]:
-    info = prepare_bundle(bundle, lock_entry, cache_root)
+def prepare(entry: dict[str, Any], lock_entry: dict[str, Any], bundle: Path, cache_root: Path, *, profile: str = "4.29.1") -> dict[str, Any]:
+    info = prepare_bundle(bundle, lock_entry, cache_root, lock_file=runtime_lock(profile))
     if info["requirement_count"]:
         info["dependencies"] = download_wheels(bundle)
         if info["dependencies"]["status"] != "resolved":
@@ -195,16 +197,15 @@ def prepare(entry: dict[str, Any], lock_entry: dict[str, Any], bundle: Path, cac
 
 
 def run(options: argparse.Namespace) -> dict[str, Any]:
+    profile = getattr(options, "profile", "4.29.1")
     output = options.output.expanduser().absolute()
     if output.exists():
         raise FileExistsError(f"refusing to overwrite an existing report: {output}")
-    admission = json.loads(options.admission.read_text(encoding="utf-8"))
-    capabilities = admission.get("capabilities", {})
-    if not (admission.get("status") == "admitted" and admission.get("platform") == "linux"
-            and capabilities.get("network_disabled") and capabilities.get("cleanup_evidence_required")):
-        raise RuntimeError("the Linux Worker backend has no admitted report")
-    if "@sha256:" not in options.image:
-        raise ValueError("the runtime image must be pinned by sha256")
+    from lab.astrbot_native_tool_campaign import _admission
+
+    admission = _admission(options.admission)
+    if options.image != admission["facts"]["image"]["locked_reference"]:
+        raise ValueError("Worker image differs from the admitted image")
     lock_path = options.snapshot / "artifacts.lock.json"
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
@@ -226,10 +227,12 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
         "runtime_image": options.image, "attempts_per_case": ATTEMPTS, "bundles": [], "positions": [],
         "counts": {"positions": 0, "attempts": 0, "passed_attempts": 0, "failed_attempts": 0, "cleanup_unconfirmed": 0},
     }
+    if profile != "4.29.1":
+        report["runtime_profile"] = profile_identity(profile)
     stop = False
     for entry in cases["entries"]:
         bundle = bundle_root / entry["registry_entry_id"]
-        info = prepare(entry, frozen[entry["registry_entry_id"]], bundle, options.cache_root)
+        info = prepare(entry, frozen[entry["registry_entry_id"]], bundle, options.cache_root, profile=profile)
         report["bundles"].append({"registry_entry_id": entry["registry_entry_id"], "plugin_dir": info["plugin_dir"],
                                   "requirement_count": info["requirement_count"],
                                   "wheels": sorted((info.get("dependencies") or {}).get("wheels", {}).items())})
@@ -238,7 +241,9 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
                                         "case_id": case["case_id"], "case_class": case["class"], "attempts": []}
             for attempt_number in range(1, ATTEMPTS + 1):
                 attempt_id = f"{case['case_id']}-a{attempt_number}"
-                request = {"case_id": case["case_id"], "host_id": host_id, "tool_calls": case["stimulus"]["tool_calls"]}
+                request = {"astrbot_version": profile,
+                           "requirements_lock_sha256": _sha256(runtime_lock(profile).read_bytes()),
+                           "case_id": case["case_id"], "host_id": host_id, "tool_calls": case["stimulus"]["tool_calls"]}
                 (bundle / "request.json").write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
                 spec = WorkerSpec(
                     run_id=campaign_id, entry_id=entry["registry_entry_id"], attempt_id=attempt_id,
@@ -263,7 +268,7 @@ def run(options: argparse.Namespace) -> dict[str, Any]:
                                "peak_memory_bytes": outcome.peak_memory_bytes,
                                "stdout_sha256": outcome.stdout_sha256, "stderr_sha256": outcome.stderr_sha256},
                     "observation": {key: result.get(key) for key in (
-                        "status", "diagnostic", "install", "host_status", "tool_calls", "gateway_operation_count",
+                        "status", "diagnostic", "astrbot_version", "requirements_lock_sha256", "install", "host_status", "tool_calls", "gateway_operation_count",
                         "gateway_errors", "core_exit_code", "core_killed", "host_alive_after_shutdown")},
                     "core_stderr_tail": (result.get("core_stderr_tail") or "")[-1500:] if issues else None,
                 })
@@ -310,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--image")
     parser.add_argument("--bundle-root", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--profile", choices=VERSIONS, default="4.29.1")
     options = parser.parse_args(argv)
     if options.validate_only:
         lock = json.loads((options.snapshot / "artifacts.lock.json").read_text(encoding="utf-8"))

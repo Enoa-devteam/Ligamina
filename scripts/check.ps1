@@ -36,6 +36,7 @@ try {
     Invoke-Checked uv @('run', '--locked', '--project', 'hosts/astrbot', '--python', '3.12.14', 'python', 'hosts/astrbot/tests/bridge_smoke.py')
     Invoke-Checked uv @('run', '--locked', '--project', 'hosts/astrbot', '--python', '3.12.14', 'python', 'hosts/astrbot/tests/event_parity.py')
     Invoke-Checked uv @('run', '--locked', '--project', 'hosts/astrbot', '--python', '3.12.14', 'python', 'hosts/astrbot/tests/frame_encoding.py')
+    Invoke-Checked uv @('run', '--locked', '--project', 'hosts/astrbot/profiles/4.29.4', '--python', '3.12.14', 'python', '-m', 'lab.astrbot_profile_smoke', '--profile', '4.29.4', '--output', 'outputs/acceptance/ci-astrbot-4.29.4-windows.json')
     Invoke-Checked uv @('run', '--locked', '--project', 'hosts/nonebot', '--python', '3.12.14', 'python', 'hosts/nonebot/tests/worker_smoke.py')
 
     Push-Location hosts/koishi

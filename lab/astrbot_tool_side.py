@@ -294,8 +294,17 @@ def run(request: dict[str, Any], install_result: dict[str, Any], plugin_dir: Pat
 
 def main() -> None:
     request = worker_request()
-    if set(request) - {"case_id", "host_id", "tool_calls"}:
-        emit({"status": "failed", "diagnostic": f"unexpected request keys: {sorted(set(request) - {'case_id', 'host_id', 'tool_calls'})}"})
+    allowed = {"case_id", "host_id", "tool_calls", "astrbot_version", "requirements_lock_sha256"}
+    if set(request) - allowed:
+        emit({"status": "failed", "diagnostic": f"unexpected request keys: {sorted(set(request) - allowed)}"})
+        return
+    from importlib.metadata import version
+
+    observed_version = version("astrbot")
+    observed_lock = hashlib.sha256(Path("/opt/astrbot/requirements.lock.txt").read_bytes()).hexdigest()
+    if (observed_version != request.get("astrbot_version", "4.29.1")
+            or ("requirements_lock_sha256" in request and observed_lock != request["requirements_lock_sha256"])):
+        emit({"status": "failed", "diagnostic": "AstrBot Worker runtime differs from selected version/lock"})
         return
     plugin_dirs = [path for path in (INPUT / "plugin").iterdir() if path.is_dir()]
     if len(plugin_dirs) != 1:
@@ -307,7 +316,9 @@ def main() -> None:
     if install_result["status"] == "failed":
         emit({"status": "failed", "diagnostic": "dependency_install_failed", "install": install_result})
         return
-    emit(run(request, install_result, plugin_dirs[0]))
+    result = run(request, install_result, plugin_dirs[0])
+    result.update(astrbot_version=observed_version, requirements_lock_sha256=observed_lock)
+    emit(result)
 
 
 if __name__ == "__main__":

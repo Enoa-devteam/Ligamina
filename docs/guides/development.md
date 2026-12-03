@@ -48,6 +48,8 @@ NoneBot 和 AstrBot 的锁允许从 CPython 3.12.14 起的 3.12 补丁版本，�
 
 CI 并行运行 `windows checks`、`linux checks`、Windows 打包安装验收和 Linux 容器构建。Windows 测试作业用 `scripts/check.ps1 -SkipWindowsBundle` 运行测试与 G1 smoke。打包作业检出同一提交，构建 release 和 bundle，再执行安装验收。Windows 安装报告在 `ci-evidence-windows-install`，双平台 smoke 报告在各自的 `ci-evidence-windows` 和 `ci-evidence-linux`。本地 `init.ps1 -Mode full` 仍包含 Windows release 和 bundle 构建。Cargo 缓存按作业、平台及工具链隔离，Cargo 和 uv 缓存由默认分支成功作业写入，供后续 PR 恢复。npm 和 uv 依赖仍从各自的锁文件安装。
 
+The independent [AstrBot 4.29.4 acceptance profile](../plans/2026-12-03-issue-126-astrbot-4.29.4.md) has its own Host/native locks. Both OS check scripts run `lab.astrbot_profile_smoke` under that profile and upload version-bound evidence alongside the default 4.29.1 checks. Linux native/Federated campaign promotion requires separate digest-pinned Worker admission and behavioral evidence.
+
 Windows 打包验收从 [受维护的 autohelp profile](../../samples/fixtures/windows-install/nonebot-autohelp/uv.lock) 锁定安装依赖。验收检查 [样本清单](../../samples/third-party.lock.json) 中的插件版本和 wheel SHA-256，并通过虚拟网关验证真实插件的帮助响应。更新此锁后需复跑 Windows 打包安装验收。
 
 面向 `main` 的 PR 运行 [Dependency Review](../../.github/workflows/dependency-review.yml)。检查通过 GitHub 依赖图审查新增的 High/Critical 公告，覆盖运行、开发和未知作用域。作业仅使用只读权限，无需检出 PR 文件或安装依赖。 GitHub 将该作业设为 [main 必需检查](https://github.com/Enoa-devteam/Ligamina/rules/28383618)。npm、uv 和 Cargo 的公开 fork 验证及正常合并记录见 [验收证据](../../outputs/acceptance/dependabot-closeout-20261130.json)。PR 依赖图审查依赖 GitHub 能识别的清单与锁，外部插件缓存及运行时才解析的依赖仍由各自评估流程验证。
