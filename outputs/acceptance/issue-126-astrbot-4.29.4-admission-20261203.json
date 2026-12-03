@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "phase3_worker_admission",
+  "collected_at_epoch": 1796284727,
+  "platform": "linux",
+  "status": "admitted",
+  "reason_codes": [],
+  "capabilities": {
+    "claim_allowed": true,
+    "backend": "docker",
+    "network_disabled": true,
+    "cleanup_evidence_required": true
+  },
+  "facts": {
+    "backend": "docker",
+    "host": {
+      "system": "Linux",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "python": "3.12.14"
+    },
+    "docker": {
+      "available": true,
+      "server_version": "29.1.3",
+      "operating_system": "Ubuntu 24.04.5 LTS",
+      "architecture": "x86_64",
+      "cgroup_version": "2",
+      "cgroup_driver": "systemd",
+      "security_options": [
+        "name=cgroupns",
+        "name=seccomp,profile=builtin"
+      ],
+      "mem_total_bytes": 32272924672,
+      "n_cpu": 16
+    },
+    "image": {
+      "locked_reference": "ligamina-astrbot-tool-runtime@sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc",
+      "lock_sha256": null,
+      "reference_sha256": "d835969453a0490b2c562e521ec5d407da9484eb437e1eeffe0b41d7ac97b9e3",
+      "binding": "explicit_digest_override",
+      "present": true,
+      "image_id": "sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc"
+    },
+    "probe": {
+      "status": "passed",
+      "report_path": "/mnt/e/stella/Ligamina-issue-126/outputs/acceptance/issue-126-astrbot-4.29.4-worker-probe-20261203.json",
+      "report_sha256": "2fdd2ac1dab15b2c6534ea08c3a00475839b457b4aec58210efc9debe6158b54",
+      "worker_image": "ligamina-astrbot-tool-runtime@sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc",
+      "result_count": 10
+    },
+    "resources": {
+      "memory_available_bytes": 26899501056,
+      "memory_required_bytes": 12884901888,
+      "scratch_free_bytes": 533013176320,
+      "scratch_minimum_bytes": 10737418240
+    }
+  },
+  "environment_fingerprint": "db030b25f4a3a8d9551511e9e98c76852142c271163a8120711046acfa3fb2a4"
+}

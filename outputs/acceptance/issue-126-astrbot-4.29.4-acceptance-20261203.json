@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "kind": "astrbot_framework_profile_acceptance",
+  "task_id": "ISSUE-126",
+  "feature_id": "feat-082",
+  "collected_at_utc": "2026-12-03T08:15:02.633801+00:00",
+  "issue": "https://github.com/Enoa-devteam/Ligamina/issues/126",
+  "pull_request": "https://github.com/Enoa-devteam/Ligamina/pull/137",
+  "source_commit": "3df3c08ebea33b94ef299bafa17db61f5a622b23",
+  "source_workspace_dirty": true,
+  "runtime_sources_clean_at_acceptance": true,
+  "environment": {
+    "host_os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "architecture": "x86_64",
+    "python_version": "3.12.14",
+    "uv_version": "uv 0.12.5 (x86_64-unknown-linux-gnu)",
+    "docker_engine": "29.1.3",
+    "core_build": "Rust 1.97.1; existing tool-runtime Dockerfile; crates tree identical to baseline"
+  },
+  "baseline_commit": "f885591b5c6da48510e51653dae809d4e544a612",
+  "baseline_checks": {
+    "docs": {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "output": {
+        "status": "passed",
+        "documents": 36,
+        "local_links": 1002,
+        "indexed_historical_markdown": 17,
+        "features": 80,
+        "failures": []
+      }
+    },
+    "affected_tests": {
+      "command": "uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_astrbot_native_tool_campaign lab.tests.test_astrbot_tool_campaign -v",
+      "exit_code": 0,
+      "output_tail": [
+        "test_citations_are_checked_against_the_frozen_archive (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_citations_are_checked_against_the_frozen_archive) ... ok",
+        "test_federated_bundle_contains_the_complete_astrbot_worker_package (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_federated_bundle_contains_the_complete_astrbot_worker_package) ... ok",
+        "test_oracle_drift_and_source_drift_are_rejected (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_oracle_drift_and_source_drift_are_rejected) ... ok",
+        "test_phase4_and_campaign_source_lists_cover_every_host_worker_import (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_phase4_and_campaign_source_lists_cover_every_host_worker_import) ... ok",
+        "test_tool_names_match_the_core_rule (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_tool_names_match_the_core_rule) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 14 tests in 3.569s",
+        "",
+        "OK"
+      ],
+      "output_sha256": "d2cb24620d576c31a2495fefc31269e7536fefc7570fdfddd20ee6246186610b"
+    }
+  },
+  "status": "passed_scoped",
+  "default_framework_version": "4.29.1",
+  "accepted_experiment_framework_version": "4.29.4",
+  "runtime_profile": {
+    "id": "astrbot-4.29.4",
+    "astrbot_version": "4.29.4",
+    "python_version": "3.12.14",
+    "host_project_path": "hosts/astrbot/profiles/4.29.4",
+    "host_pyproject_sha256": "6fb9e95969133fd5409cae97dc9a67375adac94e24e07d196e90d780ce0d1b40",
+    "host_lock_sha256": "4617201998260fe99d402318246f4d8bbd7f8e883fd0554a804089a3c16e6cd1",
+    "requirements_lock_path": "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt",
+    "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+    "framework_wheels": [
+      {
+        "url": "https://files.pythonhosted.org/packages/b2/82/e7834f2b0f3347c2f7bef532ee7ecfea780a79df143016efd9442ab65075/astrbot-4.29.4-py3-none-any.whl",
+        "hash": "sha256:189e9b07bff6fb91fe0ebaa3e9273af6b028f190023dcc43cbbbe4d3ec00a5b5",
+        "size": 7273523,
+        "upload-time": "2026-10-31T12:00:02.467Z"
+      }
+    ],
+    "framework_sdist": {
+      "url": "https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz",
+      "hash": "sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698",
+      "size": 12420983,
+      "upload-time": "2026-10-31T12:00:05.665Z"
+    }
+  },
+  "host_smoke_reports": {
+    "windows": {
+      "path": "outputs/acceptance/issue-126-astrbot-4.29.4-windows-20261203.json",
+      "sha256": "9d5d119f04fe1938907bbd6873d2dc1fcf04ec1e4407fceef5f830726ca5308f",
+      "status": "passed",
+      "checks": 3
+    },
+    "linux": {
+      "path": "outputs/acceptance/issue-126-astrbot-4.29.4-linux-20261203.json",
+      "sha256": "4922e9f8730a28abf14e6bd65e56100045df3189050971507a374846c0307b48",
+      "status": "passed",
+      "checks": 3
+    }
+  },
+  "native_runtime": {
+    "path": "outputs/acceptance/issue-126-astrbot-4.29.4-native-runtime-20261203.json",
+    "sha256": "8cae5cd601d68d96e082b7604a42dcb1d27fc9e0f301346c5b51dd42077fbba2",
+    "manifest": {
+      "schema_version": 1,
+      "kind": "astrbot_native_test_runtime",
+      "python_version": "3.12.14",
+      "astrbot_version": "4.29.4",
+      "requirements_lock_path": "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt",
+      "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+      "site_packages_sha256": "2031e3894894991da55db0cbde0d7333810279c1eded1c14d7b2d8fe4832a2c0",
+      "distribution_count": 151,
+      "plugin_code_executed": false,
+      "runtime_profile": {
+        "id": "astrbot-4.29.4",
+        "astrbot_version": "4.29.4",
+        "python_version": "3.12.14",
+        "host_project_path": "hosts/astrbot/profiles/4.29.4",
+        "host_pyproject_sha256": "6fb9e95969133fd5409cae97dc9a67375adac94e24e07d196e90d780ce0d1b40",
+        "host_lock_sha256": "4617201998260fe99d402318246f4d8bbd7f8e883fd0554a804089a3c16e6cd1",
+        "requirements_lock_path": "deploy/lab/linux/astrbot/4.29.4/requirements.lock.txt",
+        "requirements_lock_sha256": "0cee8659d6f998e38f9527e8b67b82e9d892c61458a37f1f9890d30236cc8dcf",
+        "framework_wheels": [
+          {
+            "url": "https://files.pythonhosted.org/packages/b2/82/e7834f2b0f3347c2f7bef532ee7ecfea780a79df143016efd9442ab65075/astrbot-4.29.4-py3-none-any.whl",
+            "hash": "sha256:189e9b07bff6fb91fe0ebaa3e9273af6b028f190023dcc43cbbbe4d3ec00a5b5",
+            "size": 7273523,
+            "upload-time": "2026-10-31T12:00:02.467Z"
+          }
+        ],
+        "framework_sdist": {
+          "url": "https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz",
+          "hash": "sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698",
+          "size": 12420983,
+          "upload-time": "2026-10-31T12:00:05.665Z"
+        }
+      }
+    },
+    "archive_path": "/home/vegetable/ligamina-issue126-native/runtime-site.tar.gz",
+    "archive_sha256": "27b156ff0819a77050b2e2ce984da22d96e10d83ae64c47c3004451794490b1e",
+    "archive_manifest_sha256": "8cae5cd601d68d96e082b7604a42dcb1d27fc9e0f301346c5b51dd42077fbba2"
+  },
+  "images": [
+    {
+      "tags": [
+        "ligamina-astrbot-runtime:4.29.4-20261203"
+      ],
+      "digest_references": [
+        "ligamina-astrbot-runtime@sha256:7a022e69652a56c6d73a215a6644cff457fac0b9cb1ae343f0a4f16c530d1419"
+      ],
+      "image_id": "sha256:7a022e69652a56c6d73a215a6644cff457fac0b9cb1ae343f0a4f16c530d1419",
+      "os": "linux",
+      "architecture": "amd64",
+      "size_bytes": 343980158
+    },
+    {
+      "tags": [
+        "ligamina-astrbot-tool-runtime:4.29.4-20261203"
+      ],
+      "digest_references": [
+        "ligamina-astrbot-tool-runtime@sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc"
+      ],
+      "image_id": "sha256:76f3d9c35ed8ffc2224cbb0e28d5050904af1a4e2795304ee98666606ea8ddbc",
+      "os": "linux",
+      "architecture": "amd64",
+      "size_bytes": 352903994
+    }
+  ],
+  "worker_probe": {
+    "path": "outputs/acceptance/issue-126-astrbot-4.29.4-worker-probe-20261203.json",
+    "sha256": "2fdd2ac1dab15b2c6534ea08c3a00475839b457b4aec58210efc9debe6158b54"
+  },
+  "worker_admission": {
+    "path": "outputs/acceptance/issue-126-astrbot-4.29.4-admission-20261203.json",
+    "sha256": "412de9fb807065cf1239d4e7f41f4d52466cc1dd9bd3caf081e77fa8e8d8d938"
+  },
+  "federated": {
+    "path": "outputs/acceptance/issue-126-astrbot-4.29.4-federated-20261203.json",
+    "sha256": "3ad789ec184bb44b40528777161c8eb261debc71c1c8c3b7aa81302aa217aa55",
+    "counts": {
+      "positions": 8,
+      "attempts": 24,
+      "passed_attempts": 24,
+      "failed_attempts": 0,
+      "cleanup_unconfirmed": 0
+    },
+    "gate": {
+      "astrbot_tool_linux": "passed_scoped",
+      "scope_note": "AstrBot tool-surface results for the listed plugins only; they do not change Native/Federated, field or release gates."
+    }
+  },
+  "native": {
+    "path": "outputs/acceptance/issue-126-astrbot-4.29.4-native-20261203.json",
+    "sha256": "f8e1ebe04adc31715f1d1cd40cdca298f2b64dc1f609df247b0fefd39e3f01b5",
+    "counts": {
+      "positions": 8,
+      "attempts": 24,
+      "passed_attempts": 24,
+      "failed_attempts": 0,
+      "cleanup_unconfirmed": 0
+    },
+    "gate": {
+      "astrbot_native_baseline": "passed_scoped",
+      "scope_note": "Native and Federated used the same frozen AB-05 cases and source-derived Oracle; adapter identity is p7_native_test and exposes no native client or external account."
+    }
+  },
+  "historical_identity": [
+    {
+      "path": "hosts/astrbot/pyproject.toml",
+      "sha256": "8a26c37a738af2014aa0a97f6bfb2457575ac890c5235743463134293a60f385",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "hosts/astrbot/uv.lock",
+      "sha256": "2ff39167e76c77d3c79145005f6bd8e6dd1081a3b27356748b1a626703cc5fda",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "deploy/lab/linux/astrbot/requirements.lock.txt",
+      "sha256": "b417a4b3613780ea45ea6ce0f138135e7cb37c9370d54fbaf9eaada245028f06",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "deploy/lab/linux/astrbot/astrbot-runtime.Dockerfile",
+      "sha256": "b2a75d605ccf042bfa5a9981c03d05cec3f9f91257761dbfc0b9a1b60892b3ea",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "deploy/lab/linux/astrbot/astrbot-tool-runtime.Dockerfile",
+      "sha256": "edf0f94f064baddafdc1f14434cc663f63b4997c78897f8b627715213fea5796",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "contracts/lab/automation/tools/v1/astrbot-tool-cases.json",
+      "sha256": "a6756eda4f07ab5ca5771b86fe14cc59bf7a1cd81b14ede553bfdfdaffaef7f2",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "outputs/acceptance/ab05-astrbot-tool-linux-20261108-v2.json",
+      "sha256": "33e2e6871ac41efdd3923c28c9c6b49ada6f8c09dbe3708ea73d15f84405bafb",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "outputs/acceptance/p7-p703-astrbot-native-20261110.json",
+      "sha256": "93a01ce3a723ce6e0629f207f7a3b2325d27ebc4e5dc205aade8df6935b956f2",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "outputs/acceptance/p7-p703-astrbot-native-oracle-20261110.json",
+      "sha256": "39ea221926369b217876a6ed19db243bc6430adefc9397243c9823fda65dbfe9",
+      "unchanged_from_baseline": true
+    }
+  ],
+  "artifact_restoration": [
+    {
+      "registry_entry_id": "ab-01803ad6c618f2321ed12e48",
+      "url": "https://astrbot-plugins-s3.astrbot.app/plugins/Chinachani/astrbot_plugin_teamup/1.0.5/astrbot_plugin_teamup-1.0.5-01ffdd412b7c.zip",
+      "sha256": "f5603cb4d41293d802270b90fbaf201b84ad6852a214ee1778ec91de3611557a",
+      "sha512": "43717932cbf51af8c1acfdd303fcaa34ba884834e585c8eeed3618fbed8d668cd11d40c3fc40aae357ea0760591a3c584139b0875b0748807dc3e3f7b2bf6cce",
+      "size_bytes": 6225,
+      "restoration": "curl; original frozen URL; verified before use"
+    },
+    {
+      "registry_entry_id": "ab-026af14d509a0e3b248ae734",
+      "url": "https://astrbot-plugins-s3.astrbot.app/plugins/DITF16/astrbot_plugin_pet/1.6/astrbot_plugin_pet-1.6-89506e5cec17.zip",
+      "sha256": "a14d27a8a05a9a0bb664940e4eea247c9b3d29a81781bda4eb0968a14fa2af22",
+      "sha512": "cbb15271e4662835bc920da0e62d96ec4c9f69152535ef88df1e66c17c59322785b0f03f075d2616c118dc5930653acf8a10fdd9825f026fab5a54d2371cb4c8",
+      "size_bytes": 5762363,
+      "restoration": "curl; original frozen URL; verified before use"
+    },
+    {
+      "registry_entry_id": "ab-00d908510026dba4d2cc6acd",
+      "url": "https://astrbot-plugins-s3.astrbot.app/plugins/Zhalslar/astrbot_plugin_gallery/2.1.0/astrbot_plugin_gallery-2.1.0-bc053e67a25e.zip",
+      "sha256": "706f1c8607cc69aedde2fe9755a37b5359b3638fa66fc37e19fabf565a5954f7",
+      "sha512": "6bb1a7b4d9ab3ff71905ab091a966b292595774ef1d759555657d0806caab2241310f81c7becac96a708112b779fec1fad1573a1f3d4174f8c5e8bec4bd1b1f3",
+      "size_bytes": 1318941,
+      "restoration": "curl; original frozen URL; verified before use"
+    }
+  ],
+  "hosted_ci": {
+    "run_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623",
+    "source_checks": {
+      "headRefOid": "3df3c08ebea33b94ef299bafa17db61f5a622b23",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T08:00:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458077",
+          "name": "windows checks",
+          "startedAt": "2026-12-03T07:51:22Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T07:51:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382490/job/144097457838",
+          "name": "Dependency Review",
+          "startedAt": "2026-12-03T07:51:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Dependency Review"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T07:53:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382481/job/144097457649",
+          "name": "Linux contracts and automation regressions",
+          "startedAt": "2026-12-03T07:51:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Phase 3 Linux self-test"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T07:56:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458297",
+          "name": "linux checks",
+          "startedAt": "2026-12-03T07:51:22Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T07:55:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458426",
+          "name": "Windows packaging and install acceptance",
+          "startedAt": "2026-12-03T07:51:22Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T07:55:06Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458379",
+          "name": "Linux container build",
+          "startedAt": "2026-12-03T07:51:22Z",
+          "status": "COMPLETED",
+          "workflowName": "CI"
+        }
+      ]
+    },
+    "jobs": [
+      {
+        "completed_at": "2026-12-03T08:00:07Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458077",
+        "name": "windows checks",
+        "started_at": "2026-12-03T07:51:22Z"
+      },
+      {
+        "completed_at": "2026-12-03T07:56:00Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458297",
+        "name": "linux checks",
+        "started_at": "2026-12-03T07:51:22Z"
+      },
+      {
+        "completed_at": "2026-12-03T07:55:06Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458379",
+        "name": "Linux container build",
+        "started_at": "2026-12-03T07:51:22Z"
+      },
+      {
+        "completed_at": "2026-12-03T07:55:56Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/Enoa-devteam/Ligamina/actions/runs/47061382623/job/144097458426",
+        "name": "Windows packaging and install acceptance",
+        "started_at": "2026-12-03T07:51:22Z"
+      }
+    ],
+    "candidate_reports": {
+      "windows": {
+        "path": "outputs/acceptance/issue-126-astrbot-4.29.4-hosted-windows-20261203.json",
+        "sha256": "ec7fe78d88760910e6d78b62c7d90e1c50bdc6efa82103de3b3c24ce01c07986"
+      },
+      "linux": {
+        "path": "outputs/acceptance/issue-126-astrbot-4.29.4-hosted-linux-20261203.json",
+        "sha256": "ad9e3daecddee2c4e0223a8c462a7cb2f7f956bc88a5aa632422c1baa2365558"
+      }
+    }
+  },
+  "pre_dispatch_recovery": {
+    "initial_failure": "Frozen artifact cache absent; no plugin attempt dispatched. Python urllib download returned HTTP 403; curl retrieved original bytes; SHA-256 and SHA-512 matched before retry.",
+    "diagnostic_sha256": "e568e781133197f2e00b6afb6a99eba99e025363d14fcd783a52ba19098e9add"
+  },
+  "checks": [
+    {
+      "command": "docker build -f deploy/lab/linux/astrbot/4.29.4/astrbot-runtime.Dockerfile -t ligamina-astrbot-runtime:4.29.4-20261203 .",
+      "exit_code": 0,
+      "output_tail": [
+        "      Successfully uninstalled pip-25.0.1",
+        "Successfully installed aiocqhttp-1.4.4 aiodocker-0.27.0 aiofiles-25.1.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 aiosqlite-0.22.1 annotated-doc-0.0.5 annotated-types-0.8.0 anthropic-2.6.0 anyio-4.16.0 apscheduler-3.11.3 astrbot-4.29.4 attrs-26.1.0 beautifulsoup4-4.15.0 blinker-1.9.0 certifi-2026.10.23 cffi-2.1.1 chardet-5.1.0 charset-normalizer-3.5.2 click-8.5.1 cobble-0.1.4 cryptography-50.0.2 dashscope-2.0.4 defusedxml-0.7.1 deprecated-3.0.1 dingtalk-stream-0.24.3 distro-1.9.0 docstring-parser-0.18.0 et-xmlfile-2.0.0 faiss-cpu-1.15.1 fastapi-0.162.1 filelock-4.2.9 filetype-1.2.0 flask-3.1.3 frozenlist-1.8.0 google-auth-2.62.1 google-genai-3.0.0 greenlet-3.5.6 h11-0.16.0 h2-4.4.1 hpack-4.2.0 httpcore-1.0.9 httpcore2-2.16.0 httpx-0.28.1 httpx-sse-0.4.3 httpx2-2.16.0 hypercorn-0.18.0 hyperframe-6.1.0 idna-3.20 itsdangerous-2.2.0 jieba-0.42.1 jinja2-3.1.6 jiter-0.19.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lark-oapi-1.7.5 loguru-0.7.3 lxml-6.1.3 mammoth-1.13.0 markdown-it-py-4.2.0 markdownify-1.2.3 markitdown-no-magika-0.1.2 markupsafe-3.0.4 mcp-1.30.0 mdurl-0.1.2 multidict-7.2.1 numpy-2.5.4 openai-3.46.0 openpyxl-3.1.5 opentelemetry-api-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 optionaldict-0.1.2 ormsgpack-1.13.0 packaging-26.3 pandas-3.1.1 pillow-13.0.0 pip-26.3 priority-2.0.0 propcache-0.5.4 psutil-7.1.3 py-cord-2.8.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pycryptodome-4.4.0 pydantic-2.14.3 pydantic-core-2.50.4 pydantic-settings-2.16.2 pydub-0.25.1 pygments-2.21.0 pyjwt-2.15.1 pyotp-2.10.0 pypdf-7.0.0 pyromark-0.10.4 pysocks-1.7.1 python-dateutil-4.0.0 python-docx-1.2.0 python-dotenv-1.2.4 python-multipart-0.0.33 python-ripgrep-0.0.8 python-socks-3.2.1 python-telegram-bot-22.8 pyyaml-6.0.3 qq-botpy-1.2.1 qrcode-8.2 quart-0.22.0 rank-bm25-0.2.2 referencing-0.37.0 regex-2026.11.7 reportlab-5.1.0 requests-2.34.2 requests-toolbelt-1.0.0 rich-15.0.0 rpds-py-2026.9.1 shellingham-1.5.4 shipyard-neo-sdk-0.2.0 shipyard-python-sdk-0.2.4 silk-python-0.2.9 six-1.17.0 slack-sdk-3.46.0 sniffio-1.3.1 socksio-1.0.0 soupsieve-4.0.1 sqlalchemy-2.1.8 sqlmodel-0.0.48 sse-starlette-3.7.0 starlette-1.10.0 telegramify-markdown-1.4.2 tenacity-9.1.4 tiktoken-0.14.0 truststore-0.10.5 typer-0.28.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 tzlocal-5.4.5 urllib3-2.8.0 uvicorn-0.54.0 watchfiles-1.3.0 websocket-client-1.9.2 websockets-15.0.1 wechatpy-1.8.18 werkzeug-3.1.9 wrapt-2.5.2 wsproto-1.3.2 xinference-client-4.1.0 xlrd-2.0.2 xmltodict-1.0.4 yarl-1.25.1",
+        " ---> Removed intermediate container f13f2759d27e",
+        " ---> 6ee2dbf5c57b",
+        "Step 6/6 : USER 10001:10001",
+        " ---> Running in d993967ea17e",
+        " ---> Removed intermediate container d993967ea17e",
+        " ---> 7a022e69652a",
+        "Successfully built 7a022e69652a",
+        "Successfully tagged ligamina-astrbot-runtime:4.29.4-20261203"
+      ],
+      "output_sha256": "88544d186a3a151631a03aa65750c84062e15654d1638aedcf70e41309270bd1"
+    },
+    {
+      "command": "docker build -f deploy/lab/linux/astrbot/astrbot-tool-runtime.Dockerfile --build-arg BASE_IMAGE=ligamina-astrbot-runtime@sha256:7a022e69652a56c6d73a215a6644cff457fac0b9cb1ae343f0a4f16c530d1419 -t ligamina-astrbot-tool-runtime:4.29.4-20261203 .",
+      "exit_code": 0,
+      "output_tail": [
+        " ---> Removed intermediate container 0fa4c89d36c5",
+        " ---> 63738a1248ce",
+        "Step 13/14 : COPY --from=core-build /src/target/release/ligamina-cli /usr/local/bin/ligamina-cli",
+        " ---> b26e45737bca",
+        "Step 14/14 : USER 10001:10001",
+        " ---> Running in 93ac1192db87",
+        " ---> Removed intermediate container 93ac1192db87",
+        " ---> 76f3d9c35ed8",
+        "Successfully built 76f3d9c35ed8",
+        "Successfully tagged ligamina-astrbot-tool-runtime:4.29.4-20261203"
+      ],
+      "output_sha256": "9b86385d303e09950d44d0bf166b985f7f7d6cacab1f030166fb9671ac0234b7"
+    },
+    {
+      "command": "uv run --locked --project lab --python 3.12.14 python -m lab.astrbot_native_runtime --profile 4.29.4 --python /home/vegetable/ligamina-issue126-preparation/bin/python --output /home/vegetable/ligamina-issue126-native/site-packages --archive /home/vegetable/ligamina-issue126-native/runtime-site.tar.gz",
+      "exit_code": 0,
+      "output_tail": [
+        "    \"framework_sdist\": {",
+        "      \"url\": \"https://files.pythonhosted.org/packages/56/03/9dcc90ad10838cbe39ea143ae61daafccc14ff075d367acf7d3706e96c97/astrbot-4.29.4.tar.gz\",",
+        "      \"hash\": \"sha256:a5f67c86998028fcaee7c51c8d3c124e15a4ff7dc0c5d27a8f5e441a61a5b698\",",
+        "      \"size\": 12420983,",
+        "      \"upload-time\": \"2026-10-31T12:00:05.665Z\"",
+        "    }",
+        "  },",
+        "  \"archive_path\": \"/home/vegetable/ligamina-issue126-native/runtime-site.tar.gz\",",
+        "  \"archive_sha256\": \"27b156ff0819a77050b2e2ce984da22d96e10d83ae64c47c3004451794490b1e\"",
+        "}"
+      ],
+      "output_sha256": "7c43b48eece83f6dad0763adb8d7d8c1def01b2079673123a4400b790a414da2"
+    },
+    {
+      "command": "uv run --locked --project lab --python 3.12.14 python -m unittest discover -s lab/tests -v",
+      "exit_code": 0,
+      "output_tail": [
+        "test_windows_sandbox_disables_host_channels_and_limits_memory (test_workers.WorkerPolicyTests.test_windows_sandbox_disables_host_channels_and_limits_memory) ... ok",
+        "test_windows_worker_marks_existing_workspace_children_low_integrity (test_workers.WorkerPolicyTests.test_windows_worker_marks_existing_workspace_children_low_integrity) ... ok",
+        "test_windows_worker_rejects_loopback_host_aliases (test_workers.WorkerPolicyTests.test_windows_worker_rejects_loopback_host_aliases) ... ok",
+        "test_windows_worker_rejects_unsupported_stdin_payload (test_workers.WorkerPolicyTests.test_windows_worker_rejects_unsupported_stdin_payload) ... ok",
+        "test_windows_worker_result_preserves_job_peak_memory (test_workers.WorkerPolicyTests.test_windows_worker_result_preserves_job_peak_memory) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 456 tests in 713.426s",
+        "",
+        "OK"
+      ],
+      "output_sha256": "aa571e002f275a072a701c3fc08f23a3bd917ae492afc7b007e4e636241c95e8"
+    },
+    {
+      "command": "uv run --locked --project lab --python 3.12.14 python -m unittest lab.tests.test_astrbot_runtime_profiles lab.tests.test_astrbot_native_tool_campaign lab.tests.test_astrbot_tool_campaign lab.tests.test_astrbot_worker_stdin -v",
+      "exit_code": 0,
+      "output_tail": [
+        "test_oracle_drift_and_source_drift_are_rejected (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_oracle_drift_and_source_drift_are_rejected) ... ok",
+        "test_phase4_and_campaign_source_lists_cover_every_host_worker_import (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_phase4_and_campaign_source_lists_cover_every_host_worker_import) ... ok",
+        "test_tool_names_match_the_core_rule (lab.tests.test_astrbot_tool_campaign.AstrBotToolCampaignTests.test_tool_names_match_the_core_rule) ... ok",
+        "test_federated_tool_side_reads_fenced_request_from_worker_stdin (lab.tests.test_astrbot_worker_stdin.AstrBotWorkerStdinTests.test_federated_tool_side_reads_fenced_request_from_worker_stdin) ... ok",
+        "test_native_tool_side_reads_fenced_request_from_worker_stdin (lab.tests.test_astrbot_worker_stdin.AstrBotWorkerStdinTests.test_native_tool_side_reads_fenced_request_from_worker_stdin) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 19 tests in 5.606s",
+        "",
+        "OK"
+      ],
+      "output_sha256": "22507ebdb6ef7709f61514b0e2dcc38f7ed5fa8f30358ac2ed6d4b802e73d048"
+    },
+    {
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output_tail": [
+        "✔ accepts an LF digest from a CRLF checkout (0.293009ms)",
+        "✔ does not normalize invalid UTF-8 bytes (0.261181ms)",
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 174.372038"
+      ],
+      "output_sha256": "2901f693e2408510b8fb9654c2637eabcac8a336e42dc57e17a98b66105c5efd"
+    },
+    {
+      "command": "node --test scripts/phase3-workflows.test.mjs; Python yaml.safe_load(.github/workflows/ci.yml)",
+      "exit_code": 0,
+      "output_tail": [
+        "✔ full checks use the Lab project environment for Lab tests (0.199508ms)",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 128.278921",
+        "CI YAML parses"
+      ],
+      "output_sha256": "15ccf767508f2ac55658063027eed86e9ff2bd227b932c1ea346c9fe0f77a313"
+    }
+  ],
+  "scope": [
+    "Only the three frozen teamup/gallery/pet archives and eight AB-05 command cases; each side ran three fresh attempts per case.",
+    "Windows/Linux Host smoke uses self-authored fixtures; no Windows Sandbox admission claim.",
+    "All catalog-plugin execution occurred in admitted network-disabled Linux Workers; every Worker cleanup was confirmed.",
+    "Virtual tools are not real platform delivery. Historical P7 reports/matrices and the default/released 4.29.1 profile remain unchanged."
+  ],
+  "final_documentation_checks": {
+    "docs": {
+      "command": "bash init.sh docs",
+      "exit_code": 0,
+      "output": {
+        "status": "passed",
+        "documents": 37,
+        "local_links": 1011,
+        "indexed_historical_markdown": 17,
+        "features": 81,
+        "failures": []
+      }
+    },
+    "render": {
+      "command": "node scripts/render-readme.mjs",
+      "exit_code": 0,
+      "output": "Acceptance evidence blocks rendered from phase-one, phase-two, and phase-three reports."
+    },
+    "evidence_hash": {
+      "command": "node --test scripts/evidence-hash.test.mjs",
+      "exit_code": 0,
+      "output_tail": [
+        "✔ accepts an LF digest from a CRLF checkout (0.207357ms)",
+        "✔ does not normalize invalid UTF-8 bytes (0.158702ms)",
+        "ℹ tests 4",
+        "ℹ suites 0",
+        "ℹ pass 4",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 80.97215"
+      ]
+    },
+    "diff": {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  }
+}
