@@ -33,7 +33,30 @@ def envelope(call: int, text: str, *, kind: str = "private", conversation: str =
     }
 
 
+def check_handler_description() -> None:
+    """Bound handlers are ``functools.partial``; their generic docstring must not leak."""
+    import functools
+    from types import SimpleNamespace
+
+    from ligamina_astrbot.commands import handler_description
+
+    async def undocumented(self, event):  # noqa: ANN001
+        return None
+
+    async def documented(self, event):  # noqa: ANN001
+        """Show the team menu"""
+
+    star = object()
+    bare = SimpleNamespace(desc="", handler=functools.partial(undocumented, star))
+    assert handler_description(bare) == "", handler_description(bare)
+    nested = SimpleNamespace(desc=None, handler=functools.partial(functools.partial(documented, star)))
+    assert handler_description(nested) == "Show the team menu", handler_description(nested)
+    explicit = SimpleNamespace(desc=" From desc ", handler=functools.partial(documented, star))
+    assert handler_description(explicit) == "From desc", handler_description(explicit)
+
+
 async def main() -> None:
+    check_handler_description()
     calls: list[dict] = []
 
     async def platform_call(operation: dict) -> dict:

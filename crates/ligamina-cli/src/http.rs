@@ -181,7 +181,11 @@ pub fn build_router(state: HttpState) -> Router {
         StreamableHttpServerConfig::default()
             .with_allowed_hosts([state.listen.to_string()])
             .with_allowed_origins([format!("http://{}", state.listen)])
-            .enforce_origin_validation(),
+            .enforce_origin_validation()
+            // MCP clients hold long-lived SSE streams. Without this, graceful shutdown
+            // waits for every connected client to disconnect by itself, so the daemon
+            // never reaches the Host stop while a bot or agent stays connected.
+            .with_cancellation_token(state.shutdown.child_token()),
     );
     let mcp_state = state.clone();
     let mcp_router = Router::new()

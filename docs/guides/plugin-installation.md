@@ -42,7 +42,7 @@ cargo build --locked -p ligamina-cli
 
 MCP 命令在独立虚拟私聊中运行，不会向 QQ 或其他平台投递。传统 bot 事件与平台回复使用 [事件 + Gateway 接入合同](bot-integration.md)。Core 的 `unknown` 投递结果仍是未知，不可当作已送达或自动重放。
 
-修改插件列表或配置没有热加载：停止 Core，使用样例 `set_plugin.py --host <host> disable` 仅移除该插件，再启动并重新检查工具/事件。保留原始归档和旧依赖锁，升级先在新 profile 安装并验证，失败时将插件代码、依赖锁和相关数据一起恢复到匹配版本。
+修改插件列表或配置没有热加载：停止 Core，使用样例 `set_plugin.py --host <host> disable` 仅移除该插件，再启动并重新检查工具/事件。多个 Host 合在一个 daemon 时（`configure.py` 重复 `--host`，输出到 `combined/`、监听 26780），对 `set_plugin.py` 加 `--profile combined`，只改所选 Host。Core 收到 Ctrl-C 或 SIGTERM 时先结束 MCP 会话再停止全部 Host；连接中的客户端不会阻塞退出。保留原始归档和旧依赖锁，升级先在新 profile 安装并验证，失败时将插件代码、依赖锁和相关数据一起恢复到匹配版本。
 
 常见问题：
 
