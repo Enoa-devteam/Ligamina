@@ -33,6 +33,18 @@ python3 samples/plugin-installation/configure.py --host nonebot
 
 The configure command writes a complete daemon JSON and private client credentials under `$LIGAMINA_PLUGIN_INSTALL_WORK/<host>/`, both mode 0600. The NoneBot credential file also contains the local-only mock Gateway token for `event_probe.py`; it does not connect to a bot account. Start Core with the command shown by the Host README. Run `mcp_client.py --host <host> --list`, copy an exact name returned by live `tools/list`, and pass it to `--tool`. The client checks that the name is still listed before calling it.
 
+### Several Hosts behind one endpoint
+
+A bot or agent usually wants one MCP endpoint for all ecosystems. Repeat `--host` to put the prepared Hosts into one daemon; each Host keeps its own isolated Worker, profile and `cmd.<host-id>.*` allow pattern:
+
+```bash
+python3 samples/plugin-installation/configure.py --host nonebot --host koishi --host astrbot
+target/debug/ligamina-cli daemon --config "$LIGAMINA_PLUGIN_INSTALL_WORK/combined/daemon.json"
+python3 samples/plugin-installation/mcp_client.py --host combined --list
+```
+
+The output goes to `$LIGAMINA_PLUGIN_INSTALL_WORK/combined/` and listens on `127.0.0.1:26780`; `--profile <name>` and `--port <port>` choose another directory or port. To disable or enable a sample plugin there, pass the same profile: `set_plugin.py --host koishi --profile combined disable`, then restart Core. A Host crash restarts only that Host. Stop Core with Ctrl-C or SIGTERM: it ends open MCP sessions, then stops every Host and its Worker.
+
 ## Scope and limits
 
 - A normal `uv sync --locked` or `npm ci` is owned by its project lock. Do not install a plugin ad hoc into `hosts/nonebot` or `hosts/koishi`: a later locked sync/install restores the checked-in Host profile and removes extras. These examples use a distinct combined profile lock so Host dependencies and plugin dependencies resolve together.

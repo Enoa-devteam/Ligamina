@@ -419,19 +419,67 @@ pub async fn run(config_path: PathBuf) -> anyhow::Result<()> {
         "{}",
         serde_json::json!({"ready": true, "listen": listen, "host_count": host_count})
     );
-    let server = axum::serve(listener, build_router(state));
-    server
-        .with_graceful_shutdown(wait_for_shutdown(shutdown))
-        .await
-        .context("Core HTTP server failed")?;
+    let server = axum::serve(listener, build_router(state))
+        .with_graceful_shutdown(shutdown_requested(shutdown.clone()))
+        .into_future();
+    tokio::pin!(server);
+    let drain_deadline = async {
+        shutdown.cancelled().await;
+        tokio::time::sleep(HTTP_DRAIN_TIMEOUT).await;
+    };
+    tokio::select! {
+        result = &mut server => result.context("Core HTTP server failed")?,
+        () = drain_deadline => eprintln!(
+            "HTTP connections still open {}s after shutdown was requested; stopping Hosts anyway",
+            HTTP_DRAIN_TIMEOUT.as_secs()
+        ),
+    }
     runtime.shutdown().await;
     Ok(())
 }
 
-async fn wait_for_shutdown(shutdown: CancellationToken) {
-    tokio::select! {
-        _ = shutdown.cancelled() => {},
-        _ = tokio::signal::ctrl_c() => {},
+/// How long open HTTP connections may delay the Host stop after shutdown is requested.
+const HTTP_DRAIN_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// Resolves when the daemon should stop: the internal token (`POST /v1/shutdown`),
+/// Ctrl-C, or (Unix) SIGTERM. Every source cancels `shutdown`, which also ends the open
+/// MCP sessions so graceful shutdown is not held by connected clients.
+///
+/// SIGTERM is what service managers, `docker stop`, `kill` and bot process supervisors
+/// send. Without a handler its default action ends the process at once, skipping
+/// `runtime.shutdown()`: Hosts get no graceful stop and `shutdown_timeout_ms` is never
+/// honored. The handler is registered here, before the future is first polled, so a
+/// signal arriving right after startup is not lost to the default action.
+fn shutdown_requested(shutdown: CancellationToken) -> impl std::future::Future<Output = ()> {
+    #[cfg(unix)]
+    let terminate = match tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+    {
+        Ok(stream) => Some(stream),
+        Err(error) => {
+            eprintln!(
+                "SIGTERM handler unavailable; only Ctrl-C stops the daemon gracefully: {error}"
+            );
+            None
+        }
+    };
+    async move {
+        #[cfg(unix)]
+        let terminated = async move {
+            match terminate {
+                Some(mut stream) => {
+                    stream.recv().await;
+                }
+                None => std::future::pending::<()>().await,
+            }
+        };
+        #[cfg(not(unix))]
+        let terminated = std::future::pending::<()>();
+        tokio::select! {
+            _ = shutdown.cancelled() => {},
+            _ = tokio::signal::ctrl_c() => {},
+            _ = terminated => eprintln!("SIGTERM received; stopping Hosts"),
+        }
+        shutdown.cancel();
     }
 }
 
@@ -616,6 +664,36 @@ fn default_event_timeout_ms() -> u64 {
 #[cfg(test)]
 mod tests {
     use super::{DaemonConfig, validate_config};
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn sigterm_requests_graceful_shutdown() {
+        let token = tokio_util::sync::CancellationToken::new();
+        // The handler is installed by this call, before the signal is sent; with the
+        // default disposition the test process itself would be terminated.
+        let requested = super::shutdown_requested(token.clone());
+        let status = std::process::Command::new("kill")
+            .args(["-TERM", &std::process::id().to_string()])
+            .status()
+            .expect("kill should run");
+        assert!(status.success());
+        tokio::time::timeout(std::time::Duration::from_secs(5), requested)
+            .await
+            .expect("SIGTERM should request a graceful shutdown");
+        // The same token ends open MCP sessions (see `build_router`), so a connected
+        // client cannot hold the graceful shutdown open.
+        assert!(token.is_cancelled());
+    }
+
+    #[tokio::test]
+    async fn internal_token_requests_shutdown() {
+        let token = tokio_util::sync::CancellationToken::new();
+        let requested = super::shutdown_requested(token.clone());
+        token.cancel();
+        tokio::time::timeout(std::time::Duration::from_secs(5), requested)
+            .await
+            .expect("cancelling the token should request shutdown");
+    }
 
     #[test]
     fn non_loopback_listen_requires_explicit_opt_in() {

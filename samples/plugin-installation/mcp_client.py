@@ -14,6 +14,8 @@ HOSTS = {
     "nonebot": ("nonebot-demo", "127.0.0.1", 26781),
     "koishi": ("koishi-demo", "127.0.0.1", 26782),
     "astrbot": ("astrbot-demo", "127.0.0.1", 26783),
+    # One daemon with several Hosts: `configure.py --host nonebot --host koishi --host astrbot`.
+    "combined": ("combined", "127.0.0.1", 26780),
 }
 PROTOCOL = "2025-11-25"
 

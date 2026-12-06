@@ -21,13 +21,22 @@ PLUGIN_VALUES = {
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", required=True, choices=PLUGIN_VALUES)
+    parser.add_argument(
+        "--profile",
+        help="configure.py output directory holding daemon.json (default: the Host name; e.g. 'combined')",
+    )
     parser.add_argument("action", choices=("enable", "disable"))
     args = parser.parse_args()
     host_key = {"nonebot": "nonebot-demo", "koishi": "koishi-demo", "astrbot": "astrbot-demo"}[args.host]
     env_key, plugin = PLUGIN_VALUES[args.host]
-    path = WORK / args.host / "daemon.json"
+    profile = args.profile or args.host
+    if not all(char.isalnum() or char in "-_" for char in profile):
+        parser.error("--profile must be a plain directory name")
+    path = WORK / profile / "daemon.json"
     config = json.loads(path.read_text(encoding="utf-8"))
-    host = next(item for item in config["hosts"] if item["id"] == host_key)
+    host = next((item for item in config["hosts"] if item["id"] == host_key), None)
+    if host is None:
+        parser.error(f"{path} has no Host {host_key}")
     environment = host["isolation"]["environment"]
     separator = os.pathsep if args.host == "astrbot" else ","
     current = [value.strip() for value in environment.get(env_key, "").split(separator) if value.strip()]

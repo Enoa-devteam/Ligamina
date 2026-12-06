@@ -22,7 +22,9 @@
 
 客户端须知：
 
-- MCP 会话空闲 5 分钟后由服务端关闭（rmcp 默认 keep-alive）。之后带旧会话 ID 的请求得到 HTTP 404，客户端应按 MCP 规范重新 `initialize` 并重试；该请求未被处理，重试不会重复执行命令。Python MCP SDK 把 404 报告为 `McpError(code=32600, "Session terminated")`。
+- MCP 会话空闲 5 分钟后由服务端关闭（rmcp 默认 keep-alive）。之后带旧会话 ID 的请求得到 HTTP 404，客户端应按 MCP 规范重新 `initialize` 并重试；该请求未被处理，重试不会重复执行命令。Python MCP SDK 1.x 把 404 报告为 `McpError(code=32600, "Session terminated")`，2.x 的异常类名为 `MCPError`。
+- Core 停止（Ctrl-C、SIGTERM、`POST /v1/shutdown`）时主动结束全部 MCP 会话；Python SDK 把断开报告为 code -32000 `Connection closed`。客户端应按传输中断处理并退避重连，不要当作工具拒绝而保留旧会话。Core 重启后 Host 冷启动需要数十秒，期间 `tools/list` 只含已就绪的 Host。
+- 一个 Core 可以运行多个 Host，客户端只连一个端点；工具名以 `cmd.<host-id>.` 区分来源。
 - 同时给出原样文本 `arguments` 与结构化字段时，非空的 `arguments` 优先、结构化字段被忽略（空字符串视为未给出）。参数不合工具 `inputSchema`（未知字段、`arguments` 非字符串）时，结果为 `isError: true`，文本以 `invalid arguments:` 开头，会话不受影响；只有未知或未开放的工具名才返回 JSON-RPC 错误。
 
 ## 路径二：事件 + Gateway（以 OneBot v11 为例）

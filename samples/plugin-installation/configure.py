@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import secrets
 from pathlib import Path
 
@@ -14,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("LIGAMINA_PLUGIN_INSTALL_WORK", ROOT / ".work" / "plugin-installation")).expanduser().resolve()
 SAMPLE_ACCOUNT_ID = "990001"
+HOST_NAMES = ("nonebot", "koishi", "astrbot")
+SINGLE_HOST_PORTS = {"nonebot": 26781, "koishi": 26782, "astrbot": 26783}
+COMBINED_PORT = 26780
+PROFILE_NAME = re.compile(r"[A-Za-z0-9_-]+")
 
 
 def mount(source: Path, target: str) -> dict[str, object]:
@@ -116,16 +121,36 @@ def host_config(name: str, image: str, profile: Path) -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", required=True, choices=("nonebot", "koishi", "astrbot"))
+    parser.add_argument(
+        "--host",
+        required=True,
+        action="append",
+        choices=HOST_NAMES,
+        help="Host to configure; repeat to run several Hosts in one daemon behind one MCP endpoint",
+    )
+    parser.add_argument(
+        "--profile",
+        help="output directory under the work dir (default: the Host name, or 'combined' for several Hosts)",
+    )
+    parser.add_argument("--port", type=int, help=f"loopback port (default: per-Host sample port, or {COMBINED_PORT})")
     args = parser.parse_args()
-    profile = WORK / "profiles" / args.host
-    if not profile.is_dir():
-        parser.error(f"run prepare.py {args.host} first")
+    names = list(dict.fromkeys(args.host))
+    for name in names:
+        if not (WORK / "profiles" / name).is_dir():
+            parser.error(f"run prepare.py {name} first")
+    profile_name = args.profile or (names[0] if len(names) == 1 else "combined")
+    if not PROFILE_NAME.fullmatch(profile_name):
+        parser.error("--profile must be a plain directory name (letters, digits, '-', '_')")
+    port = args.port or (SINGLE_HOST_PORTS[names[0]] if len(names) == 1 else COMBINED_PORT)
+    if not 1 <= port <= 65535:
+        parser.error("--port must be 1-65535")
     images = json.loads((HERE / "runtime-images.lock.json").read_text(encoding="utf-8"))["images"]
-    image = images["node" if args.host == "koishi" else "python"]
-    host = host_config(args.host, image, profile)
-    host_id = str(host["id"])
-    target = WORK / args.host
+    hosts = [
+        host_config(name, images["node" if name == "koishi" else "python"], WORK / "profiles" / name)
+        for name in names
+    ]
+    host_ids = [str(host["id"]) for host in hosts]
+    target = WORK / profile_name
     existing_path = target / "daemon.json"
     existing_gateway_id = None
     existing_gateway_token = None
@@ -142,14 +167,14 @@ def main() -> int:
         except (OSError, ValueError, KeyError, StopIteration, TypeError):
             existing_gateway_id = None
             existing_gateway_token = None
-    port = {"nonebot": 26781, "koishi": 26782, "astrbot": 26783}[args.host]
     target.mkdir(parents=True, exist_ok=True)
     target.chmod(0o700)
     core_data = target / "core-data"
     core_data.mkdir(parents=True, exist_ok=True)
     client_id = "plugin-installation-client"
     token = secrets.token_urlsafe(32)
-    gateway_id = existing_gateway_id or f"{host_id}-sample-gateway-{secrets.token_hex(4)}"
+    gateway_prefix = host_ids[0] if len(host_ids) == 1 else profile_name
+    gateway_id = existing_gateway_id or f"{gateway_prefix}-sample-gateway-{secrets.token_hex(4)}"
     gateway_token = existing_gateway_token or secrets.token_urlsafe(32)
     config = {
         "listen": f"127.0.0.1:{port}",
@@ -166,8 +191,8 @@ def main() -> int:
             "account_id": SAMPLE_ACCOUNT_ID,
             "registration_token": gateway_token,
         }],
-        "hosts": [host],
-        "command_tools": {"enabled": True, "allow": [f"cmd.{host_id}.*"]},
+        "hosts": hosts,
+        "command_tools": {"enabled": True, "allow": [f"cmd.{host_id}.*" for host_id in host_ids]},
     }
     config_path = target / "daemon.json"
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -183,7 +208,8 @@ def main() -> int:
     print(f"daemon config: {config_path} (mode 0600)")
     print(f"client token:  {token_path} (mode 0600; token not displayed)")
     print(f"listen:        http://127.0.0.1:{port}/mcp")
-    print(f"host:          {host_id}; trust=untrusted; network=none; writable data is tmpfs")
+    for host_id in host_ids:
+        print(f"host:          {host_id}; trust=untrusted; network=none; writable data is tmpfs")
     return 0
 
 

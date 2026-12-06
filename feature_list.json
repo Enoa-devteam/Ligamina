@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03",
-  "active_feature": null,
+  "updated_at": "2026-12-06",
+  "active_feature": "feat-084",
   "next_feature": null,
   "features": [
     {
@@ -5930,6 +5930,25 @@
         "outputs/acceptance/dependabot-security-20261203.json",
         "outputs/acceptance/dependabot-security-20261203.json.sha256",
         "hosts/koishi/tests/server-body.test.mjs"
+      ]
+    },
+    {
+      "id": "feat-084",
+      "task_id": "BOT-MCP-MULTIHOST-20261206",
+      "name": "通用 MCP 客户端接入复核：多 Host 单端点、优雅停机与 AstrBot 命令描述",
+      "description": "以外部 Python MCP SDK 客户端（1.30.0 / 2.3.0）为样本复核 command_tools，不加任何 bot 专用代码。修复：daemon 忽略 SIGTERM 导致 Host/Worker 未优雅停止；MCP 客户端在线时 graceful shutdown 被 SSE 流挂住（含 POST /v1/shutdown）；AstrBot 未写 docstring 的命令把 functools.partial 的通用文档泄漏为工具描述。样例 configure.py 支持重复 --host 生成单 daemon 多 Host 的 combined profile，set_plugin.py 支持 --profile。",
+      "dependencies": [
+        "feat-081"
+      ],
+      "status": "in-progress",
+      "done_when": "daemon 收到 SIGTERM/Ctrl-C 或 /v1/shutdown 时在有 MCP 客户端连接的情况下有界退出并清理全部 Worker；AstrBot 无 docstring 命令描述为空或来自真实文档；combined profile 一个端点列出三生态工具并可调用、单 Host 停用只影响该 Host；Rust fmt/test、Lab 单测、AstrBot bridge smoke 与文档门禁通过；提交并经 CI 后合入。",
+      "evidence": "2026-12-06 本地（WSL Ubuntu 24.04，Docker 29.1.3）：combined daemon 三 Host 31 工具；外部 Python MCP SDK 1.30.0 与 2.3.0 客户端各 7/7 live 用例通过（三生态调用、第三方 猜数字/组队昵称、错误参数、Host 崩溃恢复、daemon 重启恢复）；SIGTERM 在有不配合客户端连接时 1.2 s 退出且无残留容器；set_plugin --profile combined 停用/启用 game 工具 2→0→2。cargo fmt 通过，ligamina-cli daemon 单测 8/8，Windows cargo check --all-targets 通过；lab/tests/test_plugin_installation_configure.py 6/6；AstrBot bridge_smoke 通过。workspace cargo test 中 command_tools 两项因 WSL 无 Linux Node（PATH 落到 Windows npm，tsc 找不到 tsconfig）未能构建 Koishi 而失败；完整 Lab 有 22 项 P7 用例因缺少外部 Ligamina-artifact-cache 报错，均与本改动无关但未复核。clippy 的既有错误（ligamina-cli report.rs、ligamina-core 8 项）未改。PR 待审阅。",
+      "evidence_paths": [
+        "crates/ligamina-cli/src/daemon.rs",
+        "crates/ligamina-cli/src/http.rs",
+        "hosts/astrbot/ligamina_astrbot/commands.py",
+        "samples/plugin-installation/configure.py",
+        "lab/tests/test_plugin_installation_configure.py"
       ]
     }
   ]

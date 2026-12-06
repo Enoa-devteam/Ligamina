@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import inspect
 from typing import Any
 
@@ -54,7 +55,7 @@ def describe_commands(wake_prefix: str = "/") -> list[dict[str, Any]]:
             aliases = sorted(wake_prefix + " ".join([*path[:-1], alias]) for alias in (command.alias or set()) if alias)
             if aliases:
                 descriptor["aliases"] = [alias[:256] for alias in aliases[:64]]
-            description = (handler.desc or inspect.getdoc(handler.handler) or "").strip()
+            description = handler_description(handler)
             plugin_name = getattr(star, "name", None)
             if plugin_name:
                 description = f"{description} (plugin {plugin_name})".strip()
@@ -64,6 +65,25 @@ def describe_commands(wake_prefix: str = "/") -> list[dict[str, Any]]:
                 descriptor["arguments"] = arguments[:64]
             descriptors.append(descriptor)
     return descriptors
+
+
+def handler_description(handler: Any) -> str:
+    """The command's own description: AstrBot's ``desc``, else the handler docstring.
+
+    AstrBot stores bound plugin handlers as ``functools.partial(func, star)``.
+    ``inspect.getdoc`` on the partial returns the generic ``functools.partial`` class
+    docstring, which leaked into every undocumented command's MCP tool description.
+    Unwrap to the plugin function and report nothing when it has no docstring of its
+    own.
+    """
+    desc = (getattr(handler, "desc", None) or "").strip()
+    if desc:
+        return desc
+    target = getattr(handler, "handler", None)
+    while isinstance(target, functools.partial):
+        target = target.func
+    doc = getattr(target, "__doc__", None) if target is not None else None
+    return inspect.cleandoc(doc).strip() if isinstance(doc, str) else ""
 
 
 def _type_name(kind: type) -> str:
