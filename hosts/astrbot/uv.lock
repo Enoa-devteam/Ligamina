@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12.14, <3.13"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -170,7 +170,7 @@ wheels = [
 
 [[package]]
 name = "astrbot"
-version = "4.29.1"
+version = "4.30.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiocqhttp" },
@@ -200,6 +200,8 @@ dependencies = [
     { name = "mcp" },
     { name = "openai" },
     { name = "openpyxl" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
     { name = "ormsgpack" },
     { name = "packaging" },
     { name = "pandas" },
@@ -217,6 +219,7 @@ dependencies = [
     { name = "python-ripgrep" },
     { name = "python-socks" },
     { name = "python-telegram-bot" },
+    { name = "pywin32", marker = "sys_platform == 'win32'" },
     { name = "qq-botpy" },
     { name = "qrcode" },
     { name = "quart" },
@@ -236,9 +239,9 @@ dependencies = [
     { name = "xinference-client" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/2d/7b6340603ef89244ae896708a889d2bb9f4aace5a6bd6058e8f3c1c2fd70/astrbot-4.29.1.tar.gz", hash = "sha256:cd8eda0980730ec8ebb7b78a17860831c54288d4a347180260c069510cf5ad10", size = 11813973, upload-time = "2026-10-17T09:42:43.518Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/f5/e39a1ce9331557a5d4c0591db7bf200b237564c22678d97de96692edd28f/astrbot-4.30.3.tar.gz", hash = "sha256:f461830fed6ce1270c1308675556228e3a62e4ccc8c4df0e21011a1e686f3f9a", size = 16727445, upload-time = "2026-12-03T14:41:39.002Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9f/5d/8000a36926968653d54ea261ef00b190f90625afd0101bc19db0ebdf48bd/astrbot-4.29.1-py3-none-any.whl", hash = "sha256:0b865b9fff3f0b7aa5feeae14d155515d30639a1926315e4e139f4655203c263", size = 7142587, upload-time = "2026-10-17T09:42:40.748Z" },
+    { url = "https://files.pythonhosted.org/packages/92/34/4b7220f3e71cd1f7ef572724eff928b46eb053b272240d2afed1221503cf/astrbot-4.30.3-py3-none-any.whl", hash = "sha256:d0a5e7e9c6cc769e709f6977d5856e890b345b4ed5e0939a4b5f3f6b8c9844ac", size = 9763826, upload-time = "2026-12-03T14:41:35.723Z" },
 ]
 
 [[package]]
@@ -931,7 +934,7 @@ build = [
 
 [package.metadata]
 requires-dist = [
-    { name = "astrbot", specifier = "==4.29.1" },
+    { name = "astrbot", specifier = "==4.30.3" },
     { name = "jsonschema", specifier = "==4.26.0" },
 ]
 
